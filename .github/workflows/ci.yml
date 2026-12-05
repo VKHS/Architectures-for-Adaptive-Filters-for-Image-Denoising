@@ -57,3 +57,27 @@ jobs:
           pip install -r requirements.txt
       - name: Every engine through synth_xilinx
         run: python syn/synth_engines.py --smoke
+  onnx-hdf5:
+    name: ONNX models and HDF5 bundles
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the Python packages and the onnx package
+        run: pip install -r requirements.txt onnx
+      - name: Every model through the official checker (onnx.checker, full check with shape inference)
+        run: |
+          python - <<'EOF'
+          import glob, onnx
+          for p in sorted(glob.glob("onnx/*.onnx")):
+              m = onnx.load(p)
+              onnx.checker.check_model(m, full_check=True)
+              print("checked", p, "IR", m.ir_version, [(o.domain or "ai.onnx", o.version) for o in m.opset_import],
+                    len(m.functions), "functions")
+          EOF
+      - name: The ONNX models against the bit-accurate models (46 cases), and the committed bytes
+        run: python sim/test_onnx.py --rebuild
+      - name: The HDF5 bundles read back with h5py, the digests and verdicts checked, the ONNX models re-run
+        run: python experiments/h5_bundles.py --check

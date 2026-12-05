@@ -18,6 +18,8 @@ predictor of [D](D.md) with more taps and, where the noise is correlated, a larg
 | architectures | **E1** `lms_serial`, **E2** `lms_folded`, **E3** `lms_df`, **E4** `lms_systolic`, **E5** `lms_rowblock` |
 | RTL | [`rtl/scenarios/scen_de_top.v`](../../rtl/scenarios/scen_de_top.v) (`R`, `HOLE`) |
 | HLS C++ | [`hls/src/scen_de.cpp`](../../hls/src/scen_de.cpp), `scen_de_top` (`DE_R`, `DE_HOLE`) |
+| ONNX | [`onnx/`](../../onnx/README.md): [`DE_blindspot_exact`](../../figures/onnx/graph_DE_blindspot_exact.png), [`DE_blindspot_delayed`](../../figures/onnx/graph_DE_blindspot_delayed.png), [`DE_blindspot_block`](../../figures/onnx/graph_DE_blindspot_block.png) |
+| HDF5 bundle | [`h5/E_line_enhancer_2d.h5`](../../h5/README.md): test vectors, the words of every implementation, probes |
 | examples | [E.1](#e1-periodic-texture-under-heavy-noise-11-x-11-window) brick, 120 taps · [E.2](#e2-a-two-tone-lattice-in-white-noise-9-x-9-window) lattice, 80 taps · [E.3](#e3-texture-under-correlated-noise-the-blind-spot-matters) correlated noise |
 | smoke test | `python smoke/smoke.py E`: `E_systolic`, `E_rowblock`, `E_da` |
 | algorithm | [companion repository, scenario E](https://github.com/VKHS/Adaptive-Filters-for-Image-Denoising/blob/main/docs/E_line_enhancer.md) |
@@ -142,7 +144,8 @@ $L=120$, to be replaced by the measured values:
 
 ## 5. Examples
 
-Every configuration of every example is reproduced word for word by the HLS C++ top over the whole frame (the words
+Every configuration of every example is reproduced word for word by the HLS C++ top and by the ONNX model over the
+whole frame (the words
 of the second pass, which carry the first). The Verilog top runs a $96\times96$ tile of each example, from zero weights, against the model run on the
 same tile: with `lms_folded` in E.1 and E.2, whose direct forms (160 and 240 multipliers) Icarus Verilog simulates at
 a few pixels per second, and with `lms_df` in E.3 (80 and 96 multipliers).
@@ -182,6 +185,7 @@ pays for every extra weight it has to learn.
 |---|---|---|---|
 | HLS C++, whole frame, 2 passes | folded, df, systolic, rowblock | 262 144 each | all |
 | RTL, tile at row 160, column 160 | E2 `lms_folded` ($L=120$, $P=2$) | 9216 | all |
+| ONNX Runtime, whole frame, 2 passes | folded, df, systolic, rowblock | 262 144 each | all |
 
 ### E.2 A two-tone lattice in white noise, 9 x 9 window
 
@@ -208,6 +212,7 @@ pixels. The rows are only 192 pixels long here: the row-block engine makes 384 u
 |---|---|---|---|
 | HLS C++, whole frame, 2 passes | folded, df, systolic, rowblock | 36 864 each | all |
 | RTL, tile at row 48, column 48 | E2 `lms_folded` ($L=80$, $P=2$) | 9216 | all |
+| ONNX Runtime, whole frame, 2 passes | folded, df, systolic, rowblock | 36 864 each | all |
 
 ### E.3 Texture under correlated noise: the blind spot matters
 
@@ -232,19 +237,79 @@ The same hardware with `HOLE = 1` instead of `HOLE = 0` turns 0.6 dB into 5.9 dB
 |---|---|---|---|
 | HLS C++, whole frame, 2 passes | df, systolic, rowblock ($3\times3$); df ($1\times1$) | 262 144 each | all |
 | RTL, tile at row 160, column 160 | E3 df, blind spot $3\times3$ and $1\times1$ | 9216 each | all |
+| ONNX Runtime, whole frame, 2 passes | df, systolic, rowblock ($3\times3$); df ($1\times1$) | 262 144 each | all |
 
 ## 6. Smoke test
 
 A 32 x 24 crop of the cameraman with Gaussian noise, $7\times7$ windows, two passes, through the RTL top (with 10 %
-random idle cycles) and the HLS top:
+random idle cycles), the HLS top and the ONNX model:
 
-| case | configuration | RTL | HLS C++ (int64 and ap_int) |
-|---|---|---|---|
-| `E_systolic` | blind spot $3\times3$, $L=40$, `lms_systolic` ($D=43$) | PASS | PASS |
-| `E_rowblock` | blind spot $3\times3$, $L=40$, `lms_rowblock` | PASS | PASS |
-| `E_da` | blind spot $1\times1$, $L=48$, `lms_da` (multiplier-free block LMS) | PASS | PASS |
+| case | configuration | RTL | HLS C++ (int64 and ap_int) | ONNX (onnxruntime) |
+|---|---|---|---|---|
+| `E_systolic` | blind spot $3\times3$, $L=40$, `lms_systolic` ($D=43$) | PASS | PASS | PASS |
+| `E_rowblock` | blind spot $3\times3$, $L=40$, `lms_rowblock` | PASS | PASS | PASS |
+| `E_da` | blind spot $1\times1$, $L=48$, `lms_da` (multiplier-free block LMS) | PASS | PASS | PASS |
 
 ```bash
 python smoke/smoke.py E
 bash smoke/run_vitis.sh E          # with Vitis HLS installed
+```
+
+## 7. The ONNX model, the HDF5 bundle and a tour of the datapath
+
+The top is also an ONNX graph per algorithmic class, which onnxruntime runs word for word
+([chapter 8](../08-onnx-and-hdf5.md)), and the scenario has an HDF5 bundle,
+[`h5/E_line_enhancer_2d.h5`](../../h5/README.md), with its test vectors, the words of every implementation and the
+internal signals of the line enhancer; the tour reads one example out of the bundle.
+
+### 7.1 The ONNX models
+
+The models are those of D ([D, 7.1](D.md#71-the-onnx-models)) with `gated` false: the output is the prediction $y$
+plus the offset (the frame mean here), and the weights start at zero. `R` and `HOLE` set the window and the blind
+spot, so the $11\times11$ window of E.1, the $9\times9$ of E.2 and the $3\times3$ blind spot of E.3 run on the same
+files. In the block model, `lms_rowblock` and `lms_da`, the weights are frozen inside a row, so the row is one vector
+product with its $W\times L$ tap matrix and its update $G=e^{\mathsf T}X$ is added at the row end
+([8.3](../08-onnx-and-hdf5.md#83-one-graph-per-algorithmic-class)):
+
+<p align="center"><img src="../../figures/onnx/graph_DE_blindspot_block.png" width="60%"></p>
+
+### 7.2 A tour of the datapath
+
+<p align="center"><img src="../../figures/examples/tour_E.png" width="100%"></p>
+
+Example E.1 through `lms_df` ($11\times11$ window, 120 taps, $D=10$). In the strip the frame less its mean goes
+through the window generator (ten row buffers), the engine predicts the centre pixel from the 120 neighbours around
+the $1\times1$ blind spot, and the error $e=d-y$ trains it; the output is the prediction plus the mean. The noise of the centre
+pixel is not in the window, so minimising $E[e^2]=E[(x-y)^2]+\sigma^2$ makes $y$ the best estimate of the clean pixel
+$x$ (2.1). Probes: (1) the input, (2) the output, (3) the error. The error is almost white noise, with little of the
+texture left in it; the difference between the output and the clean texture holds low-frequency noise and the edges
+of the joints. Along row 256 the output follows the clean row through the noise. The learned kernel is a vertical
+bar: the column through the blind spot carries the largest weights, because the joints of the wall run down the
+columns. Its response stays near 0.9 out to 1/8 cycle per pixel along the rows ($v$), where the joints put their
+harmonics, and falls to 0.31 at 1/8 cycle down the columns ($u$); this is the region of the plane where the texture
+has its energy (2.3). The weights sum to 0.881, the gain at zero frequency, below 1 as the gain
+$g=L\alpha/(1+L\alpha)$ of 2.2 is. In the crop the PSNR rises from 18.44 dB to 30.03 dB.
+
+### 7.3 The bundle
+
+[`h5/E_line_enhancer_2d.h5`](../../h5/E_line_enhancer_2d.h5), 2.2 MB:
+
+| group | contents |
+|---|---|
+| `/smoke/E_systolic`, `/smoke/E_rowblock`, `/smoke/E_da` | the cases of section 6: the inputs, the words (pixel and flag) of the model, the RTL, the HLS C++ and the ONNX model, every probe |
+| `/examples/E.1` | the full frame; four configurations with the digests of their words, PSNR, SSIM and verdicts; key `df`: the probes in the crop, a row of each, the weights at every row end, the kernel, the inputs of the ONNX model; the RTL words of `lms_folded` on the $48\times48$ tile at row 160, column 160 |
+| `/examples/E.2` | four configurations; key `df`; RTL `lms_folded` on the $64\times64$ tile at row 48, column 48 |
+| `/examples/E.3` | the $1\times1$ and $3\times3$ blind spots; key and RTL `df, blind spot 3 x 3` (the $96\times96$ tile at row 160, column 160) |
+
+The learned kernel and its response, from the bundle:
+
+```python
+import numpy as np
+from afarch import h5io
+b = h5io.read("h5/E_line_enhancer_2d.h5")
+k = b["/examples/E.1/key/probes/kernel"] / 2**20          # 11 x 11 weights, 0 in the blind spot
+K = np.abs(np.fft.fft2(k, (64, 64)))                      # its frequency response; K[0, 0] = sum of the weights
+n = np.array([0, 4, 8, 16])                               # 0, 1/16, 1/8 and 1/4 cycle per pixel
+print(K[0, n].round(2), K[n, 0].round(2))                 # along the rows (v): [0.88 0.95 0.82 0.2]
+                                                          # down the columns (u): [0.88 0.73 0.31 0.09]
 ```

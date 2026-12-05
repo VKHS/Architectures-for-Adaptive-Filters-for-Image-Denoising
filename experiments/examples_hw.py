@@ -1,12 +1,15 @@
-"""The application examples through the HLS C++ tops and the Verilog tops, word for word against the models.
+"""The application examples through the HLS C++ tops, the Verilog tops and the ONNX models, word for word against
+the bit-accurate models.
 
     python experiments/examples_hw.py                  # every example (about an hour, most of it Icarus)
     python experiments/examples_hw.py A.2 D            # some examples, or all of a scenario (rows replaced)
-    python experiments/examples_hw.py --no-rtl         # HLS only (seconds per configuration)
+    python experiments/examples_hw.py --no-rtl         # HLS and ONNX only (seconds per configuration)
+    python experiments/examples_hw.py --only onnx      # one implementation: hls, rtl or onnx
     python experiments/examples_hw.py --ap-types DIR   # the HLS tops with exact-width ap_int types
 
 Every configuration of experiments/example_defs.py goes through the model (afarch), the HLS top (hls/, a g++ C
-simulation) over the whole frame and, where it is marked rtl, through the Verilog top (rtl/, Icarus Verilog).
+simulation) and the ONNX model (onnx/, onnxruntime) over the whole frame and, where it is marked rtl, through the
+Verilog top (rtl/, Icarus Verilog).
 Every output word of a top must equal the model's: the pixels, and the gate flags of D or the bias track of B.
 Icarus simulates the wide engines slowly (about 400 pixels per second for the 24-tap direct-form engine of D), so
 the RTL runs of C stream a 32-row strip of the example and those of D and E a tile; A, B and F stream the whole
@@ -46,30 +49,47 @@ def region(e, rows, cols, H, W):
     return f"tile {c1 - c0} x {r1 - r0} at row {r0}, column {c0}"
 
 
+IMPL_ORDER = ["HLS C++", "RTL", "ONNX Runtime"]
+LABEL = {"hls": "HLS C++", "rtl": "RTL", "onnx": "ONNX Runtime"}
+
+
+def have_onnxruntime():
+    try:
+        import onnxruntime  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
 def rank(exs, r):
     """Csv order: example, then its configurations in definition order, HLS before RTL."""
     ids = list(exs)
     labels = [c.label for c in exs[r["example"]].configs]
     return (ids.index(r["example"]), labels.index(r["config"]) if r["config"] in labels else 99,
-            0 if r["impl"] == "HLS C++" else 1)
+            IMPL_ORDER.index(r["impl"]) if r["impl"] in IMPL_ORDER else 9)
 
 
 def main(argv):
-    sel, ap, do_rtl = [], None, True
+    sel, ap, do = [], None, {"hls", "rtl", "onnx"}
     it = iter(argv)
     for a in it:
         if a == "--ap-types":
             ap = next(it)
         elif a == "--no-rtl":
-            do_rtl = False
+            do.discard("rtl")
+        elif a == "--only":
+            do = {next(it)}
         else:
             sel.append(a)
-    if do_rtl and not hdl.have_iverilog():
-        print("iverilog not found: HLS only")
-        do_rtl = False
+    if "rtl" in do and not hdl.have_iverilog():
+        print("iverilog not found: no RTL runs")
+        do.discard("rtl")
+    if "onnx" in do and not have_onnxruntime():
+        print("onnxruntime not found: no ONNX runs")
+        do.discard("onnx")
     exs = build()
     sel = select(list(exs), sel) or list(exs)
-    impls = {"HLS C++"} | ({"RTL"} if do_rtl else set())
+    impls = {LABEL[i] for i in do}
     keep = [r for r in (read_csv("examples_hw.csv") if (RESULTS / "examples_hw.csv").exists() else [])
             if r["example"] not in sel or r["impl"] not in impls]           # rows this run does not redo
     rows = list(keep)
@@ -79,9 +99,11 @@ def main(argv):
         s = e.scene()
         H, W = s["clean"].shape
         for c in e.configs:
-            todo = [("hls", slice(None), slice(None))] if c.hls else []
-            if do_rtl and c.rtl:
+            todo = [("hls", slice(None), slice(None))] if c.hls and "hls" in do else []
+            if "rtl" in do and c.rtl:
                 todo.append(("rtl", e.rtl_rows, e.rtl_cols))
+            if "onnx" in do:
+                todo.append(("onnx", slice(None), slice(None)))
             for impl, rr, cc in todo:
                 part = s if (rr, cc) == (slice(None), slice(None)) else subscene(s, rr, cc)
                 t0 = time.time()
@@ -94,7 +116,7 @@ def main(argv):
                 allok &= ok
                 pm, _ = score(e, part["clean"], img_m)
                 pi, _ = score(e, part["clean"], img_i)
-                rows.append(dict(example=eid, config=c.label, cls=c.cls, impl="HLS C++" if impl == "hls" else "RTL",
+                rows.append(dict(example=eid, config=c.label, cls=c.cls, impl=LABEL[impl],
                                  region=region(e, rr, cc, H, W), words=int(len(raw_m)), match=bool(ok),
                                  psnr_model=round(pm, 3), psnr_impl=round(pi, 3),
                                  seconds_model=round(t1 - t0, 1), seconds_impl=round(t2 - t1, 1),

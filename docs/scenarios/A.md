@@ -16,6 +16,8 @@ order of the image. The closed loop is a notch filter at each frequency, as narr
 | architectures | **A1** `lms_serial`, **A2** `lms_df`, **A3** `lms_folded`, **A4** lattice IIR notch (model) |
 | RTL | [`rtl/scenarios/scen_a_top.v`](../../rtl/scenarios/scen_a_top.v), any of the six engines |
 | HLS C++ | [`hls/src/scen_a.cpp`](../../hls/src/scen_a.cpp), `scen_a_top` |
+| ONNX | [`onnx/`](../../onnx/README.md): [`A_notch_exact`](../../figures/onnx/graph_A_notch_exact.png), [`A_notch_delayed`](../../figures/onnx/graph_A_notch_delayed.png) |
+| HDF5 bundle | [`h5/A_notch.h5`](../../h5/README.md): test vectors, the words of every implementation, probes |
 | examples | [A.1](#a1-led-flicker-in-a-rolling-shutter-camera) LED flicker · [A.2](#a2-three-plane-waves-on-a-photograph) three plane waves · [A.3](#a3-mains-hum-in-a-raster-readout) mains hum |
 | smoke test | `python smoke/smoke.py A`: `A_serial`, `A_df` |
 | algorithm | [companion repository, scenario A](https://github.com/VKHS/Adaptive-Filters-for-Image-Denoising/blob/main/docs/A_adaptive_notch.md) |
@@ -243,8 +245,9 @@ measured values:
 
 ## 5. Examples
 
-Every example is computed on the bit-accurate model, the HLS C++ top (C simulation, the whole frame) and the
-Verilog top (Icarus Verilog, the whole frame), which reproduce the model word for word
+Every example is computed on the bit-accurate model, the HLS C++ top (C simulation, the whole frame), the
+Verilog top (Icarus Verilog, the whole frame) and the ONNX model (onnxruntime, the whole frame), which reproduce the
+model word for word
 ([`experiments/examples_hw.py`](../../experiments/examples_hw.py), [`results/examples_hw.csv`](../../results/examples_hw.csv)).
 PSNR and SSIM are against the clean image ([`results/examples.csv`](../../results/examples.csv)).
 
@@ -273,6 +276,7 @@ $\mu=2^{-17}$ makes A.1 the case for the weight accumulator: a 20-bit weight reg
 |---|---|---|---|
 | HLS C++, whole frame | serial, folded, df, systolic (log domain); serial (linear) | 262 144 each | all |
 | RTL, whole frame | A1 serial, A2 df (log domain) | 262 144 each | all |
+| ONNX Runtime, whole frame | serial, folded, df, systolic (log domain); serial (linear) | 262 144 each | all |
 
 ### A.2 Three plane waves on a photograph
 
@@ -294,6 +298,7 @@ algorithm figure come from this example.
 |---|---|---|---|
 | HLS C++, whole frame | serial, folded, df, systolic | 262 144 each | all |
 | RTL, whole frame | A1 serial, A2 df | 262 144 each | all |
+| ONNX Runtime, whole frame | serial, folded, df, systolic | 262 144 each | all |
 
 ### A.3 Mains hum in a raster readout
 
@@ -316,20 +321,90 @@ oblique plane waves, $(u,v)=(\mathrm{frac}(600\cdot0.0137),\,0.0137)=(0.22,\,0.0
 |---|---|---|---|
 | HLS C++, whole frame | serial, df, systolic | 262 144 each | all |
 | RTL, whole frame | A1 serial, A2 df | 262 144 each | all |
+| ONNX Runtime, whole frame | serial, df, systolic | 262 144 each | all |
 
 ## 6. Smoke test
 
 [`smoke/smoke.py`](../../smoke/smoke.py) streams a 32 x 24 crop with two plane waves, $(0.031,0)$ and
-$(0.012,0.137)$, through the RTL top and the HLS top, two passes, $\mu=2^{-10}$, and compares every output word
-with the model:
+$(0.012,0.137)$, through the RTL top, the HLS top and the ONNX model, two passes, $\mu=2^{-10}$, and compares every
+output word with the model:
 
-| case | engine | RTL (Icarus, 10 % idle cycles) | HLS C++ (int64 and ap_int) |
-|---|---|---|---|
-| `A_serial` | `lms_serial` (exact) | PASS | PASS |
-| `A_df` | `lms_df` (delayed, $D=5$) | PASS | PASS |
+| case | engine | RTL (Icarus, 10 % idle cycles) | HLS C++ (int64 and ap_int) | ONNX (onnxruntime) |
+|---|---|---|---|---|
+| `A_serial` | `lms_serial` (exact) | PASS | PASS | PASS |
+| `A_df` | `lms_df` (delayed, $D=5$) | PASS | PASS | PASS |
 
 ```bash
-python smoke/smoke.py A                                   # RTL and HLS C simulation
+python smoke/smoke.py A                                   # RTL, HLS C simulation and ONNX
 python smoke/smoke.py A --only hls --ap-types <dir>       # HLS with the ap_int headers in <dir>
 bash smoke/run_vitis.sh A                                 # Vitis HLS: csim, csynth, cosim, comparison
+```
+
+## 7. The ONNX model, the HDF5 bundle and a tour of the datapath
+
+The top of section 3 is also an ONNX graph, which onnxruntime runs word for word like the RTL and the HLS C++
+([chapter 8](../08-onnx-and-hdf5.md)), and the scenario has an HDF5 bundle, [`h5/A_notch.h5`](../../h5/README.md),
+with its test vectors, the words of every implementation and the internal signals of the datapath. The tour reads one
+example out of the bundle, signal by signal.
+
+### 7.1 The ONNX models
+
+| model | engines | run-time inputs | outputs |
+|---|---|---|---|
+| [`A_notch_exact.onnx`](../../onnx/A_notch_exact.onnx) | `lms_serial`, `lms_folded` | `pixels`, `U`, `V`, `off`, `S`, `passes`, `log_domain` | `notch_out`, `image`; probes `prediction`, `weights_rows`, `accumulators`, `references` |
+| [`A_notch_delayed.onnx`](../../onnx/A_notch_delayed.onnx) | `lms_df`, `lms_systolic` | the same and `D` | the same |
+
+`U` and `V` hold the phase increments of the harmonics, $\mathrm{round}(u_k2^{32})$ and $\mathrm{round}(v_k2^{32})$
+modulo $2^{32}$, which the phase accumulators add per row and per pixel; `off` is the offset removed before the notch
+and added back after it (a log code in the log domain), and `log_domain` puts the ROMs of 2.3 around the notch. The
+words of the top are `notch_out` (the last pass) and the cleaned frame after the exp ROM is `image`; the probes are the
+prediction $y$, the Q20 weights at the end of every row of every pass, the accumulators after the last pass and the
+$2K$ references of every pixel. The main graph is the wrapper of section 3: `PlaneWaveRefs` (phase accumulators and
+cosine ROM) and `LogRom` in front, `ExpRom` behind, and between them the loop nest of passes, rows and pixels, whose
+innermost body is the engine of one sample; in the delayed class that body also carries the FIFO of the $D$ pending
+update products ([8.3](../08-onnx-and-hdf5.md#83-one-graph-per-algorithmic-class)):
+
+<p align="center"><img src="../../figures/onnx/graph_A_notch_delayed.png" width="72%"></p>
+
+### 7.2 A tour of the datapath
+
+<p align="center"><img src="../../figures/examples/tour_A.png" width="100%"></p>
+
+Example A.2 through `lms_df` ($D=6$): every signal is an output of `A_notch_delayed.onnx`, and the output words are
+those of the Verilog and HLS C++ tops. The strip at the top is the top with four probes: (1) the pixel less the
+offset, (2) the references out of the cosine ROM, (3) the prediction of the engine, (4) the output. The frames show the
+probes in the display crop: the reference $\cos\theta_1$ is the first vertical plane wave, the prediction is the sum of
+the three waves, and the output is the photograph without them. Along row 188 the prediction lies on the true
+interference (the corrupted row less the clean one) and the output on the clean row. The weights explain it: the
+amplitude $\sqrt{w_{\cos}^2+w_{\sin}^2}$ of each harmonic, read at the end of every row, reaches the amplitude of its
+wave within about 100 rows of the first pass and stays there; after the two passes it is 0.0994, 0.0391 and 0.0582,
+against the least-squares values 0.100, 0.040 and 0.060 (dashed). The two weights of a harmonic are the amplitude and
+the phase of its wave (2.1), and the ripple around them is the misadjustment of $\mu=2^{-12}$.
+
+### 7.3 The bundle
+
+[`h5/A_notch.h5`](../../h5/A_notch.h5), 2.6 MB ([layout](../../h5/README.md)):
+
+| group | contents |
+|---|---|
+| `/smoke/A_serial`, `/smoke/A_df` | the cases of section 6: the inputs of the ONNX model, the words of the model, the RTL, the HLS C++ and the ONNX model, every probe |
+| `/examples/A.1` | the full frame; five configurations, each with the SHA-256 digest of its words, PSNR, SSIM and verdicts; the key configuration `serial, log domain`: output and probes in the crop, one row of every signal, the weights, and the inputs of its ONNX model; the RTL words of the same configuration over the whole frame (digest, and the words in the crop) |
+| `/examples/A.2` | four configurations; key and RTL `df` |
+| `/examples/A.3` | three configurations; key and RTL `serial` |
+
+The key configuration re-runs from the bundle alone; for A.2 this reproduces the words of `scen_a_top.v`:
+
+```python
+import hashlib, numpy as np, onnxruntime as ort
+from afarch import h5io                                   # h5py when installed, else the HDF5 C library
+b = h5io.read("h5/A_notch.h5")
+g = "/examples/A.2"
+pre = g + "/key/onnx_inputs/"
+feeds = {p[len(pre):]: np.asarray(v) for p, v in b.data.items() if p.startswith(pre)}
+feeds["pixels"] = b[g + "/inputs/noisy"]                  # the 512 x 512 frame, Q12 codes
+model = b.attrs[g + "/key/onnx_inputs"]["onnx_model"]    # A_notch_delayed, with D = 6 as lms_df
+s = ort.InferenceSession(f"onnx/{model}.onnx")
+out = dict(zip([o.name for o in s.get_outputs()], s.run(None, feeds)))
+digest = hashlib.sha256(out["notch_out"].astype("<i2").tobytes()).hexdigest()
+print(digest == b.attrs[g + "/key"]["sha256"])            # True: the words of scen_a_top.v and scen_a.cpp
 ```

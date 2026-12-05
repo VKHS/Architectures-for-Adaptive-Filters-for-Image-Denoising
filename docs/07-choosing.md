@@ -1,6 +1,6 @@
 # 7. Choosing an architecture
 
-[Contents](../README.md#contents) · previous: [6. Results](06-results.md) · next: [References](references.md)
+[Contents](../README.md#contents) · previous: [6. Results](06-results.md) · next: [8. ONNX models and HDF5 bundles](08-onnx-and-hdf5.md)
 
 Three numbers decide the architecture: the **cycles available per pixel**, $f_{\text{clk}}/R_{\text{px}}$; the **tap
 count** $L$; and the **step** against the local signal power, $\mu\lambda_{\max}$ of the worst tile and

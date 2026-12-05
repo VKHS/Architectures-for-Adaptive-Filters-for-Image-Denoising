@@ -3,3 +3,5 @@ scipy>=1.10
 scikit-image>=0.21
 matplotlib>=3.7
 pillow>=9.0
+onnxruntime>=1.16
+h5py>=3.8

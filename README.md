@@ -12,9 +12,12 @@ That repository explains the six LMS denoising scenarios as algorithms; this one
 algorithm **and** as hardware: the derivations behind every canceller, why the LMS loop limits the clock, the three
 ways around that limit and the six engines that implement them, one fixed-point arithmetic for all of them, the
 streaming front ends that turn a raster into taps, and **25 architectures** for the six scenarios, each written
-twice, **in Verilog and in HLS C++**. Both reproduce a bit-accurate model **word for word**: the Verilog on 56
-regression cases, both on 17 smoke cases and on eighteen application examples. Every resource figure is a Yosys
-count; every image result is computed on the models that both implementations match.
+twice, **in Verilog and in HLS C++**, and once more as **bit-exact ONNX models** that any ONNX runtime executes.
+All three reproduce a bit-accurate model **word for word**: the Verilog on 56 regression cases, all three on 17
+smoke cases and on eighteen application examples (67 configurations, 16.9 million words for HLS and for ONNX).
+**HDF5 bundles** keep, for every scenario, the test vectors, the golden words, the words of every implementation,
+the internal signals of the datapath and the inputs that re-run each example's key configuration from the file alone. Every resource figure is a Yosys count; every image result is computed on
+the models that the implementations match.
 
 <p align="center"><img src="figures/examples/overview.png" width="100%"></p>
 <p align="center"><sub>The first example of every scenario, corrupted (top) and restored by the bit-accurate model of the hardware (bottom); the Verilog and HLS C++ tops produce the same words. Three examples per scenario are in the chapters.</sub></p>
@@ -27,13 +30,15 @@ count; every image result is computed on the models that both implementations ma
 | 2 | [Fixed point](docs/02-fixed-point.md) | Q12 data, Q20 weights, the 48-bit weight accumulator that makes $\mu=2^{-S}$ a bit position and never stalls |
 | 3 | [The six engines](docs/03-engines.md) | `lms_serial`, `lms_folded`, `lms_df`, `lms_systolic`, `lms_rowblock`, `lms_da` and the shared error unit, with block diagrams and costs |
 | 4 | [Front ends](docs/04-front-ends.md) | the window generator with reflected borders, C's high band and reflected history, plane waves from phase accumulators, optical-black references |
-| A–F | [A](docs/scenarios/A.md) · [B](docs/scenarios/B.md) · [C](docs/scenarios/C.md) · [D](docs/scenarios/D.md) · [E](docs/scenarios/E.md) · [F](docs/scenarios/F.md) | each scenario in six sections: the problem, the algorithm with its derivations and an illustrated figure, the RTL architectures, the HLS C++ implementation, three examples run on both, the smoke test |
-| 5 | [Verification](docs/05-verification.md) | how the Verilog and the HLS C++ are checked against the models, and what that does and does not cover |
+| A–F | [A](docs/scenarios/A.md) · [B](docs/scenarios/B.md) · [C](docs/scenarios/C.md) · [D](docs/scenarios/D.md) · [E](docs/scenarios/E.md) · [F](docs/scenarios/F.md) | each scenario in seven sections: the problem, the algorithm with its derivations and an illustrated figure, the RTL architectures, the HLS C++ implementation, three examples run on every implementation, the smoke test, and the ONNX model with a tour of the datapath |
+| 5 | [Verification](docs/05-verification.md) | how the Verilog, the HLS C++ and the ONNX models are checked against the models, and what that does and does not cover |
 | 6 | [Results](docs/06-results.md) | the eighteen application examples, row-block LMS, design space, synthesis |
 | 7 | [Choosing an architecture](docs/07-choosing.md) | a procedure, the scenarios at three video formats, a worked example |
+| 8 | [ONNX models and HDF5 bundles](docs/08-onnx-and-hdf5.md) | the datapaths as bit-exact dataflow graphs; the test-vector bundles; tours of the six datapaths; the engines' timing on the RTL; design-space maps over the step and the delay |
 | | [References](docs/references.md) | with DOIs; BibTeX in [`references.bib`](references.bib) |
 
-Every folder has its own guide: [`rtl/`](rtl/README.md) · [`hls/`](hls/README.md) · [`tb/`](tb/README.md) ·
+Every folder has its own guide: [`rtl/`](rtl/README.md) · [`hls/`](hls/README.md) · [`onnx/`](onnx/README.md) ·
+[`h5/`](h5/README.md) · [`tb/`](tb/README.md) ·
 [`sim/`](sim/README.md) · [`smoke/`](smoke/README.md) · [`syn/`](syn/README.md) · [`afarch/`](afarch/README.md) ·
 [`experiments/`](experiments/README.md) · [`figures/`](figures/README.md) · [`results/`](results/README.md) ·
 [`docs/`](docs/README.md) · [`data/`](data/README.md).
@@ -69,16 +74,41 @@ Every scenario chapter explains its algorithm with a derivation and a figure com
 </tr>
 </table>
 
-## One model, two implementations
+## Inside the six datapaths
+
+Every chapter follows its key example through the datapath of the top, probe by probe: the block diagram with
+numbered probe points, the frames at the probes, one row of every signal, and the quantity that explains the
+scenario. Every signal is an output of the scenario's ONNX model, equal word for word to the RTL and the HLS C++, read
+from the scenario's HDF5 bundle ([`experiments/datapath_tours.py`](experiments/datapath_tours.py)).
+
+<table>
+<tr>
+<td width="50%"><a href="docs/scenarios/A.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_A.png"></a><br><sub><b>A</b>: the six weights of the notch learn the amplitudes of the three plane waves (0.0994, 0.0391, 0.0582 against 0.100, 0.040, 0.060).</sub></td>
+<td width="50%"><a href="docs/scenarios/B.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_B.png"></a><br><sub><b>B</b>: the bias track of the three update rules on one row: the sign-error and the gated updates step over the objects (0.0049 and 0.0059 RMS on the background), LMS lags and moves at every object (0.0124).</sub></td>
+</tr>
+<tr>
+<td><a href="docs/scenarios/C.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_C.png"></a><br><sub><b>C</b>: the 128 weights of the systolic canceller ($D=131$) follow stripes drifting from 0.08 to 0.12 cycles/pixel, within 0.0045 cycles/pixel on every row.</sub></td>
+<td><a href="docs/scenarios/D.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_D.png"></a><br><sub><b>D</b>: the gate threshold follows the scale of the clean errors; it flags 74.8 % of the impulses off by more than 0.1 and 0.08 % of the clean pixels, and the prediction replaces them.</sub></td>
+</tr>
+<tr>
+<td><a href="docs/scenarios/E.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_E.png"></a><br><sub><b>E</b>: the learned 11 x 11 kernel, a vertical bar along the joints of the wall, whose response keeps the band where the texture has its energy; 18.4 dB to 30.0 dB in the crop.</sub></td>
+<td><a href="docs/scenarios/F.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_F.png"></a><br><sub><b>F</b>: two references in series: the OB correction follows the row banding row by row, the reference channel takes the telegraph noise; the frozen weights 0.984 and 1.005 against their Wiener values 0.993 and 1.065.</sub></td>
+</tr>
+</table>
+
+## One model, three implementations
 
 <p align="center"><img src="figures/diagrams/verification.png" width="100%"></p>
 
-| check | what runs | Verilog (Icarus) | HLS C++ (g++, int64 and `ap_int`) |
-|---|---|---|---|
-| [`sim/test_engines.py`](sim/README.md) | 24 engine cases on hostile step streams, 8 measured initiation intervals | all equal | |
-| [`sim/test_scenarios.py`](sim/README.md) | 32 scenario-top cases on image crops | all equal | |
-| [`smoke/smoke.py`](smoke/README.md) | 17 cases, two or three per scenario, A to F | all equal | all equal |
-| [`experiments/examples_hw.py`](experiments/README.md) | the 18 application examples, 67 configurations | 33 runs: whole frames (A, B, F), strips (C), tiles (D, E) | 67 runs, whole frames |
+| check | what runs | Verilog (Icarus) | HLS C++ (g++, int64 and `ap_int`) | ONNX (onnxruntime) |
+|---|---|---|---|---|
+| [`sim/test_engines.py`](sim/README.md) | 24 engine cases on hostile step streams, 8 measured initiation intervals | all equal | | |
+| [`sim/test_scenarios.py`](sim/README.md) | 32 scenario-top cases on image crops | all equal | | |
+| [`sim/test_onnx.py`](sim/README.md) | 46 cases: the 12 models, every engine, gated and plain, $L=16$ and 128 | | | all equal |
+| [`smoke/smoke.py`](smoke/README.md) | 17 cases, two or three per scenario, A to F | all equal | all equal | all equal |
+| [`experiments/examples_hw.py`](experiments/README.md) | the 18 application examples, 67 configurations | 33 runs: whole frames (A, B, F), strips (C), tiles (D, E) | 67 runs, whole frames | 67 runs, whole frames |
+
+<p align="center"><img src="figures/examples/verification_matrix.png" width="100%"></p>
 
 The HLS C++ ([`hls/`](hls/README.md)) is written for Vitis HLS: `ap_int<W>` of the RTL's widths, AXI4-Stream
 pixels, AXI4-Lite parameters, the three algorithmic classes as templates with their pipelining pragmas. Every
@@ -88,7 +118,21 @@ runs any smoke case through Vitis HLS (C simulation, synthesis, C/RTL co-simulat
 
 <p align="center"><img src="figures/diagrams/hls_structure.png" width="100%"></p>
 
-## The argument in nine results
+## The hardware as ONNX graphs
+
+The twelve models of [`onnx/`](onnx/README.md) are the scenario datapaths as dataflow graphs: `int64` arithmetic
+with the shifts, roundings and saturations of the RTL written as integer operators, the hardware blocks as ONNX
+functions (`WeightView`, `Fir`, `ErrorSat`, `Gate`, `PlaneWaveRefs`, `HighBandRow`, `WindowTaps`, ...), the raster
+stream as a `Scan` over the pixels inside a `Loop` over the rows inside a `Loop` over the passes. The three classes
+differ in the state the loop carries: the accumulators (exact LMS), the accumulators and a FIFO of the $D$ pending
+updates (delayed LMS), or no per-sample state at all, because block LMS freezes the weights for a row
+([chapter 8](docs/08-onnx-and-hdf5.md)). The step, the delay, the taps and the window are run-time inputs.
+
+<p align="center"><img src="figures/onnx/engine_classes.png" width="100%"></p>
+
+<p align="center"><img src="figures/diagrams/onnx_mapping.png" width="100%"></p>
+
+## The argument in ten results
 
 1. **The loop sets the clock.** The LMS recursion closes a loop through two multiplications, an adder tree, the
    error subtraction and the update addition, with one register:
@@ -120,10 +164,14 @@ runs any smoke case through Vitis HLS (C simulation, synthesis, C/RTL co-simulat
 8. **A frequency can be one coefficient.** A lattice IIR notch (architecture A4) tracks stripes whose frequency
    drifts from 0.08 to 0.12 cycles/pixel with 5 multipliers: 32.66 dB, against 32.48 dB for the 128-tap canceller
    of C ([A](docs/scenarios/A.md#25-when-the-frequency-is-unknown-the-lattice-notch-a4)).
-9. **Verified word for word, twice.** 24 engine cases, 8 measured initiation intervals and 32 scenario-top cases
-   pass on the Verilog; 17 smoke cases pass on the Verilog and on the HLS C++ in both number modes; the 18 examples
-   run through both. Every multiplier maps onto one DSP48E1 ([5](docs/05-verification.md),
+9. **Verified word for word, three times.** 24 engine cases, 8 measured initiation intervals and 32 scenario-top
+   cases pass on the Verilog; 17 smoke cases pass on the Verilog, on the HLS C++ in both number modes and on the ONNX
+   models; the 18 examples run through all three. Every multiplier maps onto one DSP48E1 ([5](docs/05-verification.md),
    [6.4](docs/06-results.md#64-synthesis)).
+10. **The hardware is also a portable graph.** The twelve ONNX models compute what the tops compute, 16.9 million
+   words on the examples without a mismatch, at a few microseconds per sample on a CPU, with the step and the delay
+   as inputs; the RTL itself shows each engine's class in when an update first reaches a prediction
+   ([8](docs/08-onnx-and-hdf5.md)).
 
 ## The loop, and the three ways around it
 
@@ -145,12 +193,29 @@ HLS C++ has the same three classes ([`engines.h`](hls/include/afhls/engines.h)) 
 
 <p align="center"><img src="figures/diagrams/architecture_map.png" width="100%"></p>
 
+## When an update arrives: the six engines on the RTL
+
+The same 40 samples go through every engine twice in Icarus Verilog, the second time with an impulse in the desired
+value of sample 8. The cycle log gives each engine's initiation interval and latency; the first output that differs
+gives its algorithmic class, read off the hardware: sample 9 for exact LMS, $9+D$ for delayed LMS, the first sample of
+the next block for block LMS ([`experiments/engine_timing.py`](experiments/engine_timing.py),
+[8.9.2](docs/08-onnx-and-hdf5.md#892-the-engines-on-the-rtl-timing-and-the-update-delay)).
+
+<p align="center"><img src="figures/examples/engine_timing.png" width="100%"></p>
+
 ## What the delay and the block cost
 
 <p align="center"><img src="figures/results/delay_sweep.png" width="100%"></p>
 
 The exact DLMS bound, evaluated with the worst $64\times64$ tile, predicts where the delayed predictor diverges;
 the delays of `lms_df` and `lms_systolic` sit well inside it ([1.3](docs/01-foundations.md#images-are-not-stationary)).
+
+<p align="center"><img src="figures/examples/onnx_stability_map.png" width="100%"></p>
+
+With $S$ and $D$ as inputs of the delayed ONNX models, one file maps the whole plane: from $D=16$ up, the edge of the
+region where the weights hit the limits of the arithmetic rises one step of $S$ per doubling of $D$, as the DLMS bound
+does, and stays within one step of it in all three examples; at the examples' steps the delays cost at most 0.21 dB
+([8.9.4](docs/08-onnx-and-hdf5.md#894-design-space-maps-from-the-onnx-models)).
 
 <p align="center"><img src="figures/results/rowblock_wordlength.png" width="100%"></p>
 
@@ -179,11 +244,16 @@ afarch/                 Python models of the hardware (the reference both implem
   cost.py               time and area formulas, DLMS and block-LMS step bounds
   hdl.py, synth.py      Icarus Verilog and Yosys drivers
   hwrun.py              any scenario input through the Verilog top or the HLS top
+  onnxio.py             a numpy-only ONNX writer and reader (protocol buffers, functions, Loop / Scan bodies)
+  onnxmodels.py         the twelve ONNX models: builders, input dictionaries, onnxruntime sessions
+  h5io.py               HDF5 writer and reader (h5py, or libhdf5 through ctypes)
 rtl/                    Verilog-2005
   common/               lms_arith.vh, lms_err_unit.v, adder_tree.v
   engines/              lms_serial, lms_folded, lms_df, lms_systolic, lms_rowblock, lms_da, lms_engine
   scenarios/            window_gen, scen_a_top ... scen_f_top, cos1024_q12.hex
   baselines/            median3x3_top (median and switching median)
+onnx/                   the twelve bit-exact ONNX models of the scenario datapaths
+h5/                     HDF5 bundles: test vectors, the words of every implementation, probes, digests
 hls/                    HLS C++ for Vitis HLS
   include/afhls/        types.h, arith.h, engines.h, engine_select.h
   src/                  scen_a, scen_b, scen_c, scen_de, scen_f: the tops
@@ -191,13 +261,14 @@ hls/                    HLS C++ for Vitis HLS
   csim/                 hls_stream.h for g++ C simulation without Vitis
   scripts/              run_vitis_hls.tcl (Vitis HLS flow), gen_tables.py
 tb/                     Verilog testbenches
-sim/                    test_engines.py, test_scenarios.py: bit-exact regressions of the RTL
-smoke/                  smoke.py (every scenario, RTL and HLS), run_vitis.sh
+sim/                    test_engines.py, test_scenarios.py, test_onnx.py: bit-exact regressions
+smoke/                  smoke.py (every scenario: RTL, HLS and ONNX), run_vitis.sh
 syn/                    synth_engines.py, synth_tops.py (Yosys), vivado_ooc.tcl (Vivado, timing)
-experiments/            examples, examples_hw, algorithms, delay_sweep, rowblock_wordlength, design_space, diagrams
+experiments/            examples, examples_hw, algorithms, delay_sweep, rowblock_wordlength, design_space, diagrams,
+                        onnx_export, h5_bundles, datapath_tours, engine_timing, onnx_studies, verification_matrix
 docs/                   the chapters
 results/                csv and json outputs of every script
-figures/                algorithms/, examples/, diagrams/, results/
+figures/                algorithms/, examples/, diagrams/, results/, onnx/, h5/
 data/                   test images (CC0 / public domain)
 scripts/run_all.sh      regenerates every result and figure
 ```
@@ -205,14 +276,19 @@ scripts/run_all.sh      regenerates every result and figure
 ## Running it
 
 ```bash
-pip install -r requirements.txt               # numpy, scipy, scikit-image, matplotlib, pillow
+pip install -r requirements.txt               # numpy, scipy, scikit-image, matplotlib, pillow, onnxruntime, h5py
 sudo apt-get install iverilog yosys g++       # Icarus Verilog (RTL), Yosys (synthesis), g++ (HLS C simulation)
 
-python smoke/smoke.py                         # the smoke test: every scenario, RTL and HLS, about 2 minutes
+python smoke/smoke.py                         # the smoke test: every scenario, RTL, HLS and ONNX, about 2 minutes
+python sim/test_onnx.py                       # the 12 ONNX models on 46 cases, a few seconds
 python sim/test_engines.py                    # 24 engine cases + 8 initiation intervals, bit-exact
 python sim/test_scenarios.py                  # 32 scenario-top cases, bit-exact
 python experiments/examples.py                # the 18 application examples (about 15 minutes)
-python experiments/examples_hw.py --no-rtl    # the examples through the HLS C++ tops
+python experiments/examples_hw.py --no-rtl    # the examples through the HLS C++ tops and the ONNX models
+python experiments/onnx_export.py             # rebuild onnx/*.onnx and draw their graphs
+python experiments/h5_bundles.py --check      # read the HDF5 bundles back and check them
+python experiments/datapath_tours.py          # the six datapath tours, from the bundles
+python experiments/engine_timing.py           # the engines' timing and update delay, on the RTL
 python experiments/algorithms.py              # the algorithm figures of the six chapters
 python syn/synth_engines.py                   # Yosys cell counts of the engines
 bash scripts/run_all.sh                       # everything, in order
@@ -223,7 +299,7 @@ bash smoke/run_vitis.sh                       # C simulation, synthesis and co-s
 ```
 
 The results in this repository were produced with Python 3.13, NumPy 2.5, SciPy 1.18, Icarus Verilog 12.0,
-Yosys 0.71 and g++ 13. [`syn/vivado_ooc.tcl`](syn/vivado_ooc.tcl) runs any module through Vivado out of context
+Yosys 0.71, g++ 13, onnxruntime 1.29 and HDF5 1.10.10. [`syn/vivado_ooc.tcl`](syn/vivado_ooc.tcl) runs any module through Vivado out of context
 (place, route, timing) and [`hls/scripts/run_vitis_hls.tcl`](hls/scripts/run_vitis_hls.tcl) any smoke case through
 Vitis HLS; no Vivado or Vitis result is reported here.
 
@@ -257,5 +333,6 @@ The algorithms are those of the companion repository:
 
 ## License
 
-The code, RTL, HLS C++, documentation and figures are released under the [MIT License](LICENSE), © 2026
+The code, RTL, HLS C++, ONNX models, HDF5 bundles, documentation and figures are released under the
+[MIT License](LICENSE), © 2026
 Abdolvahab Khalili Sadaghiani. The test images in `data/` are CC0 or public domain and keep those terms.

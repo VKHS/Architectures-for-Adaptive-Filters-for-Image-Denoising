@@ -7,7 +7,7 @@ the configurations marked rtl / hls through the Verilog tops (Icarus Verilog) an
 simulation) and checks that every output word equals the model's. Both go through run(), so the three
 implementations see exactly the same input codes:
 
-    run(example, scene, config, impl)   impl = "model" | "rtl" | "hls"   ->  (output image, raw output words)
+    run(example, scene, config, impl)   impl = "model" | "rtl" | "hls" | "onnx"  ->  (output image, raw words)
 
 The raw words are what the top writes (for A in the log domain: before the exp ROM; for D/E: pixel and gate flag;
 for B: output and bias track).
@@ -450,8 +450,81 @@ def _f_frames(s, kw, kind, ar):
     return [(1, q(s["dark"]), nob, q(s["dark_ref"])), (0, q(s["noisy"]), nob, q(s["ref"]))], 1
 
 
+_ONNX = {}
+
+
+def onnx_runner():
+    """onnxruntime sessions of the models in onnx/ (afarch.onnxmodels), created once."""
+    if "r" not in _ONNX:
+        from afarch.onnxmodels import Runner
+        _ONNX["r"] = Runner(hdl.REPO / "onnx")
+    return _ONNX["r"]
+
+
+def onnx_outputs(s, c):
+    """Run the ONNX model(s) of a configuration: [(model name, input dict, output dict)], one entry per top (two for
+    the OB + channel chain of F.1). The inputs are the same Q12 codes the RTL and HLS tops receive."""
+    from afarch import onnxmodels as om
+    R, kw, kind = onnx_runner(), c.kw, c.kind
+    q = Arith().code
+    if kind == "a":
+        ar, codes, _ = _a_input(s, kw)
+        name = om.model_for("a", kw["engine"])
+        f = om.feeds("a", ar.code(s["noisy"]), engine=kw["engine"], freqs=s["freqs"], off=int(ar.code(ar.real(
+            codes).mean())), S=kw["S"], passes=kw["passes"], log_domain=kw["log"])
+    elif kind == "b":
+        name, f = "B_bias", om.feeds("b", q(s["noisy"]), S=kw["S"], mode=kw["mode"], sk=kw["sk"],
+                                     TAU=int(round(kw["tau"] * 4096)))
+    elif kind == "c":
+        name, f = om.model_for("c", kw["engine"]), om.feeds("c", q(s["noisy"]), engine=kw["engine"], S=kw["S"])
+    elif kind == "de":
+        off = int(q(np.median(s["noisy"]) if kw["gated"] else s["noisy"].mean()))
+        name = om.model_for("de", kw["engine"])
+        f = om.feeds("de", q(s["noisy"]), engine=kw["engine"], S=kw["S"], R=kw["R"], H=kw["H"], passes=kw["passes"],
+                     off=off, gated=kw["gated"])
+    elif kind == "f_ob":
+        name, f = "F_ob_dark_frame", om.feeds("f_ob", q(s["noisy"]), ob=q(s["ob"]), dark=q(s["dark"]),
+                                              dark_ob=q(s["dark_ob"]), S=kw["S"])
+    elif kind == "f_online":
+        name, f = "F_ob_online", om.feeds("f_online", q(s["noisy"]), ob=q(s["ob"]), S=kw["S"])
+    elif kind == "f_channel":
+        name, f = "F_reference_channel", om.feeds("f_channel", q(s["noisy"]), ref=q(s["ref"]), dark=q(s["dark"]),
+                                                  dark_ref=q(s["dark_ref"]), S=kw["S"])
+    elif kind == "f_ob_channel":
+        st1 = onnx_outputs(s, Config(c.label, c.cls, "f_ob", dict(S=kw["S"])))
+        img1 = Arith().real(st1[0][2]["out"])
+        return st1 + onnx_outputs(dict(s, noisy=img1), Config(c.label + " 2", c.cls, "f_channel", dict(S=kw["Sc"])))
+    else:
+        raise ValueError(kind)
+    return [(name, f, R.run(name, f))]
+
+
+def onnx_words(kind, o):
+    """The raw output words of a top from its ONNX outputs (as run() returns them)."""
+    if kind == "a":
+        return o["notch_out"].ravel().astype(np.int64)
+    if kind == "b":
+        return np.stack([o["out"].ravel(), o["bias"].ravel()], 1).astype(np.int64)
+    if kind == "de":
+        return np.stack([o["out"].ravel(), o["flags"].ravel()], 1).astype(np.int64)
+    return o["out"].ravel().astype(np.int64)
+
+
+def run_onnx(e, s, c):
+    """One configuration through its ONNX model: the same (output image, raw output words) as run()."""
+    st = onnx_outputs(s, c)
+    if c.kind == "f_ob_channel":
+        return Arith().real(st[1][2]["out"]), np.concatenate([onnx_words("f_ob", st[0][2]),
+                                                               onnx_words("f_channel", st[1][2])])
+    o = st[0][2]
+    return Arith().real(o["image"] if c.kind == "a" else o["out"]), onnx_words(c.kind, o)
+
+
 def run(e, s, c, impl, ap_types=None):
-    """One configuration of one example: (output image, raw output words of the top)."""
+    """One configuration of one example: (output image, raw output words of the top).
+    impl = "model" | "rtl" | "hls" | "vitis" | "onnx"."""
+    if impl == "onnx":
+        return run_onnx(e, s, c)
     kw, kind = c.kw, c.kind
     work = WORK / f"{e.id.replace('.', '_')}_{c.label.split(' (')[0].replace(', ', '_').replace(' ', '_')}"
     H, W = s["noisy"].shape

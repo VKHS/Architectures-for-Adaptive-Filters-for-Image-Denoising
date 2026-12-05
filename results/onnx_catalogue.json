@@ -1,0 +1,2071 @@
+{
+ "A_notch_exact": {
+  "scenario": "A",
+  "description": "notch on plane-wave references, exact LMS",
+  "file": "onnx/A_notch_exact.onnx",
+  "bytes": 151930,
+  "ir_version": 8,
+  "opset_import": {
+   "": 18,
+   "afarch.hw": 1
+  },
+  "producer": "afarch.onnxio",
+  "doc": "Scenario A, adaptive notch on synthetic plane-wave references (exact LMS). Harmonic k of the interference is the plane wave cos(2 pi (u_k i + v_k j) + phi_k); its references cos and sin come from a raster phase accumulator and a cosine ROM, the engine predicts the interference from them and its error is the cleaned pixel. With two references per harmonic the loop is Glover's notch: H(z) = (z^2 - 2 z cos w0 + 1) / (z^2 - (2 - mu C^2) z cos w0 + 1 - mu C^2), bandwidth about mu C^2 / (2 pi) cycles per sample. Optional log/exp ROMs make multiplicative bands additive. Graph: PlaneWaveRefs -> Loop (passes) -> Loop (rows) -> Scan (pixels: WeightView, Fir, ErrorSat, update) -> output + off -> ExpRom.",
+  "metadata": {
+   "author": "Abdolvahab Khalili Sadaghiani",
+   "orcid": "https://orcid.org/0000-0003-4870-2768",
+   "affiliation": "Department of Electrical Engineering, Link\u00f6ping University, Link\u00f6ping, Sweden",
+   "license": "MIT",
+   "repository": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising",
+   "version": "1.1.0",
+   "scenario": "A: adaptive notch, plane-wave references",
+   "algorithmic_class": "exact LMS",
+   "hardware_tops": "rtl/scenarios/scen_a_top.v; hls/src/scen_a.cpp",
+   "python_model": "afarch.scenarios.scenario_a",
+   "engines": "lms_serial (ENGINE=0) and lms_folded (ENGINE=1, any number of lanes P)",
+   "fixed_point": "data x, d, y, e: Q12 in 16 bits (signed, range [-8, 8)); weight view w = sat24(A >>> V): Q20 in 24 bits; accumulators A: exact sums of the update products e x (24 fraction bits), at most 48 bits; V = 2 FD - FW + S = 4 + S, so the step mu = 2^-S is a bit slice; y = sat16((2^19 + sum_k w_k x_k) >>> 20) (round half up); e = sat16(d - y)",
+   "verification": "word-for-word equal to afarch.scenarios.scenario_a, hence to the RTL and HLS tops; results/onnx_models.csv lists the checked examples",
+   "documentation": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/blob/main/docs/08-onnx-and-hdf5.md"
+  },
+  "inputs": [
+   {
+    "name": "pixels",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "Q12 codes of the frame in raster order"
+   },
+   {
+    "name": "U",
+    "elem": "int64",
+    "shape": [
+     "K"
+    ],
+    "doc": "row phase increment of each harmonic, round(u_k 2^32) mod 2^32"
+   },
+   {
+    "name": "V",
+    "elem": "int64",
+    "shape": [
+     "K"
+    ],
+    "doc": "pixel phase increment of each harmonic, round(v_k 2^32) mod 2^32"
+   },
+   {
+    "name": "off",
+    "elem": "int64",
+    "shape": [],
+    "doc": "offset removed before the notch and added back after it (in the log domain, a log code); the examples use the frame mean"
+   },
+   {
+    "name": "S",
+    "elem": "int64",
+    "shape": [],
+    "doc": "step exponent, mu = 2^-S"
+   },
+   {
+    "name": "passes",
+    "elem": "int64",
+    "shape": [],
+    "doc": "passes over the frame; the weights carry over between passes"
+   },
+   {
+    "name": "log_domain",
+    "elem": "bool",
+    "shape": [],
+    "doc": "true: log ROM before the notch and exp ROM after it"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "notch_out",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "output words of the top (last pass)"
+   },
+   {
+    "name": "image",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "cleaned frame (after the exp ROM in the log domain)"
+   },
+   {
+    "name": "prediction",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: predicted interference y (last pass)"
+   },
+   {
+    "name": "weights_rows",
+    "elem": "int32",
+    "shape": [
+     "passes",
+     "H",
+     "L"
+    ],
+    "doc": "probe: Q20 weight view at the end of every row, every pass"
+   },
+   {
+    "name": "accumulators",
+    "elem": "int64",
+    "shape": [
+     "L"
+    ],
+    "doc": "accumulators after the last pass"
+   },
+   {
+    "name": "references",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W",
+     "L"
+    ],
+    "doc": "probe: the 2K references [cos th_1, sin th_1, ...] of every pixel (Q12)"
+   }
+  ],
+  "functions": [
+   "LogRom",
+   "PlaneWaveRefs",
+   "Asr",
+   "Sat24",
+   "WeightView",
+   "Sat16",
+   "Fir",
+   "ErrorSat",
+   "ExpRom"
+  ],
+  "operator_counts": {
+   "Cast": 8,
+   "afarch.hw.LogRom": 1,
+   "Where": 2,
+   "Shape": 3,
+   "Gather": 11,
+   "Add": 6,
+   "afarch.hw.PlaneWaveRefs": 1,
+   "Sub": 6,
+   "Mul": 5,
+   "Unsqueeze": 9,
+   "Concat": 3,
+   "ConstantOfShape": 1,
+   "Loop": 2,
+   "Scan": 1,
+   "afarch.hw.WeightView": 2,
+   "afarch.hw.Fir": 1,
+   "afarch.hw.ErrorSat": 1,
+   "Identity": 14,
+   "afarch.hw.Sat16": 3,
+   "afarch.hw.ExpRom": 1,
+   "Constant": 30,
+   "Clip": 4,
+   "Range": 2,
+   "Mod": 4,
+   "Div": 2,
+   "Reshape": 1,
+   "BitShift": 1,
+   "afarch.hw.Asr": 3,
+   "afarch.hw.Sat24": 1,
+   "ReduceSum": 1
+  },
+  "nested_levels": [
+   "main",
+   "body of Loop \"passes\"",
+   "body of Loop \"rows\"",
+   "body of Scan \"pixels\""
+  ]
+ },
+ "A_notch_delayed": {
+  "scenario": "A",
+  "description": "notch on plane-wave references, delayed LMS (FIFO depth D)",
+  "file": "onnx/A_notch_delayed.onnx",
+  "bytes": 153206,
+  "ir_version": 8,
+  "opset_import": {
+   "": 18,
+   "afarch.hw": 1
+  },
+  "producer": "afarch.onnxio",
+  "doc": "Scenario A, adaptive notch on synthetic plane-wave references (delayed LMS). Harmonic k of the interference is the plane wave cos(2 pi (u_k i + v_k j) + phi_k); its references cos and sin come from a raster phase accumulator and a cosine ROM, the engine predicts the interference from them and its error is the cleaned pixel. With two references per harmonic the loop is Glover's notch: H(z) = (z^2 - 2 z cos w0 + 1) / (z^2 - (2 - mu C^2) z cos w0 + 1 - mu C^2), bandwidth about mu C^2 / (2 pi) cycles per sample. Optional log/exp ROMs make multiplicative bands additive. Graph: PlaneWaveRefs -> Loop (passes) -> Loop (rows) -> Scan (pixels: WeightView, Fir, ErrorSat, update, FIFO of depth D) -> output + off -> ExpRom.",
+  "metadata": {
+   "author": "Abdolvahab Khalili Sadaghiani",
+   "orcid": "https://orcid.org/0000-0003-4870-2768",
+   "affiliation": "Department of Electrical Engineering, Link\u00f6ping University, Link\u00f6ping, Sweden",
+   "license": "MIT",
+   "repository": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising",
+   "version": "1.1.0",
+   "scenario": "A: adaptive notch, plane-wave references",
+   "algorithmic_class": "delayed LMS",
+   "hardware_tops": "rtl/scenarios/scen_a_top.v; hls/src/scen_a.cpp",
+   "python_model": "afarch.scenarios.scenario_a",
+   "engines": "lms_df (ENGINE=2, D = tree + 3) and lms_systolic (ENGINE=3, D = L + 3)",
+   "fixed_point": "data x, d, y, e: Q12 in 16 bits (signed, range [-8, 8)); weight view w = sat24(A >>> V): Q20 in 24 bits; accumulators A: exact sums of the update products e x (24 fraction bits), at most 48 bits; V = 2 FD - FW + S = 4 + S, so the step mu = 2^-S is a bit slice; y = sat16((2^19 + sum_k w_k x_k) >>> 20) (round half up); e = sat16(d - y)",
+   "verification": "word-for-word equal to afarch.scenarios.scenario_a, hence to the RTL and HLS tops; results/onnx_models.csv lists the checked examples",
+   "documentation": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/blob/main/docs/08-onnx-and-hdf5.md"
+  },
+  "inputs": [
+   {
+    "name": "pixels",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "Q12 codes of the frame in raster order"
+   },
+   {
+    "name": "U",
+    "elem": "int64",
+    "shape": [
+     "K"
+    ],
+    "doc": "row phase increment of each harmonic, round(u_k 2^32) mod 2^32"
+   },
+   {
+    "name": "V",
+    "elem": "int64",
+    "shape": [
+     "K"
+    ],
+    "doc": "pixel phase increment of each harmonic, round(v_k 2^32) mod 2^32"
+   },
+   {
+    "name": "off",
+    "elem": "int64",
+    "shape": [],
+    "doc": "offset removed before the notch and added back after it (in the log domain, a log code); the examples use the frame mean"
+   },
+   {
+    "name": "S",
+    "elem": "int64",
+    "shape": [],
+    "doc": "step exponent, mu = 2^-S"
+   },
+   {
+    "name": "passes",
+    "elem": "int64",
+    "shape": [],
+    "doc": "passes over the frame; the weights carry over between passes"
+   },
+   {
+    "name": "log_domain",
+    "elem": "bool",
+    "shape": [],
+    "doc": "true: log ROM before the notch and exp ROM after it"
+   },
+   {
+    "name": "D",
+    "elem": "int64",
+    "shape": [],
+    "doc": "adaptation delay in samples (5 for lms_df and 7 for lms_systolic with two harmonics)"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "notch_out",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "output words of the top (last pass)"
+   },
+   {
+    "name": "image",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "cleaned frame (after the exp ROM in the log domain)"
+   },
+   {
+    "name": "prediction",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: predicted interference y (last pass)"
+   },
+   {
+    "name": "weights_rows",
+    "elem": "int32",
+    "shape": [
+     "passes",
+     "H",
+     "L"
+    ],
+    "doc": "probe: Q20 weight view at the end of every row, every pass"
+   },
+   {
+    "name": "accumulators",
+    "elem": "int64",
+    "shape": [
+     "L"
+    ],
+    "doc": "accumulators after the last pass"
+   },
+   {
+    "name": "references",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W",
+     "L"
+    ],
+    "doc": "probe: the 2K references [cos th_1, sin th_1, ...] of every pixel (Q12)"
+   }
+  ],
+  "functions": [
+   "LogRom",
+   "PlaneWaveRefs",
+   "Asr",
+   "Sat24",
+   "WeightView",
+   "Sat16",
+   "Fir",
+   "ErrorSat",
+   "ExpRom"
+  ],
+  "operator_counts": {
+   "Cast": 8,
+   "afarch.hw.LogRom": 1,
+   "Where": 2,
+   "Shape": 3,
+   "Gather": 12,
+   "Add": 7,
+   "afarch.hw.PlaneWaveRefs": 1,
+   "Sub": 6,
+   "Mul": 6,
+   "Unsqueeze": 12,
+   "Concat": 5,
+   "ConstantOfShape": 2,
+   "Loop": 2,
+   "Scan": 1,
+   "afarch.hw.WeightView": 2,
+   "afarch.hw.Fir": 1,
+   "afarch.hw.ErrorSat": 1,
+   "Slice": 1,
+   "Identity": 17,
+   "ReduceSum": 2,
+   "afarch.hw.Sat16": 3,
+   "afarch.hw.ExpRom": 1,
+   "Constant": 30,
+   "Clip": 4,
+   "Range": 2,
+   "Mod": 4,
+   "Div": 2,
+   "Reshape": 1,
+   "BitShift": 1,
+   "afarch.hw.Asr": 3,
+   "afarch.hw.Sat24": 1
+  },
+  "nested_levels": [
+   "main",
+   "body of Loop \"passes\"",
+   "body of Loop \"rows\"",
+   "body of Scan \"pixels\""
+  ]
+ },
+ "B_bias": {
+  "scenario": "B",
+  "description": "bias canceller, LMS / sign-error / gated",
+  "file": "onnx/B_bias.onnx",
+  "bytes": 5346,
+  "ir_version": 8,
+  "opset_import": {
+   "": 18,
+   "afarch.hw": 1
+  },
+  "producer": "afarch.onnxio",
+  "doc": "Scenario B, bias (drift) canceller: one weight on the constant reference x = 1, so the multiplier disappears and the weight is the bias b itself. Bacc has FD + S fraction bits, b = sat16(Bacc >>> S), e = sat16(d - b) is the output. mode 0 LMS: Bacc += e (a first-order high-pass (z - 1)/(z - (1 - mu))); mode 1 sign-error: Bacc += sgn(e) << SK (a running median, slew 2^(SK - S) codes per pixel); mode 2 gated: Bacc += e only when |e| < TAU (adapts on the background). The first pixel of every row loads b = d, so the rows are independent: the graph runs all rows at once and scans the columns (the RTL streams the same arithmetic one row after the other).",
+  "metadata": {
+   "author": "Abdolvahab Khalili Sadaghiani",
+   "orcid": "https://orcid.org/0000-0003-4870-2768",
+   "affiliation": "Department of Electrical Engineering, Link\u00f6ping University, Link\u00f6ping, Sweden",
+   "license": "MIT",
+   "repository": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising",
+   "version": "1.1.0",
+   "scenario": "B: bias canceller",
+   "algorithmic_class": "one-weight LMS on x = 1",
+   "hardware_tops": "rtl/scenarios/scen_b_top.v; hls/src/scen_b.cpp",
+   "python_model": "afarch.scenarios.bias_run",
+   "engines": "scen_b_top (II = 1, one register in the loop)",
+   "fixed_point": "data x, d, y, e: Q12 in 16 bits (signed, range [-8, 8)); weight view w = sat24(A >>> V): Q20 in 24 bits; accumulators A: exact sums of the update products e x (24 fraction bits), at most 48 bits; V = 2 FD - FW + S = 4 + S, so the step mu = 2^-S is a bit slice; y = sat16((2^19 + sum_k w_k x_k) >>> 20) (round half up); e = sat16(d - y)",
+   "verification": "word-for-word equal to afarch.scenarios.scenario_b, hence to the RTL and HLS tops; results/onnx_models.csv lists the checked examples",
+   "documentation": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/blob/main/docs/08-onnx-and-hdf5.md"
+  },
+  "inputs": [
+   {
+    "name": "pixels",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "Q12 codes"
+   },
+   {
+    "name": "S",
+    "elem": "int64",
+    "shape": [],
+    "doc": "step exponent: b = Bacc >>> S, mu = 2^-S"
+   },
+   {
+    "name": "mode",
+    "elem": "int64",
+    "shape": [],
+    "doc": "0 LMS, 1 sign-error, 2 gated"
+   },
+   {
+    "name": "SK",
+    "elem": "int64",
+    "shape": [],
+    "doc": "sign-error step shift: b moves 2^(SK - S) codes per pixel"
+   },
+   {
+    "name": "TAU",
+    "elem": "int64",
+    "shape": [],
+    "doc": "gate threshold of mode 2 in Q12 codes (0.08 -> 328)"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "output e = d - b"
+   },
+   {
+    "name": "bias",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "bias track b (second output stream of the top)"
+   }
+  ],
+  "functions": [
+   "Shl",
+   "Asr",
+   "Sat16",
+   "ErrorSat"
+  ],
+  "operator_counts": {
+   "Cast": 7,
+   "Transpose": 3,
+   "Gather": 1,
+   "afarch.hw.Shl": 2,
+   "Scan": 1,
+   "afarch.hw.Asr": 1,
+   "afarch.hw.Sat16": 2,
+   "afarch.hw.ErrorSat": 1,
+   "Sign": 1,
+   "Abs": 1,
+   "Less": 1,
+   "Where": 3,
+   "Equal": 2,
+   "Add": 1,
+   "Identity": 3,
+   "Constant": 4,
+   "BitShift": 2,
+   "Mul": 1,
+   "Mod": 1,
+   "Sub": 2,
+   "Div": 1,
+   "Clip": 1
+  },
+  "nested_levels": [
+   "main",
+   "body of Scan \"columns_2\""
+  ]
+ },
+ "C_canceller_exact": {
+  "scenario": "C",
+  "description": "line enhancer on the high band, exact LMS",
+  "file": "onnx/C_canceller_exact.onnx",
+  "bytes": 10103,
+  "ir_version": 8,
+  "opset_import": {
+   "": 18,
+   "afarch.hw": 1
+  },
+  "producer": "afarch.onnxio",
+  "doc": "Scenario C, canceller without a reference (exact LMS). The interference is narrow-band along the rows, the image is not: the front end takes the high band h = z - Gaussian(z) of every row, and the engine predicts h(j) from the delayed history x_k(j) = h(refl(j - delay - k)), k = 0 .. L - 1 (an adaptive line enhancer). The delay decorrelates the image texture, the periodic interference stays predictable; the output is the pixel minus the prediction, p - y. Graph: per row HighBandRow -> tapped delay line (Gather) -> Scan (pixels) -> p - y.",
+  "metadata": {
+   "author": "Abdolvahab Khalili Sadaghiani",
+   "orcid": "https://orcid.org/0000-0003-4870-2768",
+   "affiliation": "Department of Electrical Engineering, Link\u00f6ping University, Link\u00f6ping, Sweden",
+   "license": "MIT",
+   "repository": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising",
+   "version": "1.1.0",
+   "scenario": "C: canceller without a reference (adaptive line enhancer)",
+   "algorithmic_class": "exact LMS",
+   "hardware_tops": "rtl/scenarios/scen_c_top.v; hls/src/scen_c.cpp",
+   "python_model": "afarch.scenarios.scenario_c",
+   "engines": "lms_serial (ENGINE=0), lms_folded (ENGINE=1)",
+   "fixed_point": "data x, d, y, e: Q12 in 16 bits (signed, range [-8, 8)); weight view w = sat24(A >>> V): Q20 in 24 bits; accumulators A: exact sums of the update products e x (24 fraction bits), at most 48 bits; V = 2 FD - FW + S = 4 + S, so the step mu = 2^-S is a bit slice; y = sat16((2^19 + sum_k w_k x_k) >>> 20) (round half up); e = sat16(d - y)",
+   "verification": "word-for-word equal to afarch.scenarios.scenario_c, hence to the RTL and HLS tops; results/onnx_models.csv lists the checked examples",
+   "documentation": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/blob/main/docs/08-onnx-and-hdf5.md"
+  },
+  "inputs": [
+   {
+    "name": "pixels",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "Q12 codes"
+   },
+   {
+    "name": "S",
+    "elem": "int64",
+    "shape": [],
+    "doc": "step exponent, mu = 2^-S"
+   },
+   {
+    "name": "L",
+    "elem": "int64",
+    "shape": [],
+    "doc": "taps of the delay line (128 in the RTL examples)"
+   },
+   {
+    "name": "delay",
+    "elem": "int64",
+    "shape": [],
+    "doc": "decorrelation delay in pixels (8)"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "output p - y"
+   },
+   {
+    "name": "highband",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: high band h (desired)"
+   },
+   {
+    "name": "prediction",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: prediction y"
+   },
+   {
+    "name": "error",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: error e = h - y"
+   },
+   {
+    "name": "weights_rows",
+    "elem": "int32",
+    "shape": [
+     "H",
+     "L"
+    ],
+    "doc": "probe: Q20 weights at every row end"
+   },
+   {
+    "name": "accumulators",
+    "elem": "int64",
+    "shape": [
+     "L"
+    ],
+    "doc": "final accumulators"
+   }
+  ],
+  "functions": [
+   "Reflect",
+   "Asr",
+   "Sat16",
+   "HighBandRow",
+   "Sat24",
+   "WeightView",
+   "Fir",
+   "ErrorSat"
+  ],
+  "operator_counts": {
+   "Cast": 8,
+   "Shape": 2,
+   "Gather": 6,
+   "Add": 7,
+   "Neg": 1,
+   "Range": 5,
+   "afarch.hw.Reflect": 2,
+   "Unsqueeze": 5,
+   "Sub": 7,
+   "Concat": 1,
+   "ConstantOfShape": 1,
+   "Loop": 1,
+   "afarch.hw.HighBandRow": 1,
+   "Scan": 1,
+   "afarch.hw.WeightView": 2,
+   "afarch.hw.Fir": 1,
+   "afarch.hw.ErrorSat": 2,
+   "Mul": 3,
+   "Identity": 12,
+   "Abs": 1,
+   "Constant": 13,
+   "Greater": 1,
+   "Where": 1,
+   "BitShift": 1,
+   "Mod": 1,
+   "Div": 1,
+   "Clip": 2,
+   "ReduceSum": 2,
+   "afarch.hw.Asr": 3,
+   "afarch.hw.Sat16": 3,
+   "afarch.hw.Sat24": 1
+  },
+  "nested_levels": [
+   "main",
+   "body of Loop \"rows\"",
+   "body of Scan \"pixels\""
+  ]
+ },
+ "C_canceller_delayed": {
+  "scenario": "C",
+  "description": "line enhancer on the high band, delayed LMS",
+  "file": "onnx/C_canceller_delayed.onnx",
+  "bytes": 12558,
+  "ir_version": 8,
+  "opset_import": {
+   "": 18,
+   "afarch.hw": 1
+  },
+  "producer": "afarch.onnxio",
+  "doc": "Scenario C, canceller without a reference (delayed LMS). The interference is narrow-band along the rows, the image is not: the front end takes the high band h = z - Gaussian(z) of every row, and the engine predicts h(j) from the delayed history x_k(j) = h(refl(j - delay - k)), k = 0 .. L - 1 (an adaptive line enhancer). The delay decorrelates the image texture, the periodic interference stays predictable; the output is the pixel minus the prediction, p - y. Graph: per row HighBandRow -> tapped delay line (Gather) -> Scan (pixels, after L - 1 pre-roll steps of the pipeline) -> p - y.",
+  "metadata": {
+   "author": "Abdolvahab Khalili Sadaghiani",
+   "orcid": "https://orcid.org/0000-0003-4870-2768",
+   "affiliation": "Department of Electrical Engineering, Link\u00f6ping University, Link\u00f6ping, Sweden",
+   "license": "MIT",
+   "repository": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising",
+   "version": "1.1.0",
+   "scenario": "C: canceller without a reference (adaptive line enhancer)",
+   "algorithmic_class": "delayed LMS",
+   "hardware_tops": "rtl/scenarios/scen_c_top.v; hls/src/scen_c.cpp",
+   "python_model": "afarch.scenarios.scenario_c",
+   "engines": "lms_df (ENGINE=2, D = tree + 3 = 10 for L = 128) and lms_systolic (ENGINE=3, D = L + 3 = 131)",
+   "fixed_point": "data x, d, y, e: Q12 in 16 bits (signed, range [-8, 8)); weight view w = sat24(A >>> V): Q20 in 24 bits; accumulators A: exact sums of the update products e x (24 fraction bits), at most 48 bits; V = 2 FD - FW + S = 4 + S, so the step mu = 2^-S is a bit slice; y = sat16((2^19 + sum_k w_k x_k) >>> 20) (round half up); e = sat16(d - y)",
+   "verification": "word-for-word equal to afarch.scenarios.scenario_c, hence to the RTL and HLS tops; results/onnx_models.csv lists the checked examples",
+   "documentation": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/blob/main/docs/08-onnx-and-hdf5.md"
+  },
+  "inputs": [
+   {
+    "name": "pixels",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "Q12 codes"
+   },
+   {
+    "name": "S",
+    "elem": "int64",
+    "shape": [],
+    "doc": "step exponent, mu = 2^-S"
+   },
+   {
+    "name": "L",
+    "elem": "int64",
+    "shape": [],
+    "doc": "taps of the delay line (128 in the RTL examples)"
+   },
+   {
+    "name": "delay",
+    "elem": "int64",
+    "shape": [],
+    "doc": "decorrelation delay in pixels (8)"
+   },
+   {
+    "name": "D",
+    "elem": "int64",
+    "shape": [],
+    "doc": "adaptation delay (10 for lms_df, 131 for lms_systolic at L = 128)"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "output p - y"
+   },
+   {
+    "name": "highband",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: high band h (desired)"
+   },
+   {
+    "name": "prediction",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: prediction y"
+   },
+   {
+    "name": "error",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: error e = h - y"
+   },
+   {
+    "name": "weights_rows",
+    "elem": "int32",
+    "shape": [
+     "H",
+     "L"
+    ],
+    "doc": "probe: Q20 weights at every row end"
+   },
+   {
+    "name": "accumulators",
+    "elem": "int64",
+    "shape": [
+     "L"
+    ],
+    "doc": "final accumulators"
+   }
+  ],
+  "functions": [
+   "Reflect",
+   "Asr",
+   "Sat16",
+   "HighBandRow",
+   "Sat24",
+   "WeightView",
+   "Fir",
+   "ErrorSat"
+  ],
+  "operator_counts": {
+   "Cast": 8,
+   "Shape": 2,
+   "Gather": 7,
+   "Add": 7,
+   "Neg": 1,
+   "Range": 5,
+   "afarch.hw.Reflect": 2,
+   "Unsqueeze": 16,
+   "Sub": 8,
+   "Concat": 10,
+   "ConstantOfShape": 6,
+   "Loop": 1,
+   "afarch.hw.HighBandRow": 1,
+   "Scan": 1,
+   "afarch.hw.WeightView": 2,
+   "afarch.hw.Fir": 1,
+   "afarch.hw.ErrorSat": 2,
+   "Mul": 3,
+   "Where": 2,
+   "Slice": 4,
+   "Identity": 14,
+   "Abs": 1,
+   "Constant": 13,
+   "Greater": 1,
+   "BitShift": 1,
+   "Mod": 1,
+   "Div": 1,
+   "Clip": 2,
+   "ReduceSum": 2,
+   "afarch.hw.Asr": 3,
+   "afarch.hw.Sat16": 3,
+   "afarch.hw.Sat24": 1
+  },
+  "nested_levels": [
+   "main",
+   "body of Loop \"rows\"",
+   "body of Scan \"pixels\""
+  ]
+ },
+ "C_canceller_block": {
+  "scenario": "C",
+  "description": "line enhancer on the high band, row-block LMS",
+  "file": "onnx/C_canceller_block.onnx",
+  "bytes": 9757,
+  "ir_version": 8,
+  "opset_import": {
+   "": 18,
+   "afarch.hw": 1
+  },
+  "producer": "afarch.onnxio",
+  "doc": "Scenario C, canceller without a reference (block LMS). The interference is narrow-band along the rows, the image is not: the front end takes the high band h = z - Gaussian(z) of every row, and the engine predicts h(j) from the delayed history x_k(j) = h(refl(j - delay - k)), k = 0 .. L - 1 (an adaptive line enhancer). The delay decorrelates the image texture, the periodic interference stays predictable; the output is the pixel minus the prediction, p - y. Graph: per row HighBandRow -> tapped delay line (Gather) -> one vector filter per row and the row's summed update -> p - y.",
+  "metadata": {
+   "author": "Abdolvahab Khalili Sadaghiani",
+   "orcid": "https://orcid.org/0000-0003-4870-2768",
+   "affiliation": "Department of Electrical Engineering, Link\u00f6ping University, Link\u00f6ping, Sweden",
+   "license": "MIT",
+   "repository": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising",
+   "version": "1.1.0",
+   "scenario": "C: canceller without a reference (adaptive line enhancer)",
+   "algorithmic_class": "block LMS",
+   "hardware_tops": "rtl/scenarios/scen_c_top.v; hls/src/scen_c.cpp",
+   "python_model": "afarch.scenarios.scenario_c",
+   "engines": "lms_rowblock (ENGINE=4) and lms_da (ENGINE=5): row blocks",
+   "fixed_point": "data x, d, y, e: Q12 in 16 bits (signed, range [-8, 8)); weight view w = sat24(A >>> V): Q20 in 24 bits; accumulators A: exact sums of the update products e x (24 fraction bits), at most 48 bits; V = 2 FD - FW + S = 4 + S, so the step mu = 2^-S is a bit slice; y = sat16((2^19 + sum_k w_k x_k) >>> 20) (round half up); e = sat16(d - y)",
+   "verification": "word-for-word equal to afarch.scenarios.scenario_c, hence to the RTL and HLS tops; results/onnx_models.csv lists the checked examples",
+   "documentation": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/blob/main/docs/08-onnx-and-hdf5.md"
+  },
+  "inputs": [
+   {
+    "name": "pixels",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "Q12 codes"
+   },
+   {
+    "name": "S",
+    "elem": "int64",
+    "shape": [],
+    "doc": "step exponent, mu = 2^-S"
+   },
+   {
+    "name": "L",
+    "elem": "int64",
+    "shape": [],
+    "doc": "taps of the delay line (128 in the RTL examples)"
+   },
+   {
+    "name": "delay",
+    "elem": "int64",
+    "shape": [],
+    "doc": "decorrelation delay in pixels (8)"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "output p - y"
+   },
+   {
+    "name": "highband",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: high band h (desired)"
+   },
+   {
+    "name": "prediction",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: prediction y"
+   },
+   {
+    "name": "error",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: error e = h - y"
+   },
+   {
+    "name": "weights_rows",
+    "elem": "int32",
+    "shape": [
+     "H",
+     "L"
+    ],
+    "doc": "probe: Q20 weights at every row end"
+   },
+   {
+    "name": "accumulators",
+    "elem": "int64",
+    "shape": [
+     "L"
+    ],
+    "doc": "final accumulators"
+   }
+  ],
+  "functions": [
+   "Reflect",
+   "Asr",
+   "Sat16",
+   "HighBandRow",
+   "Sat24",
+   "WeightView",
+   "Fir",
+   "ErrorSat"
+  ],
+  "operator_counts": {
+   "Cast": 8,
+   "Shape": 2,
+   "Gather": 6,
+   "Add": 7,
+   "Neg": 1,
+   "Range": 5,
+   "afarch.hw.Reflect": 2,
+   "Unsqueeze": 6,
+   "Sub": 7,
+   "Concat": 1,
+   "ConstantOfShape": 1,
+   "Loop": 1,
+   "afarch.hw.HighBandRow": 1,
+   "afarch.hw.WeightView": 2,
+   "afarch.hw.Fir": 1,
+   "afarch.hw.ErrorSat": 2,
+   "Mul": 3,
+   "ReduceSum": 3,
+   "Identity": 8,
+   "Abs": 1,
+   "Constant": 13,
+   "Greater": 1,
+   "Where": 1,
+   "BitShift": 1,
+   "Mod": 1,
+   "Div": 1,
+   "Clip": 2,
+   "afarch.hw.Asr": 3,
+   "afarch.hw.Sat16": 3,
+   "afarch.hw.Sat24": 1
+  },
+  "nested_levels": [
+   "main",
+   "body of Loop \"rows\""
+  ]
+ },
+ "DE_blindspot_exact": {
+  "scenario": "D/E",
+  "description": "blind-spot predictor, exact LMS, optional gate",
+  "file": "onnx/DE_blindspot_exact.onnx",
+  "bytes": 16494,
+  "ir_version": 8,
+  "opset_import": {
+   "": 18,
+   "afarch.hw": 1
+  },
+  "producer": "afarch.onnxio",
+  "doc": "Scenarios D and E, self-tuning blind-spot predictor (exact LMS). The engine predicts the centre pixel from its (2R + 1)^2 window with the central (2 HOLE + 1)^2 block left out (the blind spot), so it cannot copy the pixel or its noise: with white noise E[e^2] = E[(x - y)^2] + sigma^2, and minimising the error the filter sees minimises the error against the clean image. E outputs the prediction y; D (gated) flags the samples whose error exceeds a robust threshold, freezes the update on them and replaces only them by y, and in every later pass reads its window from the previous pass's output. Graph: BlindSpotOffsets -> Loop (passes) -> Loop (rows: WindowTaps) -> Scan (pixels: WeightView, Fir, ErrorSat, Gate, update).",
+  "metadata": {
+   "author": "Abdolvahab Khalili Sadaghiani",
+   "orcid": "https://orcid.org/0000-0003-4870-2768",
+   "affiliation": "Department of Electrical Engineering, Link\u00f6ping University, Link\u00f6ping, Sweden",
+   "license": "MIT",
+   "repository": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising",
+   "version": "1.1.0",
+   "scenario": "D/E: self-tuning blind-spot predictor (D gated, E plain)",
+   "algorithmic_class": "exact LMS",
+   "hardware_tops": "rtl/scenarios/scen_de_top.v; hls/src/scen_de.cpp",
+   "python_model": "afarch.scenarios.scenario_de",
+   "engines": "lms_serial (ENGINE=0), lms_folded (ENGINE=1)",
+   "fixed_point": "data x, d, y, e: Q12 in 16 bits (signed, range [-8, 8)); weight view w = sat24(A >>> V): Q20 in 24 bits; accumulators A: exact sums of the update products e x (24 fraction bits), at most 48 bits; V = 2 FD - FW + S = 4 + S, so the step mu = 2^-S is a bit slice; y = sat16((2^19 + sum_k w_k x_k) >>> 20) (round half up); e = sat16(d - y)",
+   "verification": "word-for-word equal to afarch.scenarios.scenario_de, hence to the RTL and HLS tops; results/onnx_models.csv lists the checked examples",
+   "documentation": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/blob/main/docs/08-onnx-and-hdf5.md"
+  },
+  "inputs": [
+   {
+    "name": "pixels",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "Q12 codes"
+   },
+   {
+    "name": "S",
+    "elem": "int64",
+    "shape": [],
+    "doc": "step exponent, mu = 2^-S"
+   },
+   {
+    "name": "R",
+    "elem": "int64",
+    "shape": [],
+    "doc": "window radius: (2R + 1)^2 window"
+   },
+   {
+    "name": "HOLE",
+    "elem": "int64",
+    "shape": [],
+    "doc": "blind-spot radius: the central (2 HOLE + 1)^2 block is left out"
+   },
+   {
+    "name": "passes",
+    "elem": "int64",
+    "shape": [],
+    "doc": "passes over the frame"
+   },
+   {
+    "name": "off",
+    "elem": "int64",
+    "shape": [],
+    "doc": "offset (Q12): frame median for D, frame mean for E"
+   },
+   {
+    "name": "gated",
+    "elem": "bool",
+    "shape": [],
+    "doc": "true: D (robust gate, output replaces flagged pixels only, start weights 1/L, later passes read the previous output); false: E"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "cleaned frame (last pass)"
+   },
+   {
+    "name": "flags",
+    "elem": "bool",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "gate flags of the last pass (D)"
+   },
+   {
+    "name": "prediction",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: prediction y (last pass, centred)"
+   },
+   {
+    "name": "error",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: error e = d - y (last pass)"
+   },
+   {
+    "name": "gate_threshold",
+    "elem": "int32",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: gate threshold max((s >>> 8) << 2, t_min) at every sample of the last pass (D; 0 in the block model)"
+   },
+   {
+    "name": "weights_rows",
+    "elem": "int32",
+    "shape": [
+     "passes",
+     "H",
+     "L"
+    ],
+    "doc": "probe: Q20 weights at every row end, every pass"
+   },
+   {
+    "name": "accumulators",
+    "elem": "int64",
+    "shape": [
+     "L"
+    ],
+    "doc": "accumulators after the last pass"
+   },
+   {
+    "name": "kernel",
+    "elem": "int32",
+    "shape": [
+     "k",
+     "k"
+    ],
+    "doc": "probe: final Q20 weights placed in the window (0 in the blind spot)"
+   }
+  ],
+  "functions": [
+   "BlindSpotOffsets",
+   "Reflect",
+   "Shl",
+   "WindowTaps",
+   "Asr",
+   "Sat24",
+   "WeightView",
+   "Sat16",
+   "Fir",
+   "ErrorSat",
+   "Gate"
+  ],
+  "operator_counts": {
+   "Cast": 11,
+   "Shape": 4,
+   "Gather": 11,
+   "Add": 19,
+   "Sub": 7,
+   "afarch.hw.BlindSpotOffsets": 1,
+   "Range": 2,
+   "Unsqueeze": 10,
+   "afarch.hw.Reflect": 2,
+   "Transpose": 2,
+   "Concat": 4,
+   "ConstantOfShape": 2,
+   "Mul": 8,
+   "Div": 2,
+   "afarch.hw.Shl": 1,
+   "Where": 7,
+   "Loop": 2,
+   "afarch.hw.WindowTaps": 1,
+   "Scan": 1,
+   "afarch.hw.WeightView": 3,
+   "afarch.hw.Fir": 1,
+   "afarch.hw.ErrorSat": 1,
+   "afarch.hw.Gate": 1,
+   "And": 1,
+   "Not": 1,
+   "Identity": 27,
+   "afarch.hw.Sat16": 3,
+   "ScatterElements": 1,
+   "Reshape": 3,
+   "Constant": 21,
+   "Neg": 1,
+   "Expand": 2,
+   "Abs": 4,
+   "Max": 2,
+   "Greater": 3,
+   "Compress": 2,
+   "BitShift": 2,
+   "GatherElements": 1,
+   "Mod": 1,
+   "Clip": 2,
+   "afarch.hw.Asr": 5,
+   "afarch.hw.Sat24": 1,
+   "ReduceSum": 1
+  },
+  "nested_levels": [
+   "main",
+   "body of Loop \"passes\"",
+   "body of Loop \"rows\"",
+   "body of Scan \"pixels\""
+  ]
+ },
+ "DE_blindspot_delayed": {
+  "scenario": "D/E",
+  "description": "blind-spot predictor, delayed LMS, optional gate",
+  "file": "onnx/DE_blindspot_delayed.onnx",
+  "bytes": 17685,
+  "ir_version": 8,
+  "opset_import": {
+   "": 18,
+   "afarch.hw": 1
+  },
+  "producer": "afarch.onnxio",
+  "doc": "Scenarios D and E, self-tuning blind-spot predictor (delayed LMS). The engine predicts the centre pixel from its (2R + 1)^2 window with the central (2 HOLE + 1)^2 block left out (the blind spot), so it cannot copy the pixel or its noise: with white noise E[e^2] = E[(x - y)^2] + sigma^2, and minimising the error the filter sees minimises the error against the clean image. E outputs the prediction y; D (gated) flags the samples whose error exceeds a robust threshold, freezes the update on them and replaces only them by y, and in every later pass reads its window from the previous pass's output. Graph: BlindSpotOffsets -> Loop (passes) -> Loop (rows: WindowTaps) -> Scan (pixels: WeightView, Fir, ErrorSat, Gate, update, FIFO).",
+  "metadata": {
+   "author": "Abdolvahab Khalili Sadaghiani",
+   "orcid": "https://orcid.org/0000-0003-4870-2768",
+   "affiliation": "Department of Electrical Engineering, Link\u00f6ping University, Link\u00f6ping, Sweden",
+   "license": "MIT",
+   "repository": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising",
+   "version": "1.1.0",
+   "scenario": "D/E: self-tuning blind-spot predictor (D gated, E plain)",
+   "algorithmic_class": "delayed LMS",
+   "hardware_tops": "rtl/scenarios/scen_de_top.v; hls/src/scen_de.cpp",
+   "python_model": "afarch.scenarios.scenario_de",
+   "engines": "lms_df (ENGINE=2, D = tree + 3) and lms_systolic (ENGINE=3, D = L + 3)",
+   "fixed_point": "data x, d, y, e: Q12 in 16 bits (signed, range [-8, 8)); weight view w = sat24(A >>> V): Q20 in 24 bits; accumulators A: exact sums of the update products e x (24 fraction bits), at most 48 bits; V = 2 FD - FW + S = 4 + S, so the step mu = 2^-S is a bit slice; y = sat16((2^19 + sum_k w_k x_k) >>> 20) (round half up); e = sat16(d - y)",
+   "verification": "word-for-word equal to afarch.scenarios.scenario_de, hence to the RTL and HLS tops; results/onnx_models.csv lists the checked examples",
+   "documentation": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/blob/main/docs/08-onnx-and-hdf5.md"
+  },
+  "inputs": [
+   {
+    "name": "pixels",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "Q12 codes"
+   },
+   {
+    "name": "S",
+    "elem": "int64",
+    "shape": [],
+    "doc": "step exponent, mu = 2^-S"
+   },
+   {
+    "name": "R",
+    "elem": "int64",
+    "shape": [],
+    "doc": "window radius: (2R + 1)^2 window"
+   },
+   {
+    "name": "HOLE",
+    "elem": "int64",
+    "shape": [],
+    "doc": "blind-spot radius: the central (2 HOLE + 1)^2 block is left out"
+   },
+   {
+    "name": "passes",
+    "elem": "int64",
+    "shape": [],
+    "doc": "passes over the frame"
+   },
+   {
+    "name": "off",
+    "elem": "int64",
+    "shape": [],
+    "doc": "offset (Q12): frame median for D, frame mean for E"
+   },
+   {
+    "name": "gated",
+    "elem": "bool",
+    "shape": [],
+    "doc": "true: D (robust gate, output replaces flagged pixels only, start weights 1/L, later passes read the previous output); false: E"
+   },
+   {
+    "name": "D",
+    "elem": "int64",
+    "shape": [],
+    "doc": "adaptation delay (tree + 3 for lms_df, L + 3 for lms_systolic)"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "cleaned frame (last pass)"
+   },
+   {
+    "name": "flags",
+    "elem": "bool",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "gate flags of the last pass (D)"
+   },
+   {
+    "name": "prediction",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: prediction y (last pass, centred)"
+   },
+   {
+    "name": "error",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: error e = d - y (last pass)"
+   },
+   {
+    "name": "gate_threshold",
+    "elem": "int32",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: gate threshold max((s >>> 8) << 2, t_min) at every sample of the last pass (D; 0 in the block model)"
+   },
+   {
+    "name": "weights_rows",
+    "elem": "int32",
+    "shape": [
+     "passes",
+     "H",
+     "L"
+    ],
+    "doc": "probe: Q20 weights at every row end, every pass"
+   },
+   {
+    "name": "accumulators",
+    "elem": "int64",
+    "shape": [
+     "L"
+    ],
+    "doc": "accumulators after the last pass"
+   },
+   {
+    "name": "kernel",
+    "elem": "int32",
+    "shape": [
+     "k",
+     "k"
+    ],
+    "doc": "probe: final Q20 weights placed in the window (0 in the blind spot)"
+   }
+  ],
+  "functions": [
+   "BlindSpotOffsets",
+   "Reflect",
+   "Shl",
+   "WindowTaps",
+   "Asr",
+   "Sat24",
+   "WeightView",
+   "Sat16",
+   "Fir",
+   "ErrorSat",
+   "Gate"
+  ],
+  "operator_counts": {
+   "Cast": 11,
+   "Shape": 4,
+   "Gather": 12,
+   "Add": 20,
+   "Sub": 7,
+   "afarch.hw.BlindSpotOffsets": 1,
+   "Range": 2,
+   "Unsqueeze": 13,
+   "afarch.hw.Reflect": 2,
+   "Transpose": 2,
+   "Concat": 6,
+   "ConstantOfShape": 3,
+   "Mul": 9,
+   "Div": 2,
+   "afarch.hw.Shl": 1,
+   "Where": 7,
+   "Loop": 2,
+   "afarch.hw.WindowTaps": 1,
+   "Scan": 1,
+   "afarch.hw.WeightView": 3,
+   "afarch.hw.Fir": 1,
+   "afarch.hw.ErrorSat": 1,
+   "afarch.hw.Gate": 1,
+   "And": 1,
+   "Not": 1,
+   "Slice": 1,
+   "Identity": 30,
+   "ReduceSum": 2,
+   "afarch.hw.Sat16": 3,
+   "ScatterElements": 1,
+   "Reshape": 3,
+   "Constant": 21,
+   "Neg": 1,
+   "Expand": 2,
+   "Abs": 4,
+   "Max": 2,
+   "Greater": 3,
+   "Compress": 2,
+   "BitShift": 2,
+   "GatherElements": 1,
+   "Mod": 1,
+   "Clip": 2,
+   "afarch.hw.Asr": 5,
+   "afarch.hw.Sat24": 1
+  },
+  "nested_levels": [
+   "main",
+   "body of Loop \"passes\"",
+   "body of Loop \"rows\"",
+   "body of Scan \"pixels\""
+  ]
+ },
+ "DE_blindspot_block": {
+  "scenario": "D/E",
+  "description": "blind-spot predictor, row-block LMS",
+  "file": "onnx/DE_blindspot_block.onnx",
+  "bytes": 13155,
+  "ir_version": 8,
+  "opset_import": {
+   "": 18,
+   "afarch.hw": 1
+  },
+  "producer": "afarch.onnxio",
+  "doc": "Scenarios D and E, self-tuning blind-spot predictor (block LMS). The engine predicts the centre pixel from its (2R + 1)^2 window with the central (2 HOLE + 1)^2 block left out (the blind spot), so it cannot copy the pixel or its noise: with white noise E[e^2] = E[(x - y)^2] + sigma^2, and minimising the error the filter sees minimises the error against the clean image. E outputs the prediction y; D (gated) flags the samples whose error exceeds a robust threshold, freezes the update on them and replaces only them by y, and in every later pass reads its window from the previous pass's output. Graph: BlindSpotOffsets -> Loop (passes) -> Loop (rows: WindowTaps) -> row-wide filter and the row's summed update.",
+  "metadata": {
+   "author": "Abdolvahab Khalili Sadaghiani",
+   "orcid": "https://orcid.org/0000-0003-4870-2768",
+   "affiliation": "Department of Electrical Engineering, Link\u00f6ping University, Link\u00f6ping, Sweden",
+   "license": "MIT",
+   "repository": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising",
+   "version": "1.1.0",
+   "scenario": "D/E: self-tuning blind-spot predictor (D gated, E plain)",
+   "algorithmic_class": "block LMS",
+   "hardware_tops": "rtl/scenarios/scen_de_top.v; hls/src/scen_de.cpp",
+   "python_model": "afarch.scenarios.scenario_de",
+   "engines": "lms_rowblock (ENGINE=4) and lms_da (ENGINE=5): row blocks",
+   "fixed_point": "data x, d, y, e: Q12 in 16 bits (signed, range [-8, 8)); weight view w = sat24(A >>> V): Q20 in 24 bits; accumulators A: exact sums of the update products e x (24 fraction bits), at most 48 bits; V = 2 FD - FW + S = 4 + S, so the step mu = 2^-S is a bit slice; y = sat16((2^19 + sum_k w_k x_k) >>> 20) (round half up); e = sat16(d - y)",
+   "verification": "word-for-word equal to afarch.scenarios.scenario_de, hence to the RTL and HLS tops; results/onnx_models.csv lists the checked examples",
+   "documentation": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/blob/main/docs/08-onnx-and-hdf5.md"
+  },
+  "inputs": [
+   {
+    "name": "pixels",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "Q12 codes"
+   },
+   {
+    "name": "S",
+    "elem": "int64",
+    "shape": [],
+    "doc": "step exponent, mu = 2^-S"
+   },
+   {
+    "name": "R",
+    "elem": "int64",
+    "shape": [],
+    "doc": "window radius: (2R + 1)^2 window"
+   },
+   {
+    "name": "HOLE",
+    "elem": "int64",
+    "shape": [],
+    "doc": "blind-spot radius: the central (2 HOLE + 1)^2 block is left out"
+   },
+   {
+    "name": "passes",
+    "elem": "int64",
+    "shape": [],
+    "doc": "passes over the frame"
+   },
+   {
+    "name": "off",
+    "elem": "int64",
+    "shape": [],
+    "doc": "offset (Q12): frame median for D, frame mean for E"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "cleaned frame (last pass)"
+   },
+   {
+    "name": "flags",
+    "elem": "bool",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "gate flags of the last pass (D)"
+   },
+   {
+    "name": "prediction",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: prediction y (last pass, centred)"
+   },
+   {
+    "name": "error",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: error e = d - y (last pass)"
+   },
+   {
+    "name": "gate_threshold",
+    "elem": "int32",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: gate threshold max((s >>> 8) << 2, t_min) at every sample of the last pass (D; 0 in the block model)"
+   },
+   {
+    "name": "weights_rows",
+    "elem": "int32",
+    "shape": [
+     "passes",
+     "H",
+     "L"
+    ],
+    "doc": "probe: Q20 weights at every row end, every pass"
+   },
+   {
+    "name": "accumulators",
+    "elem": "int64",
+    "shape": [
+     "L"
+    ],
+    "doc": "accumulators after the last pass"
+   },
+   {
+    "name": "kernel",
+    "elem": "int32",
+    "shape": [
+     "k",
+     "k"
+    ],
+    "doc": "probe: final Q20 weights placed in the window (0 in the blind spot)"
+   }
+  ],
+  "functions": [
+   "BlindSpotOffsets",
+   "Reflect",
+   "WindowTaps",
+   "Asr",
+   "Sat24",
+   "WeightView",
+   "Sat16",
+   "Fir",
+   "ErrorSat"
+  ],
+  "operator_counts": {
+   "Cast": 9,
+   "Shape": 6,
+   "Gather": 11,
+   "Add": 15,
+   "Sub": 6,
+   "afarch.hw.BlindSpotOffsets": 1,
+   "Range": 2,
+   "Unsqueeze": 11,
+   "afarch.hw.Reflect": 2,
+   "Transpose": 2,
+   "Concat": 4,
+   "ConstantOfShape": 4,
+   "Loop": 2,
+   "afarch.hw.WindowTaps": 1,
+   "afarch.hw.WeightView": 3,
+   "afarch.hw.Fir": 1,
+   "afarch.hw.ErrorSat": 1,
+   "Mul": 4,
+   "ReduceSum": 2,
+   "Identity": 18,
+   "afarch.hw.Sat16": 3,
+   "ScatterElements": 1,
+   "Reshape": 3,
+   "Constant": 14,
+   "Neg": 1,
+   "Expand": 2,
+   "Abs": 3,
+   "Max": 1,
+   "Greater": 2,
+   "Compress": 2,
+   "Where": 1,
+   "GatherElements": 1,
+   "BitShift": 1,
+   "Mod": 1,
+   "Div": 1,
+   "Clip": 2,
+   "afarch.hw.Asr": 2,
+   "afarch.hw.Sat24": 1
+  },
+  "nested_levels": [
+   "main",
+   "body of Loop \"passes\"",
+   "body of Loop \"rows\""
+  ]
+ },
+ "F_ob_dark_frame": {
+  "scenario": "F",
+  "description": "optical-black reference, trained on a dark frame",
+  "file": "onnx/F_ob_dark_frame.onnx",
+  "bytes": 8135,
+  "ir_version": 8,
+  "opset_import": {
+   "": 18,
+   "afarch.hw": 1
+  },
+  "producer": "afarch.onnxio",
+  "doc": "Scenario F with optical-black columns, trained on a dark frame (scen_f_top modes 1 then 0). The row reference x = (sum of the row's 2^log2n OB pixels) >>> log2n sees the row banding and no scene; one weight w is trained on dark frames (desired = the dark pixel, Wiener weight w_OB = sigma_c^2 / (sigma_c^2 + sigma'^2 / N)), then frozen: out = pixel - sat16((2^19 + w x) >>> 20). Graph: ObMean -> Loop (passes) -> Loop (rows) -> Scan (pixels: one-tap LMS) -> frozen correction of the frame.",
+  "metadata": {
+   "author": "Abdolvahab Khalili Sadaghiani",
+   "orcid": "https://orcid.org/0000-0003-4870-2768",
+   "affiliation": "Department of Electrical Engineering, Link\u00f6ping University, Link\u00f6ping, Sweden",
+   "license": "MIT",
+   "repository": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising",
+   "version": "1.1.0",
+   "scenario": "F: reference-sensor canceller",
+   "algorithmic_class": "exact LMS, one tap (trained, then frozen)",
+   "hardware_tops": "rtl/scenarios/scen_f_top.v; hls/src/scen_f.cpp",
+   "python_model": "afarch.scenarios.scenario_f_row",
+   "engines": "scen_f_top with lms_serial (L = 1)",
+   "fixed_point": "data x, d, y, e: Q12 in 16 bits (signed, range [-8, 8)); weight view w = sat24(A >>> V): Q20 in 24 bits; accumulators A: exact sums of the update products e x (24 fraction bits), at most 48 bits; V = 2 FD - FW + S = 4 + S, so the step mu = 2^-S is a bit slice; y = sat16((2^19 + sum_k w_k x_k) >>> 20) (round half up); e = sat16(d - y)",
+   "verification": "word-for-word equal to afarch.scenarios.scenario_f_row, hence to the RTL and HLS tops; results/onnx_models.csv lists the checked examples",
+   "documentation": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/blob/main/docs/08-onnx-and-hdf5.md"
+  },
+  "inputs": [
+   {
+    "name": "pixels",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "scene frame, Q12"
+   },
+   {
+    "name": "ob",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "N"
+    ],
+    "doc": "optical-black columns of the scene frame"
+   },
+   {
+    "name": "dark",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "dark frame (training)"
+   },
+   {
+    "name": "dark_ob",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "N"
+    ],
+    "doc": "optical-black columns of the dark frame"
+   },
+   {
+    "name": "S",
+    "elem": "int64",
+    "shape": [],
+    "doc": "step exponent"
+   },
+   {
+    "name": "passes",
+    "elem": "int64",
+    "shape": [],
+    "doc": "training passes over the dark frame (3)"
+   },
+   {
+    "name": "log2n",
+    "elem": "int64",
+    "shape": [],
+    "doc": "log2 of the number of OB columns (4)"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "corrected frame"
+   },
+   {
+    "name": "correction",
+    "elem": "int16",
+    "shape": [
+     "H"
+    ],
+    "doc": "probe: correction of every row"
+   },
+   {
+    "name": "ob_mean",
+    "elem": "int16",
+    "shape": [
+     "H"
+    ],
+    "doc": "probe: OB reference of every row"
+   },
+   {
+    "name": "weights_rows",
+    "elem": "int32",
+    "shape": [
+     "passes",
+     "H"
+    ],
+    "doc": "probe: Q20 weight during training, at every row end"
+   },
+   {
+    "name": "accumulators",
+    "elem": "int64",
+    "shape": [
+     1
+    ],
+    "doc": "trained accumulator"
+   }
+  ],
+  "functions": [
+   "Asr",
+   "ObMean",
+   "Sat24",
+   "WeightView",
+   "Sat16",
+   "Fir",
+   "ErrorSat"
+  ],
+  "operator_counts": {
+   "Add": 3,
+   "Cast": 10,
+   "afarch.hw.ObMean": 2,
+   "Shape": 1,
+   "Gather": 3,
+   "Loop": 2,
+   "Unsqueeze": 3,
+   "Scan": 1,
+   "afarch.hw.WeightView": 3,
+   "afarch.hw.Fir": 2,
+   "afarch.hw.ErrorSat": 2,
+   "Mul": 2,
+   "Identity": 9,
+   "Squeeze": 1,
+   "Constant": 9,
+   "BitShift": 1,
+   "Mod": 1,
+   "Sub": 2,
+   "Div": 1,
+   "ReduceSum": 2,
+   "afarch.hw.Asr": 3,
+   "Clip": 2,
+   "afarch.hw.Sat24": 1,
+   "afarch.hw.Sat16": 2
+  },
+  "nested_levels": [
+   "main",
+   "body of Loop \"passes\"",
+   "body of Loop \"rows\"",
+   "body of Scan \"pixels\""
+  ]
+ },
+ "F_ob_online": {
+  "scenario": "F",
+  "description": "optical-black reference, online leave-one-out adaptation",
+  "file": "onnx/F_ob_online.onnx",
+  "bytes": 8008,
+  "ir_version": 8,
+  "opset_import": {
+   "": 18,
+   "afarch.hw": 1
+  },
+  "producer": "afarch.onnxio",
+  "doc": "Scenario F with optical-black columns, online (scen_f_top mode 2): during the OB readout of every row the weight adapts on each OB pixel ob_k with the leave-one-out reference x_k = (sum - ob_k) / (N - 1) (the reciprocal is a Q12 constant), so the reference never contains the pixel's own noise; then the row's scene pixels are corrected with the frozen weight and the full OB mean. No dark frame; starts from w = 0. Graph: Loop (rows) -> Scan (OB pixels: one-tap LMS) -> row correction.",
+  "metadata": {
+   "author": "Abdolvahab Khalili Sadaghiani",
+   "orcid": "https://orcid.org/0000-0003-4870-2768",
+   "affiliation": "Department of Electrical Engineering, Link\u00f6ping University, Link\u00f6ping, Sweden",
+   "license": "MIT",
+   "repository": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising",
+   "version": "1.1.0",
+   "scenario": "F: reference-sensor canceller",
+   "algorithmic_class": "exact LMS, one tap (online, leave-one-out)",
+   "hardware_tops": "rtl/scenarios/scen_f_top.v; hls/src/scen_f.cpp",
+   "python_model": "afarch.scenarios.scenario_f_online",
+   "engines": "scen_f_top with lms_serial (L = 1)",
+   "fixed_point": "data x, d, y, e: Q12 in 16 bits (signed, range [-8, 8)); weight view w = sat24(A >>> V): Q20 in 24 bits; accumulators A: exact sums of the update products e x (24 fraction bits), at most 48 bits; V = 2 FD - FW + S = 4 + S, so the step mu = 2^-S is a bit slice; y = sat16((2^19 + sum_k w_k x_k) >>> 20) (round half up); e = sat16(d - y)",
+   "verification": "word-for-word equal to afarch.scenarios.scenario_f_online, hence to the RTL and HLS tops; results/onnx_models.csv lists the checked examples",
+   "documentation": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/blob/main/docs/08-onnx-and-hdf5.md"
+  },
+  "inputs": [
+   {
+    "name": "pixels",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "scene frame, Q12"
+   },
+   {
+    "name": "ob",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "N"
+    ],
+    "doc": "optical-black columns (N = 2^log2n)"
+   },
+   {
+    "name": "S",
+    "elem": "int64",
+    "shape": [],
+    "doc": "step exponent (negative values: mu > 1 is allowed for this one-tap loop)"
+   },
+   {
+    "name": "log2n",
+    "elem": "int64",
+    "shape": [],
+    "doc": "log2 of the number of OB columns"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "corrected frame"
+   },
+   {
+    "name": "weights_rows",
+    "elem": "int32",
+    "shape": [
+     "H"
+    ],
+    "doc": "probe: Q20 weight used on every row"
+   },
+   {
+    "name": "ob_mean",
+    "elem": "int16",
+    "shape": [
+     "H"
+    ],
+    "doc": "probe: OB reference of every row"
+   },
+   {
+    "name": "correction",
+    "elem": "int16",
+    "shape": [
+     "H"
+    ],
+    "doc": "probe: correction of every row"
+   },
+   {
+    "name": "accumulators",
+    "elem": "int64",
+    "shape": [
+     1
+    ],
+    "doc": "final accumulator"
+   }
+  ],
+  "functions": [
+   "Shl",
+   "Asr",
+   "Sat24",
+   "WeightView",
+   "Sat16",
+   "Fir",
+   "ErrorSat"
+  ],
+  "operator_counts": {
+   "Add": 4,
+   "Cast": 10,
+   "Shape": 1,
+   "Gather": 3,
+   "afarch.hw.Shl": 1,
+   "Sub": 4,
+   "Div": 3,
+   "Loop": 1,
+   "ReduceSum": 2,
+   "Mul": 4,
+   "afarch.hw.Asr": 4,
+   "Unsqueeze": 2,
+   "Scan": 1,
+   "afarch.hw.WeightView": 2,
+   "afarch.hw.Fir": 2,
+   "afarch.hw.ErrorSat": 2,
+   "Identity": 9,
+   "Squeeze": 1,
+   "Constant": 9,
+   "BitShift": 2,
+   "Mod": 1,
+   "Clip": 2,
+   "afarch.hw.Sat24": 1,
+   "afarch.hw.Sat16": 2
+  },
+  "nested_levels": [
+   "main",
+   "body of Loop \"rows\"",
+   "body of Scan \"ob_pixels\""
+  ]
+ },
+ "F_reference_channel": {
+  "scenario": "F",
+  "description": "reference output channel, trained on a dark frame",
+  "file": "onnx/F_reference_channel.onnx",
+  "bytes": 6147,
+  "ir_version": 8,
+  "opset_import": {
+   "": 18,
+   "afarch.hw": 1
+  },
+  "producer": "afarch.onnxio",
+  "doc": "Scenario F with a reference channel (scen_f_top, XSEL = 1): one tap on the concurrent sample of a reference output that sees the readout noise but no scene (telegraph noise, pickup). Trained on a dark frame (desired = dark pixel, x = dark reference), then frozen: out = pixel - sat16((2^19 + w ref) >>> 20). Graph: Scan (dark pixels: one-tap LMS) -> frozen correction of the frame.",
+  "metadata": {
+   "author": "Abdolvahab Khalili Sadaghiani",
+   "orcid": "https://orcid.org/0000-0003-4870-2768",
+   "affiliation": "Department of Electrical Engineering, Link\u00f6ping University, Link\u00f6ping, Sweden",
+   "license": "MIT",
+   "repository": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising",
+   "version": "1.1.0",
+   "scenario": "F: reference-sensor canceller",
+   "algorithmic_class": "exact LMS, one tap (trained, then frozen)",
+   "hardware_tops": "rtl/scenarios/scen_f_top.v; hls/src/scen_f.cpp",
+   "python_model": "afarch.scenarios.scenario_f_channel",
+   "engines": "scen_f_top with lms_serial (L = 1)",
+   "fixed_point": "data x, d, y, e: Q12 in 16 bits (signed, range [-8, 8)); weight view w = sat24(A >>> V): Q20 in 24 bits; accumulators A: exact sums of the update products e x (24 fraction bits), at most 48 bits; V = 2 FD - FW + S = 4 + S, so the step mu = 2^-S is a bit slice; y = sat16((2^19 + sum_k w_k x_k) >>> 20) (round half up); e = sat16(d - y)",
+   "verification": "word-for-word equal to afarch.scenarios.scenario_f_channel, hence to the RTL and HLS tops; results/onnx_models.csv lists the checked examples",
+   "documentation": "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/blob/main/docs/08-onnx-and-hdf5.md"
+  },
+  "inputs": [
+   {
+    "name": "pixels",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "scene frame, Q12"
+   },
+   {
+    "name": "ref",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "reference output, concurrent with the pixels"
+   },
+   {
+    "name": "dark",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "dark frame (training)"
+   },
+   {
+    "name": "dark_ref",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "reference output during the dark frame"
+   },
+   {
+    "name": "S",
+    "elem": "int64",
+    "shape": [],
+    "doc": "step exponent"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "out",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "corrected frame"
+   },
+   {
+    "name": "prediction",
+    "elem": "int16",
+    "shape": [
+     "H",
+     "W"
+    ],
+    "doc": "probe: predicted readout noise"
+   },
+   {
+    "name": "accumulators",
+    "elem": "int64",
+    "shape": [
+     1
+    ],
+    "doc": "trained accumulator"
+   }
+  ],
+  "functions": [
+   "Asr",
+   "Sat24",
+   "WeightView",
+   "Sat16",
+   "Fir",
+   "ErrorSat"
+  ],
+  "operator_counts": {
+   "Add": 3,
+   "Cast": 8,
+   "Reshape": 2,
+   "Scan": 1,
+   "afarch.hw.WeightView": 2,
+   "afarch.hw.Fir": 2,
+   "afarch.hw.ErrorSat": 2,
+   "Mul": 2,
+   "Identity": 3,
+   "Unsqueeze": 1,
+   "Constant": 8,
+   "BitShift": 1,
+   "Mod": 1,
+   "Sub": 2,
+   "Div": 1,
+   "Clip": 2,
+   "afarch.hw.Asr": 2,
+   "afarch.hw.Sat24": 1,
+   "ReduceSum": 1,
+   "afarch.hw.Sat16": 2
+  },
+  "nested_levels": [
+   "main",
+   "body of Scan \"dark_pixels\""
+  ]
+ }
+}

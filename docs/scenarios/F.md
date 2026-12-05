@@ -17,6 +17,8 @@ weight per reference scales it onto the interference, and the weight is best lea
 | architectures | **F1** frozen weight, **F2** online on the OB pixels, **F3** dark-frame calibration: `mode` 0, 2, 1 of one top |
 | RTL | [`rtl/scenarios/scen_f_top.v`](../../rtl/scenarios/scen_f_top.v) |
 | HLS C++ | [`hls/src/scen_f.cpp`](../../hls/src/scen_f.cpp), `scen_f_top` |
+| ONNX | [`onnx/`](../../onnx/README.md): [`F_ob_dark_frame`](../../figures/onnx/graph_F_ob_dark_frame.png), [`F_ob_online`](../../figures/onnx/graph_F_ob_online.png), [`F_reference_channel`](../../figures/onnx/graph_F_reference_channel.png) |
+| HDF5 bundle | [`h5/F_reference_sensor.h5`](../../h5/README.md): test vectors, the words of every implementation, probes |
 | examples | [F.1](#f1-row-banding-and-readout-telegraph-on-a-faint-field) both references · [F.2](#f2-row-banding-with-optical-black-columns) OB columns · [F.3](#f3-readout-telegraph-noise-with-a-reference-output) reference channel |
 | smoke test | `python smoke/smoke.py F`: `F_ob_cal`, `F_online`, `F_channel` |
 | algorithm | [companion repository, scenario F](https://github.com/VKHS/Adaptive-Filters-for-Image-Denoising/blob/main/docs/F_reference_canceller.md) |
@@ -150,8 +152,8 @@ $\color{red}{3}$ DSP.
 
 ## 5. Examples
 
-Every example is reproduced word for word, over the whole scene frame, by the HLS C++ top and by the Verilog top;
-the scene frame comes after the calibration frames of its sequence, whose weights it carries.
+Every example is reproduced word for word, over the whole scene frame, by the HLS C++ top, the Verilog top and the
+ONNX models; the scene frame comes after the calibration frames of its sequence, whose weights it carries.
 
 ### F.1 Row banding and readout telegraph on a faint field
 
@@ -177,6 +179,7 @@ the scene. The fixed-point pipeline is 0.05 dB from floating point.
 |---|---|---|---|
 | HLS C++, whole frames | OB (4 frames), OB online (1 frame), OB + channel (4 + 2 frames) | 262 144 per scene frame | all |
 | RTL, whole frames | the same three | 262 144 per scene frame | all |
+| ONNX Runtime, whole frames | `F_ob_dark_frame`, `F_ob_online`, `F_ob_dark_frame` then `F_reference_channel` | 262 144 per scene frame | all |
 
 ### F.2 Row banding with optical-black columns
 
@@ -197,6 +200,7 @@ The banding is removed down to the floor of 2.3: 9.3 dB gained with one tap.
 |---|---|---|---|
 | HLS C++, whole frames | OB dark frame (4 frames), OB online | 262 144 per scene frame | all |
 | RTL, whole frames | the same two | 262 144 per scene frame | all |
+| ONNX Runtime, whole frames | `F_ob_dark_frame`, `F_ob_online` | 262 144 per scene frame | all |
 
 ### F.3 Readout telegraph noise with a reference output
 
@@ -215,19 +219,85 @@ output with $g=0.8$, and a dark frame.
 |---|---|---|---|
 | HLS C++, whole frames | channel (dark frame + scene) | 262 144 per scene frame | all |
 | RTL, whole frames | the same | 262 144 per scene frame | all |
+| ONNX Runtime, whole frames | `F_reference_channel` | 262 144 per scene frame | all |
 
 ## 6. Smoke test
 
 A 40 x 10 crop with banding, telegraph and 16 OB columns, as frame sequences through the RTL top (with 10 % random
-idle cycles) and the HLS top; every output word of every frame must equal the model's:
+idle cycles) and the HLS top; every output word of every frame must equal the model's. The ONNX models take the
+dark frame and the scene frame and return the corrected scene, compared with the last frame of the sequence:
 
-| case | sequence | RTL | HLS C++ (int64 and ap_int) |
-|---|---|---|---|
-| `F_ob_cal` | OB reference: two dark frames (`mode` 1), then a frozen frame, $S=1$ | PASS | PASS |
-| `F_online` | OB reference online (`mode` 2), $S=-3$ | PASS | PASS |
-| `F_channel` | reference channel: a dark frame, then a frozen frame, $S=-1$ | PASS | PASS |
+| case | sequence | RTL | HLS C++ (int64 and ap_int) | ONNX (onnxruntime) |
+|---|---|---|---|---|
+| `F_ob_cal` | OB reference: two dark frames (`mode` 1), then a frozen frame, $S=1$ | PASS | PASS | PASS |
+| `F_online` | OB reference online (`mode` 2), $S=-3$ | PASS | PASS | PASS |
+| `F_channel` | reference channel: a dark frame, then a frozen frame, $S=-1$ | PASS | PASS | PASS |
 
 ```bash
 python smoke/smoke.py F
 bash smoke/run_vitis.sh F          # with Vitis HLS installed
+```
+
+## 7. The ONNX model, the HDF5 bundle and a tour of the datapath
+
+The top is also an ONNX graph for each way of learning the weight, which onnxruntime runs word for word
+([chapter 8](../08-onnx-and-hdf5.md)), and the scenario has an HDF5 bundle,
+[`h5/F_reference_sensor.h5`](../../h5/README.md), with its test vectors, the words of every implementation and the
+references and weights of the cancellers; the tour reads one example out of the bundle.
+
+### 7.1 The ONNX models
+
+| model | `scen_f_top` | run-time inputs | outputs |
+|---|---|---|---|
+| [`F_ob_dark_frame.onnx`](../../onnx/F_ob_dark_frame.onnx) | `XSEL` = 0, `mode` 1 on the dark frame, then 0 | `pixels`, `ob`, `dark`, `dark_ob`, `S`, `passes`, `log2n` | `out`; probes `correction`, `ob_mean`, `weights_rows`, `accumulators` |
+| [`F_ob_online.onnx`](../../onnx/F_ob_online.onnx) | `XSEL` = 0, `mode` 2 | `pixels`, `ob`, `S`, `log2n` | `out`; probes `weights_rows`, `ob_mean`, `correction`, `accumulators` |
+| [`F_reference_channel.onnx`](../../onnx/F_reference_channel.onnx) | `XSEL` = 1, `mode` 1 on the dark frame, then 0 | `pixels`, `ref`, `dark`, `dark_ref`, `S` | `out`; probes `prediction`, `accumulators` |
+
+`ob` holds the optical-black columns of every row ($2^{\mathrm{log2n}}$ of them) and `ref` the reference output, concurrent
+with the pixels; `dark`, `dark_ob` and `dark_ref` are the dark frame with its references, on which the weight is
+trained for `passes` passes and then frozen for the scene (2.2). `ObMean` is the row reference of the optical-black
+columns, their sum shifted by `log2n`. The probes are the reference and the correction of every row, the weight at
+every row end of the training and the trained accumulator:
+
+<p align="center"><img src="../../figures/onnx/graph_F_ob_dark_frame.png" width="62%"></p>
+
+### 7.2 A tour of the datapath
+
+<p align="center"><img src="../../figures/examples/tour_F.png" width="100%"></p>
+
+Example F.1: two tops in series, as on the sensor, the OB canceller (`F_ob_dark_frame`, $S=1$) and then the channel
+canceller (`F_reference_channel`, $S=-1$), each trained on the dark frame and frozen for the scene. In the strip
+`ObMean` averages the 16 OB columns of a row into $x_{ob}$, the first top subtracts $w_{OB}x_{ob}$ from every pixel of
+the row, and the second subtracts $w_{ch}$ times the reference output, sample by sample. Probes: (1) the OB reference,
+(2) the frame after the OB canceller, (3) the channel's prediction, (4) the output. The frames show the order of the
+work: the OB canceller takes out the row banding, the channel's prediction is the telegraph pattern of the readout,
+and the output is the faint field without either. The first plot sets the correction $w_{OB}x_{ob}$ of every row
+against the true banding: they agree row by row, and the RMS of the row means of the error in the crop falls from
+0.0343 to 0.0144, which is the telegraph noise left for the channel (0.0040 after it). Along row 346 the channel's
+prediction sits on the telegraph level, with the read noise of the reference output scaled by $w_{ch}$. The weights:
+$w_{OB}$ during the three training passes, frozen at 0.984 (Wiener 0.993), and $w_{ch}$ frozen at 1.005 (Wiener
+1.065); with steps of $2^{-1}$ and $2$ the one-tap loops follow the noise of every row, which is the spread of $w_{OB}$
+around its mean (0.11 RMS in the last pass).
+
+### 7.3 The bundle
+
+[`h5/F_reference_sensor.h5`](../../h5/F_reference_sensor.h5), 3.9 MB:
+
+| group | contents |
+|---|---|
+| `/smoke/F_ob_cal`, `/smoke/F_online`, `/smoke/F_channel` | the cases of section 6: the inputs, the words of the model, the RTL and the HLS C++ over the whole sequence, the corrected frame of the ONNX model, every probe |
+| `/examples/F.1` | the scene frame with its OB columns, the dark frame with its OB columns, the reference output of both, the true banding and telegraph noise; the three configurations with the digests of their words, PSNR, SSIM and verdicts; key `OB + channel`: both tops, the frame between them, the probes of each and the inputs of both ONNX models (`onnx_inputs`, `onnx_inputs_2`); the RTL words of the two tops over the whole frame |
+| `/examples/F.2` | OB columns only: the dark-frame and the online configurations; key and RTL `OB, dark frame` |
+| `/examples/F.3` | reference output only; key and RTL `reference channel, dark frame` |
+
+The trained weights follow from the accumulators, $w=(A\ggg(4+S))/2^{20}$:
+
+```python
+from afarch import h5io
+b = h5io.read("h5/F_reference_sensor.h5")
+g = "/examples/F.1"
+cfg = b.attrs[g + "/configs/OB_channel"]                  # S of the OB top, Sc of the channel top
+w_ob = (int(b[g + "/key/probes/ob_top_accumulators"][0]) >> (4 + int(cfg["param_S"]))) / 2**20
+w_ch = (int(b[g + "/key/probes/accumulators"][0]) >> (4 + int(cfg["param_Sc"]))) / 2**20
+print(round(w_ob, 4), round(w_ch, 4))                     # 0.9836 1.0053 (Wiener 0.993 and 1.065)
 ```

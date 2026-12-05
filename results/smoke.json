@@ -7,7 +7,8 @@
    "pixels": 768,
    "what": "2 plane waves, L = 4, 2 passes",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "A_df",
@@ -16,7 +17,8 @@
    "pixels": 768,
    "what": "2 plane waves, L = 4, 2 passes",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "B_lms",
@@ -25,7 +27,8 @@
    "pixels": 768,
    "what": "lms update, S = 6",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "B_sign",
@@ -34,7 +37,8 @@
    "pixels": 768,
    "what": "sign update, S = 6",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "B_gated",
@@ -43,7 +47,8 @@
    "pixels": 768,
    "what": "gated update, S = 4",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "C_folded",
@@ -52,7 +57,8 @@
    "pixels": 384,
    "what": "L = 16, delay 6",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "C_df",
@@ -61,7 +67,8 @@
    "pixels": 384,
    "what": "L = 16, delay 6",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "C_rowblock",
@@ -70,7 +77,8 @@
    "pixels": 384,
    "what": "L = 16, delay 6",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "D_gated_serial",
@@ -79,7 +87,8 @@
    "pixels": 768,
    "what": "5 x 5 window, blind spot 1 x 1, L = 24, gated, 3 passes",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "D_gated_df",
@@ -88,7 +97,8 @@
    "pixels": 768,
    "what": "5 x 5 window, blind spot 1 x 1, L = 24, gated, 3 passes",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "D_systolic",
@@ -97,7 +107,8 @@
    "pixels": 768,
    "what": "5 x 5 window, blind spot 1 x 1, L = 24, 2 passes",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "E_systolic",
@@ -106,7 +117,8 @@
    "pixels": 768,
    "what": "7 x 7 window, blind spot 3 x 3, L = 40, 2 passes",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "E_rowblock",
@@ -115,7 +127,8 @@
    "pixels": 768,
    "what": "7 x 7 window, blind spot 3 x 3, L = 40, 2 passes",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "E_da",
@@ -124,7 +137,8 @@
    "pixels": 768,
    "what": "7 x 7 window, blind spot 1 x 1, L = 48, 2 passes",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "F_ob_cal",
@@ -133,7 +147,8 @@
    "pixels": 1200,
    "what": "OB reference, 2 dark frames then a frozen frame, S = 1",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "F_online",
@@ -142,7 +157,8 @@
    "pixels": 400,
    "what": "OB reference, online (mode 2), S = -3",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   },
   {
    "case": "F_channel",
@@ -151,7 +167,8 @@
    "pixels": 800,
    "what": "reference channel, dark frame then frozen, S = -1",
    "rtl": "PASS",
-   "hls": "PASS"
+   "hls": "PASS",
+   "onnx": "PASS"
   }
  ],
  "all_pass": true,

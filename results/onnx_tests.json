@@ -1,0 +1,235 @@
+{
+ "cases": [
+  {
+   "case": "A_serial_lin",
+   "model": "A_notch_exact",
+   "match": true
+  },
+  {
+   "case": "A_serial_log",
+   "model": "A_notch_exact",
+   "match": true
+  },
+  {
+   "case": "A_df_lin",
+   "model": "A_notch_delayed",
+   "match": true
+  },
+  {
+   "case": "A_df_log",
+   "model": "A_notch_delayed",
+   "match": true
+  },
+  {
+   "case": "A_systolic_lin",
+   "model": "A_notch_delayed",
+   "match": true
+  },
+  {
+   "case": "A_systolic_log",
+   "model": "A_notch_delayed",
+   "match": true
+  },
+  {
+   "case": "B_lms",
+   "model": "B_bias",
+   "match": true
+  },
+  {
+   "case": "B_sign",
+   "model": "B_bias",
+   "match": true
+  },
+  {
+   "case": "B_gated",
+   "model": "B_bias",
+   "match": true
+  },
+  {
+   "case": "C_serial_L16",
+   "model": "C_canceller_exact",
+   "match": true
+  },
+  {
+   "case": "C_folded_L16",
+   "model": "C_canceller_exact",
+   "match": true
+  },
+  {
+   "case": "C_df_L16",
+   "model": "C_canceller_delayed",
+   "match": true
+  },
+  {
+   "case": "C_systolic_L16",
+   "model": "C_canceller_delayed",
+   "match": true
+  },
+  {
+   "case": "C_rowblock_L16",
+   "model": "C_canceller_block",
+   "match": true
+  },
+  {
+   "case": "C_da_L16",
+   "model": "C_canceller_block",
+   "match": true
+  },
+  {
+   "case": "C_serial_L128",
+   "model": "C_canceller_exact",
+   "match": true
+  },
+  {
+   "case": "C_folded_L128",
+   "model": "C_canceller_exact",
+   "match": true
+  },
+  {
+   "case": "C_df_L128",
+   "model": "C_canceller_delayed",
+   "match": true
+  },
+  {
+   "case": "C_systolic_L128",
+   "model": "C_canceller_delayed",
+   "match": true
+  },
+  {
+   "case": "C_rowblock_L128",
+   "model": "C_canceller_block",
+   "match": true
+  },
+  {
+   "case": "C_da_L128",
+   "model": "C_canceller_block",
+   "match": true
+  },
+  {
+   "case": "DE_serial_R2H0_gated",
+   "model": "DE_blindspot_exact",
+   "match": true
+  },
+  {
+   "case": "DE_serial_R2H0",
+   "model": "DE_blindspot_exact",
+   "match": true
+  },
+  {
+   "case": "DE_serial_R3H1",
+   "model": "DE_blindspot_exact",
+   "match": true
+  },
+  {
+   "case": "DE_serial_R5H0",
+   "model": "DE_blindspot_exact",
+   "match": true
+  },
+  {
+   "case": "DE_folded_R2H0_gated",
+   "model": "DE_blindspot_exact",
+   "match": true
+  },
+  {
+   "case": "DE_folded_R2H0",
+   "model": "DE_blindspot_exact",
+   "match": true
+  },
+  {
+   "case": "DE_folded_R3H1",
+   "model": "DE_blindspot_exact",
+   "match": true
+  },
+  {
+   "case": "DE_folded_R5H0",
+   "model": "DE_blindspot_exact",
+   "match": true
+  },
+  {
+   "case": "DE_df_R2H0_gated",
+   "model": "DE_blindspot_delayed",
+   "match": true
+  },
+  {
+   "case": "DE_df_R2H0",
+   "model": "DE_blindspot_delayed",
+   "match": true
+  },
+  {
+   "case": "DE_df_R3H1",
+   "model": "DE_blindspot_delayed",
+   "match": true
+  },
+  {
+   "case": "DE_df_R5H0",
+   "model": "DE_blindspot_delayed",
+   "match": true
+  },
+  {
+   "case": "DE_systolic_R2H0_gated",
+   "model": "DE_blindspot_delayed",
+   "match": true
+  },
+  {
+   "case": "DE_systolic_R2H0",
+   "model": "DE_blindspot_delayed",
+   "match": true
+  },
+  {
+   "case": "DE_systolic_R3H1",
+   "model": "DE_blindspot_delayed",
+   "match": true
+  },
+  {
+   "case": "DE_systolic_R5H0",
+   "model": "DE_blindspot_delayed",
+   "match": true
+  },
+  {
+   "case": "DE_rowblock_R2H0",
+   "model": "DE_blindspot_block",
+   "match": true
+  },
+  {
+   "case": "DE_rowblock_R3H1",
+   "model": "DE_blindspot_block",
+   "match": true
+  },
+  {
+   "case": "DE_rowblock_R5H0",
+   "model": "DE_blindspot_block",
+   "match": true
+  },
+  {
+   "case": "DE_da_R2H0",
+   "model": "DE_blindspot_block",
+   "match": true
+  },
+  {
+   "case": "DE_da_R3H1",
+   "model": "DE_blindspot_block",
+   "match": true
+  },
+  {
+   "case": "DE_da_R5H0",
+   "model": "DE_blindspot_block",
+   "match": true
+  },
+  {
+   "case": "F_ob_dark_frame",
+   "model": "F_ob_dark_frame",
+   "match": true
+  },
+  {
+   "case": "F_ob_online",
+   "model": "F_ob_online",
+   "match": true
+  },
+  {
+   "case": "F_reference_channel",
+   "model": "F_reference_channel",
+   "match": true
+  }
+ ],
+ "all_pass": true
+}

@@ -17,6 +17,8 @@ pull the bias, a sign-error update follows the median, a gated update skips the 
 | architectures | **B1** LMS, **B2** sign-error, **B3** gated: one datapath, `MODE` 0, 1, 2 |
 | RTL | [`rtl/scenarios/scen_b_top.v`](../../rtl/scenarios/scen_b_top.v) |
 | HLS C++ | [`hls/src/scen_b.cpp`](../../hls/src/scen_b.cpp), `scen_b_top` |
+| ONNX | [`onnx/`](../../onnx/README.md): [`B_bias`](../../figures/onnx/graph_B_bias.png) |
+| HDF5 bundle | [`h5/B_bias.h5`](../../h5/README.md): test vectors, the words of every implementation, probes |
 | examples | [B.1](#b1-line-offsets-and-drift-in-a-probe-microscopy-scan) probe microscopy · [B.2](#b2-offsets-and-wander-of-a-ccd-readout-faint-field) CCD readout · [B.3](#b3-scan-line-offsets-and-illumination-wander-on-a-page) scanned page |
 | smoke test | `python smoke/smoke.py B`: `B_lms`, `B_sign`, `B_gated` |
 | algorithm | [companion repository, scenario B](https://github.com/VKHS/Adaptive-Filters-for-Image-Denoising/blob/main/docs/B_bias_drift.md) |
@@ -174,7 +176,7 @@ replaced by the measured values: II $\color{red}{1}$, $\color{red}{0}$ DSP, $\co
 ## 5. Examples
 
 Each example is computed on the bit-accurate model and reproduced word for word (output and bias track) by the
-HLS C++ top and the Verilog top over the whole frame ([`results/examples_hw.csv`](../../results/examples_hw.csv)).
+HLS C++ top, the Verilog top and the ONNX model over the whole frame ([`results/examples_hw.csv`](../../results/examples_hw.csv)).
 The canceller removes the mean level of every line along with its offset, so PSNR is measured after aligning the
 mean offset of the whole image.
 
@@ -218,6 +220,7 @@ stops the objects. With $S=4$ the gated engine gives 34.78 dB; $S=3$ (32.07 dB) 
 |---|---|---|---|
 | HLS C++, whole frame | gated, LMS, sign-error | 262 144 (output and track) each | all |
 | RTL, whole frame | gated, LMS, sign-error | 262 144 (output and track) each | all |
+| ONNX Runtime, whole frame | gated, LMS, sign-error | 262 144 (output and track) each | all |
 
 ### B.2 Offsets and wander of a CCD readout, faint field
 
@@ -242,6 +245,7 @@ panel (c). The prescan, which a CCD has anyway, makes the first pixel of every r
 |---|---|---|---|
 | HLS C++, whole frame | gated, sign-error, LMS | 262 144 (output and track) each | all |
 | RTL, whole frame | gated, sign-error, LMS | 262 144 (output and track) each | all |
+| ONNX Runtime, whole frame | gated, sign-error, LMS | 262 144 (output and track) each | all |
 
 ### B.3 Scan-line offsets and illumination wander on a page
 
@@ -267,19 +271,79 @@ ink where it covers much of the line, stays 4.8 dB behind.
 |---|---|---|---|
 | HLS C++, whole frame | gated, sign-error, LMS | 262 144 (output and track) each | all |
 | RTL, whole frame | gated, sign-error, LMS | 262 144 (output and track) each | all |
+| ONNX Runtime, whole frame | gated, sign-error, LMS | 262 144 (output and track) each | all |
 
 ## 6. Smoke test
 
-A 48 x 16 crop of a synthetic scan with a line offset and a ramp, through the RTL top (with 10 % random idle cycles)
-and the HLS top; every output word and every word of the bias track must equal the model's:
+A 48 x 16 crop of a synthetic scan with a line offset and a ramp, through the RTL top (with 10 % random idle cycles),
+the HLS top and the ONNX model; every output word and every word of the bias track must equal the model's:
 
-| case | update | RTL | HLS C++ (int64 and ap_int) |
-|---|---|---|---|
-| `B_lms` | LMS, $S=6$ | PASS | PASS |
-| `B_sign` | sign-error, $S=6$, $S_K=2$ | PASS | PASS |
-| `B_gated` | gated, $S=4$, $\tau=0.08$ | PASS | PASS |
+| case | update | RTL | HLS C++ (int64 and ap_int) | ONNX (onnxruntime) |
+|---|---|---|---|---|
+| `B_lms` | LMS, $S=6$ | PASS | PASS | PASS |
+| `B_sign` | sign-error, $S=6$, $S_K=2$ | PASS | PASS | PASS |
+| `B_gated` | gated, $S=4$, $\tau=0.08$ | PASS | PASS | PASS |
 
 ```bash
 python smoke/smoke.py B
 bash smoke/run_vitis.sh B          # with Vitis HLS installed: csim, csynth, cosim, comparison
+```
+
+## 7. The ONNX model, the HDF5 bundle and a tour of the datapath
+
+The top is also an ONNX graph that onnxruntime runs word for word ([chapter 8](../08-onnx-and-hdf5.md)), and the
+scenario has an HDF5 bundle, [`h5/B_bias.h5`](../../h5/README.md), with its test vectors, the words of every
+implementation and the bias track; the tour reads one example out of the bundle.
+
+### 7.1 The ONNX model
+
+One file, [`B_bias.onnx`](../../onnx/B_bias.onnx), runs the three update rules. Its inputs are the frame, the step
+exponent `S`, the update `mode` (0 LMS, 1 sign-error, 2 gated), the sign-error shift `SK` and the gate threshold `TAU`
+in Q12 codes; its outputs are the two streams of the top, the output $e=d-b$ and the bias track $b$. Because the
+accumulator restarts on every row ($B_{acc}=d(0)\cdot2^S$), the rows are independent, and the graph runs all of them at
+once: a `Scan` over the 512 columns carries one accumulator per row
+([8.3](../08-onnx-and-hdf5.md#83-one-graph-per-algorithmic-class)), on the arithmetic that the RTL applies row after
+row:
+
+<p align="center"><img src="../../figures/onnx/graph_B_bias.png" width="62%"></p>
+
+### 7.2 A tour of the datapath
+
+<p align="center"><img src="../../figures/examples/tour_B.png" width="100%"></p>
+
+Example B.1 with the gated update ($S=4$, $\tau=0.08$), the key configuration of its bundle. In the strip the error
+$e=d-b$ is the output, the update multiplexer picks $e$, $\mathrm{sgn}(e)\cdot2^{S_K}$ or the gated $e$, and the
+accumulator $B_{acc}$ with its shift gives $b$. Probes: (1) the input, (2) the bias track, (3) the output. The bias
+frame holds the line offsets and the slow wander of the true offset frame next to it, without the objects, and the
+output keeps the objects on a flat background. Row 256 shows how: across an object the gate holds $b$ still, so the
+object passes into the output whole. The right panel runs the three rules on the same row through `B_bias.onnx`, with
+the mode an input: LMS, with its small step, lags behind the slope of the background and moves at every object, while
+the sign-error and the gated updates follow the slope and step over the objects. On the background pixels of the row
+in the crop (columns 128 to 383), $b$ deviates from the true background by 0.0124 RMS with LMS, 0.0049 with
+sign-error and 0.0059 with the gate.
+
+### 7.3 The bundle
+
+[`h5/B_bias.h5`](../../h5/B_bias.h5), 2.2 MB:
+
+| group | contents |
+|---|---|
+| `/smoke/B_lms`, `/smoke/B_sign`, `/smoke/B_gated` | the cases of section 6: the inputs, the words (output and bias) of the model, the RTL, the HLS C++ and the ONNX model |
+| `/examples/B.1`, `/examples/B.2`, `/examples/B.3` | the full frame and, in the crop, the true offsets; the three update rules with the digests of their words, PSNR, SSIM and verdicts; key: the gated update (output and bias track in the crop, a row of each, the inputs of the ONNX model); the RTL words of the gated update over the whole frame |
+
+Every configuration carries its scores and verdicts as attributes; this lists those of B.1 and compares the bias
+track with the true offsets row by row:
+
+```python
+import numpy as np
+from afarch import h5io
+b = h5io.read("h5/B_bias.h5")
+g = "/examples/B.1"
+for c in b.groups(g + "/configs"):
+    a = b.attrs[f"{g}/configs/{c}"]
+    print(f"{a['label']:24s} {a['psnr']:6.2f} dB  SSIM {a['ssim']:.3f}  HLS {a['hls_equals_model']}  "
+          f"ONNX {a['onnx_equals_model']}  RTL {a.get('rtl_equals_model', '-')}  {a['sha256'][:16]}")
+bias = b[g + "/key/probes/bias_crop"] / 4096              # the weight b of the gated update, display crop
+truth = b[g + "/inputs/bias_truth_crop"] / 4096           # the true offset and wander
+print(np.corrcoef(bias.mean(axis=1), truth.mean(axis=1))[0, 1])   # 0.986
 ```

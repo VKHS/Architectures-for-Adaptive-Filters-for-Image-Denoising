@@ -2,7 +2,7 @@
 
 [Repository](../README.md) · [RTL](../rtl/README.md) · [HLS C++](../hls/README.md) · [verification](../docs/05-verification.md)
 
-The Python package that both implementations are checked against. The floating-point algorithms define what a
+The Python package that the implementations are checked against. The floating-point algorithms define what a
 good image is; the bit-accurate models define what the hardware computes, sample by sample, and every experiment
 runs on them.
 
@@ -19,6 +19,9 @@ runs on them.
 | [`hdl.py`](hdl.py) | Icarus Verilog driver (compile with `-g2005 -Wall`, fail on warnings, run) |
 | [`hwrun.py`](hwrun.py) | any scenario input through the Verilog top (`impl="rtl"`) or the HLS C++ top (`impl="hls"`, int64 or `ap_int`), or the output of a Vitis HLS run (`impl="vitis"`) |
 | [`synth.py`](synth.py) | Yosys driver and `stat` parser |
+| [`onnxio.py`](onnxio.py) | a numpy-only writer and reader of ONNX models: tensors, attributes, nodes, graphs, model-local functions, Loop / Scan bodies, metadata; `load()` returns a model as nested dicts |
+| [`onnxmodels.py`](onnxmodels.py) | the twelve ONNX models of the scenarios ([chapter 8](../docs/08-onnx-and-hdf5.md)): the hardware blocks as functions, one builder per scenario and class, `feeds()` for any configuration of `scenarios`, `Runner` (onnxruntime sessions) |
+| [`h5io.py`](h5io.py) | `Writer` and `read()` for the HDF5 bundles: h5py when installed, else the HDF5 C library through ctypes; UTF-8 strings, booleans, chunked deflate, no timestamps |
 | [`plotstyle.py`](plotstyle.py) | colours, fonts and the block-diagram canvas of the figures |
 
 ```python

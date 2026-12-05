@@ -53,8 +53,28 @@ and the PSNR of every configuration.
 | `scenario_a.png`, `scenario_b.png`, `scenario_c.png`, `scenario_f.png` | the scenario tops | the scenario chapters |
 | `median.png` | the median baseline | [D](../docs/scenarios/D.md) |
 | `architecture_map.png` | the 25 architectures on the six engines | README, [rtl/](../rtl/README.md) |
-| `verification.png` | the verification chain: model, Verilog, HLS C++ | README, [5](../docs/05-verification.md) |
+| `verification.png` | the verification chain: model, Verilog, HLS C++, ONNX, the HDF5 bundles | README, [5](../docs/05-verification.md) |
 | `hls_structure.png` | the HLS C++: headers, classes, tops, flows | README, [hls/](../hls/README.md) |
+| `onnx_mapping.png` | every hardware construct of the tops and the ONNX pattern that computes it | README, [8](../docs/08-onnx-and-hdf5.md) |
+
+## examples/: the new examples ([chapter 8.9](../docs/08-onnx-and-hdf5.md#89-examples-built-on-the-models-and-the-bundles))
+
+| figure | script | shows |
+|---|---|---|
+| `tour_A.png` ... `tour_F.png` | [`datapath_tours.py`](../experiments/datapath_tours.py) | each datapath with numbered probes, the frames and one row at the probes, and what explains the scenario |
+| `engine_timing.png` | [`engine_timing.py`](../experiments/engine_timing.py) | the six engines on the RTL: cycles, initiation interval, latency, when an update reaches a prediction |
+| `verification_matrix.png` | [`verification_matrix.py`](../experiments/verification_matrix.py) | every example configuration and smoke case against the HLS C++, the RTL and the ONNX models |
+| `onnx_stability_map.png` | [`onnx_studies.py`](../experiments/onnx_studies.py) | PSNR over the step and the adaptation delay, with the DLMS stability bound |
+
+## onnx/: the ONNX models ([`onnx_export.py`](../experiments/onnx_export.py))
+
+`graph_<model>.png`: the main graph and every nested Loop and Scan body of each of the twelve models, drawn with
+graphviz from the file; `functions.png`: the hardware blocks (the functions of the domain `afarch.hw`);
+`engine_classes.png`: the three algorithmic classes as ONNX bodies.
+
+## h5/: the HDF5 bundles ([`h5_bundles.py`](../experiments/h5_bundles.py))
+
+`layout.png`: the groups, datasets and attributes of a bundle, drawn from the file.
 
 ## results/: sweeps
 

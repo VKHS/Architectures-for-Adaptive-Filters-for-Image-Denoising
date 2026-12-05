@@ -29,6 +29,17 @@ def read_csv(name):
         return list(csv.DictReader(f))
 
 
+def save_palette(fig, path, dpi):
+    """Save a diagram-like figure as an 8-bit palette PNG (256 colours, no dithering): a third of the size of the
+    RGBA file, and the same to the eye for block diagrams, graphs and tables."""
+    import io
+    from PIL import Image
+    buf = io.BytesIO()
+    fig.savefig(buf, dpi=dpi, format="png")
+    im = Image.open(buf).convert("RGB")
+    im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(path, optimize=True)
+
+
 def save(fig, sub, name, dpi=170):
     out = FIG / sub
     out.mkdir(parents=True, exist_ok=True)

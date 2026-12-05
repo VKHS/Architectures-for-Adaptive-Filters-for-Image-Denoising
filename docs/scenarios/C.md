@@ -18,6 +18,8 @@ nothing else, and the prediction is subtracted from the pixel. C is the hardware
 | architectures | **C1** `lms_serial`, **C2** `lms_folded`, **C3**/**C3′** `lms_df`/`lms_systolic`, **C4** `lms_rowblock`, **C5** `lms_da` |
 | RTL | [`rtl/scenarios/scen_c_top.v`](../../rtl/scenarios/scen_c_top.v) |
 | HLS C++ | [`hls/src/scen_c.cpp`](../../hls/src/scen_c.cpp), `scen_c_top` |
+| ONNX | [`onnx/`](../../onnx/README.md): [`C_canceller_exact`](../../figures/onnx/graph_C_canceller_exact.png), [`C_canceller_delayed`](../../figures/onnx/graph_C_canceller_delayed.png), [`C_canceller_block`](../../figures/onnx/graph_C_canceller_block.png) |
+| HDF5 bundle | [`h5/C_canceller.h5`](../../h5/README.md): test vectors, the words of every implementation, probes |
 | examples | [C.1](#c1-vibration-stripes-whose-frequency-drifts) drifting stripes · [C.2](#c2-stripes-with-a-random-phase-on-every-row) random phase per row · [C.3](#c3-two-interference-tones-along-the-rows) two tones |
 | smoke test | `python smoke/smoke.py C`: `C_folded`, `C_df`, `C_rowblock` |
 | algorithm | [companion repository, scenario C](https://github.com/VKHS/Adaptive-Filters-for-Image-Denoising/blob/main/docs/C_periodic_noref.md) |
@@ -222,7 +224,8 @@ row with the processing of the current one, which a `DATAFLOW` region over a row
 
 ## 5. Examples
 
-Every configuration of every example is reproduced word for word by the HLS C++ top over the whole frame. Icarus
+Every configuration of every example is reproduced word for word by the HLS C++ top and by the ONNX model over the
+whole frame. Icarus
 Verilog simulates the 128-tap engines slowly (a few pixels per second for the 256-multiplier direct form), so the
 Verilog top runs `lms_folded` on a strip of 16 rows of each example, from zero weights, against the model run on the
 same strip; the pipelined Verilog engines are checked by the smoke test and the regression at $L=16$
@@ -252,6 +255,7 @@ result (difference panel) is stripe residue, within 35 LSB (0.009) on 99.5 % of 
 |---|---|---|---|
 | HLS C++, whole frame | serial, folded, df, systolic, rowblock, da | 262 144 each | all |
 | RTL, rows 100 to 115 | C2 `lms_folded` | 8192 | all |
+| ONNX Runtime, whole frame | serial, folded, df, systolic, rowblock, da | 262 144 each | all |
 
 ### C.2 Stripes with a random phase on every row
 
@@ -275,6 +279,7 @@ a predictor is phase-invariant). $\mu=2^{-8}$ for all engines.
 |---|---|---|---|
 | HLS C++, whole frame | serial, folded, df, systolic, rowblock, da | 262 144 each | all |
 | RTL, rows 40 to 55 | C2 `lms_folded` | 8192 | all |
+| ONNX Runtime, whole frame | serial, folded, df, systolic, rowblock, da | 262 144 each | all |
 
 ### C.3 Two interference tones along the rows
 
@@ -301,19 +306,83 @@ removes: the price of the split, paid here because the lower tone sits close to 
 |---|---|---|---|
 | HLS C++, whole frame | serial, folded, df, systolic, rowblock, da | 262 144 each | all |
 | RTL, rows 100 to 115 | C2 `lms_folded` | 8192 | all |
+| ONNX Runtime, whole frame | serial, folded, df, systolic, rowblock, da | 262 144 each | all |
 
 ## 6. Smoke test
 
 Six rows of 64 pixels with an oblique stripe pattern, centred so that about half of the codes are negative,
-$L=16$, $\Delta=6$, $\mu=2^{-6}$; every output word must equal the model's:
+$L=16$, $\Delta=6$, $\mu=2^{-6}$, through the RTL top, the HLS top and the ONNX model; every output word must equal
+the model's:
 
-| case | engine | RTL (Icarus, 10 % idle cycles) | HLS C++ (int64 and ap_int) |
-|---|---|---|---|
-| `C_folded` | `lms_folded`, $P=2$ (exact) | PASS | PASS |
-| `C_df` | `lms_df` (delayed, $D=7$, TDL) | PASS | PASS |
-| `C_rowblock` | `lms_rowblock` (block, TDL) | PASS | PASS |
+| case | engine | RTL (Icarus, 10 % idle cycles) | HLS C++ (int64 and ap_int) | ONNX (onnxruntime) |
+|---|---|---|---|---|
+| `C_folded` | `lms_folded`, $P=2$ (exact) | PASS | PASS | PASS |
+| `C_df` | `lms_df` (delayed, $D=7$, TDL) | PASS | PASS | PASS |
+| `C_rowblock` | `lms_rowblock` (block, TDL) | PASS | PASS | PASS |
 
 ```bash
 python smoke/smoke.py C
 bash smoke/run_vitis.sh C          # with Vitis HLS installed
+```
+
+## 7. The ONNX model, the HDF5 bundle and a tour of the datapath
+
+The top is also an ONNX graph per algorithmic class, which onnxruntime runs word for word
+([chapter 8](../08-onnx-and-hdf5.md)), and the scenario has an HDF5 bundle,
+[`h5/C_canceller.h5`](../../h5/README.md), with its test vectors, the words of every implementation and the internal
+signals of the canceller; the tour reads one example out of the bundle.
+
+### 7.1 The ONNX models
+
+| model | engines | run-time inputs | outputs |
+|---|---|---|---|
+| [`C_canceller_exact.onnx`](../../onnx/C_canceller_exact.onnx) | `lms_serial`, `lms_folded` | `pixels`, `S`, `L`, `delay` | `out`; probes `highband`, `prediction`, `error`, `weights_rows`, `accumulators` |
+| [`C_canceller_delayed.onnx`](../../onnx/C_canceller_delayed.onnx) | `lms_df`, `lms_systolic` | the same and `D` | the same |
+| [`C_canceller_block.onnx`](../../onnx/C_canceller_block.onnx) | `lms_rowblock`, `lms_da` | `pixels`, `S`, `L`, `delay` | the same |
+
+`L` is the number of taps and `delay` the decorrelation delay of 2.3; the words of the top are $p-y$, and the probes
+are the high band $h$, the prediction $y$, the error $e=h-y$, the weights at every row end and the final accumulators.
+`HighBandRow` is the 33-tap Gaussian two-band split and `Reflect` the address pattern of the reflected history at the
+start of a row (2.5). The delayed model enters every row with the $L-1$ pre-roll steps of the pipelined engines, which
+push and pop zero updates while the delay line fills. In the block model the weights are frozen inside a row, so the
+row is one vector product with its $W\times L$ tap matrix and the update $G=e^{\mathsf T}X$ is added at the row end, with
+no `Scan` left ([8.3](../08-onnx-and-hdf5.md#83-one-graph-per-algorithmic-class)):
+
+<p align="center"><img src="../../figures/onnx/graph_C_canceller_block.png" width="64%"></p>
+
+### 7.2 A tour of the datapath
+
+<p align="center"><img src="../../figures/examples/tour_C.png" width="100%"></p>
+
+Example C.1 through `lms_systolic` (128 cells, $D=131$). In the strip the pixel $p$ splits into the Gaussian low band
+and the high band $h=p-lp$; $h$, delayed by 8 pixels, fills the 128-tap delay line, the engine predicts $h$ from it,
+the error $e=h-y$ trains it, and the output is $p-y$: the prediction leaves the image and the texture stays. Probes:
+(1) the high band, (2) the prediction, (3) the output, (4) the error. The high band holds the stripes and the fine
+texture of the cat's eye; the prediction holds only the stripes, because the texture does not correlate across 8
+pixels and the stripes do; the error is the texture without the stripes. Along row 228 the prediction follows the
+periodic part of $h$. The weights, read at every row end, are a damped oscillation along the taps whose period
+shortens down the frame, and the peak of their frequency response follows the stripe frequency as it drifts from 0.08
+to 0.12 cycles per pixel: 0.0021 above it on average and within 0.0045 on every row from row 32 on.
+
+### 7.3 The bundle
+
+[`h5/C_canceller.h5`](../../h5/C_canceller.h5), 2.8 MB:
+
+| group | contents |
+|---|---|
+| `/smoke/C_folded`, `/smoke/C_df`, `/smoke/C_rowblock` | the cases of section 6: the inputs, the words of the model, the RTL, the HLS C++ and the ONNX model, every probe |
+| `/examples/C.1`, `/examples/C.2`, `/examples/C.3` | the full frame; the six engines with the digests of their words, PSNR, SSIM and verdicts; key `systolic`: the probes in the crop, a row of each, the 128 weights at every row end, the inputs of the ONNX model; the RTL words of `lms_folded` on a strip of 16 rows (rows 100 to 115 for C.1 and C.3, 40 to 55 for C.2) |
+
+The weights at every row end are enough to follow the interference; this is the frequency track of the tour:
+
+```python
+import numpy as np
+from afarch import h5io
+b = h5io.read("h5/C_canceller.h5")
+w = b["/examples/C.1/key/probes/weights_rows"] / 2**20    # 512 rows x 128 weights (lms_systolic, D = 131)
+F = np.abs(np.fft.rfft(w, 4096, axis=1))
+f = np.arange(F.shape[1]) / 4096
+band = (f > 0.02) & (f < 0.45)
+f_peak = f[band][F[:, band].argmax(axis=1)]               # the stripe frequency the weights predict, row by row
+print(f_peak[[32, 256, 511]].round(4))                    # [0.083 0.1023 0.124]; the scene: 0.08 + 0.04 r / 512
 ```

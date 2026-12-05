@@ -1,17 +1,20 @@
-# smoke/: every scenario through the RTL and the HLS C++
+# smoke/: every scenario through the RTL, the HLS C++ and the ONNX model
 
-[Repository](../README.md) · [HLS](../hls/README.md) · [RTL](../rtl/README.md) · [verification](../docs/05-verification.md#53-smoke-tests-every-scenario-rtl-and-hls)
+[Repository](../README.md) · [HLS](../hls/README.md) · [RTL](../rtl/README.md) · [ONNX](../onnx/README.md) · [verification](../docs/05-verification.md#53-smoke-tests-every-scenario-rtl-hls-and-onnx)
 
 The short test of the whole stack. Each case is a small corrupted crop (a few hundred pixels) with one
 configuration of one scenario. The golden output comes from the bit-accurate models of [`afarch`](../afarch/README.md);
 the Verilog top runs in Icarus Verilog through its testbench in [`tb/`](../tb/README.md), with 10 % random idle cycles
-between pixels; the HLS C++ top is compiled with g++ as a C simulation ([`hls/tb`](../hls/tb)). Both must reproduce
-the golden output **word for word**: the pixels, and the gate flags of D or the bias track of B.
+between pixels; the HLS C++ top is compiled with g++ as a C simulation ([`hls/tb`](../hls/tb)); the ONNX model of the
+scenario runs in onnxruntime. All three must reproduce the golden output **word for word**: the pixels, and the gate
+flags of D or the bias track of B (for F, whose ONNX models return the corrected frame, the last frame of the
+sequence). The HDF5 bundles of [`h5/`](../h5/README.md) keep every case: its inputs, the golden words and the words
+of the three implementations.
 
 ```bash
-python smoke/smoke.py                        # all 17 cases, RTL and HLS (about 2 minutes)
+python smoke/smoke.py                        # all 17 cases, RTL, HLS and ONNX (about 2 minutes)
 python smoke/smoke.py A D                    # some scenarios
-python smoke/smoke.py --only rtl             # one implementation
+python smoke/smoke.py --only rtl             # one implementation: rtl, hls or onnx
 python smoke/smoke.py --only hls --ap-types <dir>   # the HLS with exact-width ap_int types
 python smoke/smoke.py --list C               # the case names
 ```
@@ -49,7 +52,7 @@ ALL PASS
 | [E](../docs/scenarios/E.md#6-smoke-test) | `E_systolic`, `E_rowblock`, `E_da` | cameraman with Gaussian noise, 32 x 24 | $7\times7$, blind spots $3\times3$ and $1\times1$ | larger windows, the blind spot, the multiplier-free block engine |
 | [F](../docs/scenarios/F.md#6-smoke-test) | `F_ob_cal`, `F_online`, `F_channel` | hubble, 40 x 10, banding, telegraph, 16 OB columns | frame sequences, $S=1$, $-3$, $-1$ | modes 0, 1 and 2, the leave-one-out reference, the reference channel, negative steps |
 
-A full run (both implementations, all scenarios) writes [`results/smoke.json`](../results/smoke.json). The continuous
+A full run (all three implementations, all scenarios) writes [`results/smoke.json`](../results/smoke.json). The continuous
 integration ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) runs the test on every push, once with
 64-bit integers and once with `ap_int`, using the open
 [HLS arbitrary-precision headers](https://github.com/Xilinx/HLS_arbitrary_Precision_Types) fetched at test time.

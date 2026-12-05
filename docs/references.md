@@ -1,6 +1,6 @@
 # References
 
-[Contents](../README.md#contents) · previous: [7. Choosing an architecture](07-choosing.md)
+[Contents](../README.md#contents) · previous: [8. ONNX models and HDF5 bundles](08-onnx-and-hdf5.md)
 
 The BibTeX entries are in [`references.bib`](../references.bib).
 

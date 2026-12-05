@@ -10,9 +10,11 @@ abstract: >-
   arithmetic) are derived, with the stability conditions of delayed and block LMS on images, a
   stall-free fixed-point weight accumulator and streaming front ends with reflected borders. Every
   scenario is explained as an algorithm, with derivations and illustrated figures, and implemented
-  twice, in Verilog RTL and in HLS C++ for Vitis HLS; both reproduce bit-accurate models word for
-  word on regression and smoke tests and on eighteen application examples. Yosys resource counts
-  complete it.
+  twice, in Verilog RTL and in HLS C++ for Vitis HLS, and once more as bit-exact ONNX models; all
+  three reproduce bit-accurate models word for word on regression and smoke tests and on eighteen
+  application examples. HDF5 bundles keep the test vectors, the words of every implementation and the
+  internal signals of every datapath; the engines' timing is measured on the RTL. Yosys resource
+  counts complete it.
 authors:
   - family-names: "Khalili Sadaghiani"
     given-names: "Abdolvahab"
@@ -21,7 +23,8 @@ authors:
 repository-code: "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising"
 url: "https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising"
 license: MIT
-date-released: "2026-11-25"
+version: "1.1.0"
+date-released: "2026-12-05"
 keywords:
   - adaptive filtering
   - LMS
@@ -35,6 +38,8 @@ keywords:
   - Verilog
   - high-level synthesis
   - HLS C++
+  - ONNX
+  - HDF5
 references:
   - type: software
     title: "Adaptive Filters for Image Denoising"

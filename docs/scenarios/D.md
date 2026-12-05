@@ -17,6 +17,8 @@ also a detector, and the gated variant replaces only the pixels it flags.
 | architectures | **D1** `lms_serial`, **D2** `lms_folded`, **D3** `lms_df`, **D4** `lms_systolic`, **D5** `lms_rowblock`; median baseline |
 | RTL | [`rtl/scenarios/scen_de_top.v`](../../rtl/scenarios/scen_de_top.v) (`R = 2`, `HOLE = 0`) |
 | HLS C++ | [`hls/src/scen_de.cpp`](../../hls/src/scen_de.cpp), `scen_de_top` |
+| ONNX | [`onnx/`](../../onnx/README.md): [`DE_blindspot_exact`](../../figures/onnx/graph_DE_blindspot_exact.png), [`DE_blindspot_delayed`](../../figures/onnx/graph_DE_blindspot_delayed.png), [`DE_blindspot_block`](../../figures/onnx/graph_DE_blindspot_block.png) |
+| HDF5 bundle | [`h5/D_blindspot_gated.h5`](../../h5/README.md): test vectors, the words of every implementation, probes |
 | examples | [D.1](#d1-impulses-and-dead-pixels-on-fine-texture) impulses on texture · [D.2](#d2-gaussian-noise-on-a-photograph) Gaussian noise · [D.3](#d3-salt-and-pepper-impulses) salt and pepper |
 | smoke test | `python smoke/smoke.py D`: `D_gated_serial`, `D_gated_df`, `D_systolic` |
 | algorithm | [companion repository, scenario D](https://github.com/VKHS/Adaptive-Filters-for-Image-Denoising/blob/main/docs/D_self_tuning.md) |
@@ -198,8 +200,8 @@ Targets for Vitis HLS, to be replaced by the measured values ([`hls/README.md`](
 
 ## 5. Examples
 
-Every configuration of every example is reproduced word for word (pixel and gate flag) by the HLS C++ top over
-the whole frame (the words of the last pass, which carry every earlier one). The Verilog top runs a $128\times128$ tile of each example (Icarus Verilog
+Every configuration of every example is reproduced word for word (pixel and gate flag) by the HLS C++ top and by
+the ONNX model over the whole frame (the words of the last pass, which carry every earlier one). The Verilog top runs a $128\times128$ tile of each example (Icarus Verilog
 simulates the 48-multiplier engine at about 400 pixels per second), from the initial weights, against the model
 run on the same tile.
 
@@ -232,6 +234,7 @@ the multipliers are worth it.
 |---|---|---|---|
 | HLS C++, whole frame, 3 passes | serial, df, systolic (gated) | 262 144 (pixel and flag) each | all |
 | RTL, tile at row 150, column 180 | D1 serial, D3 df (gated) | 16 384 each | all |
+| ONNX Runtime, whole frame, 3 passes | serial, df, systolic (gated) | 262 144 (pixel and flag) each | all |
 
 ### D.2 Gaussian noise on a photograph
 
@@ -257,6 +260,7 @@ clearly higher SSIM (0.644 against 0.581).
 |---|---|---|---|
 | HLS C++, whole frame, 2 passes | serial, df, systolic, rowblock | 262 144 each | all |
 | RTL, tile at row 60, column 140 | D1 serial, D3 df | 16 384 each | all |
+| ONNX Runtime, whole frame, 2 passes | serial, df, systolic, rowblock | 262 144 each | all |
 
 ### D.3 Salt-and-pepper impulses
 
@@ -289,19 +293,89 @@ pass.
 |---|---|---|---|
 | HLS C++, whole frame, 3 passes | serial, df, systolic (gated) | 262 144 (pixel and flag) each | all |
 | RTL, tile at row 100, column 150 | D1 serial (gated) | 16 384 each | all |
+| ONNX Runtime, whole frame, 3 passes | serial, df, systolic (gated) | 262 144 (pixel and flag) each | all |
 
 ## 6. Smoke test
 
-A 32 x 24 crop, through the RTL top (with 10 % random idle cycles) and the HLS top; every output pixel and every
-gate flag must equal the model's:
+A 32 x 24 crop, through the RTL top (with 10 % random idle cycles), the HLS top and the ONNX model; every output
+pixel and every gate flag must equal the model's:
 
-| case | configuration | RTL | HLS C++ (int64 and ap_int) |
-|---|---|---|---|
-| `D_gated_serial` | gravel with 12 % impulses, gated, `lms_serial`, 3 passes | PASS | PASS |
-| `D_gated_df` | the same with `lms_df` ($D=8$) | PASS | PASS |
-| `D_systolic` | cameraman with Gaussian noise, plain, `lms_systolic` ($D=27$), 2 passes | PASS | PASS |
+| case | configuration | RTL | HLS C++ (int64 and ap_int) | ONNX (onnxruntime) |
+|---|---|---|---|---|
+| `D_gated_serial` | gravel with 12 % impulses, gated, `lms_serial`, 3 passes | PASS | PASS | PASS |
+| `D_gated_df` | the same with `lms_df` ($D=8$) | PASS | PASS | PASS |
+| `D_systolic` | cameraman with Gaussian noise, plain, `lms_systolic` ($D=27$), 2 passes | PASS | PASS | PASS |
 
 ```bash
 python smoke/smoke.py D
 bash smoke/run_vitis.sh D          # with Vitis HLS installed
+```
+
+## 7. The ONNX model, the HDF5 bundle and a tour of the datapath
+
+The top is also an ONNX graph per algorithmic class, which onnxruntime runs word for word
+([chapter 8](../08-onnx-and-hdf5.md)), and the scenario has an HDF5 bundle,
+[`h5/D_blindspot_gated.h5`](../../h5/README.md), with its test vectors, the words of every implementation and the
+internal signals of the predictor and the gate; the tour reads one example out of the bundle.
+
+### 7.1 The ONNX models
+
+D and E share three files:
+
+| model | engines | run-time inputs | outputs |
+|---|---|---|---|
+| [`DE_blindspot_exact.onnx`](../../onnx/DE_blindspot_exact.onnx) | `lms_serial`, `lms_folded` | `pixels`, `S`, `R`, `HOLE`, `passes`, `off`, `gated` | `out`, `flags`; probes `prediction`, `error`, `gate_threshold`, `weights_rows`, `accumulators`, `kernel` |
+| [`DE_blindspot_delayed.onnx`](../../onnx/DE_blindspot_delayed.onnx) | `lms_df`, `lms_systolic` | the same and `D` | the same |
+| [`DE_blindspot_block.onnx`](../../onnx/DE_blindspot_block.onnx) | `lms_rowblock`, `lms_da` | `pixels`, `S`, `R`, `HOLE`, `passes`, `off` | the same (no gate) |
+
+`R` is the window radius and `HOLE` the radius of the blind spot, so one file covers every window; `off` is the
+offset (the frame median with the gate, the mean without it), and `gated` switches the gate of 2.4 in: start weights $1/L$, the output replaces
+flagged pixels only, and a later pass reads its window from the previous output. The words of the top are the
+cleaned frame and the gate flags; the probes are the prediction, the error, the gate threshold at every sample, the
+weights at every row end of every pass, the accumulators and the learned kernel placed in the window.
+`BlindSpotOffsets` makes the tap list, `WindowTaps` is the window generator with its reflected borders, and `Gate` is
+the error unit of [`lms_err_unit.v`](../../rtl/common/lms_err_unit.v): the flag, the update of the scale and the
+threshold:
+
+<p align="center"><img src="../../figures/onnx/graph_DE_blindspot_delayed.png" width="56%"></p>
+
+### 7.2 A tour of the datapath
+
+<p align="center"><img src="../../figures/examples/tour_D.png" width="100%"></p>
+
+Example D.1 through `lms_df` with the gate ($D=8$, three passes). In the strip the window generator gives the 24 taps
+of the $5\times5$ window around the blind spot, the engine predicts the centre pixel, and the gate compares $|e|$ with
+$\max(4s,t_{\min})$, $s$ being a running scale of the error; a flagged sample freezes the update, and the multiplexer
+puts the prediction in its place. The next pass reads its window from this output. Probes: (1) the pixel, (2) the
+prediction, (3) the error, (4) the flags, (5) the output. In the crop the flags of the last pass fall on the impulses
+and almost nowhere else, and the output is the texture without them. Row 230 shows the mechanism: the threshold
+follows the scale of the clean errors, near 0.18, and every sample above it is flagged and replaced. The kernel that
+the gated updates trained puts 0.326 to 0.337 on each of the four nearest neighbours and small negative weights on
+the outer ring, which sharpen; the weights sum to 0.978. In the crop the last pass flags 74.8 % of the impulses that
+are off by more than 0.1 and 61.0 % of all of them (an impulse closer to the texture than the threshold stays, and
+costs little), and 0.08 % of the clean pixels.
+
+### 7.3 The bundle
+
+[`h5/D_blindspot_gated.h5`](../../h5/D_blindspot_gated.h5), 2.4 MB:
+
+| group | contents |
+|---|---|
+| `/smoke/D_gated_serial`, `/smoke/D_gated_df`, `/smoke/D_systolic` | the cases of section 6: the inputs, the words (pixel and flag) of the model, the RTL, the HLS C++ and the ONNX model, every probe |
+| `/examples/D.1` | the full frame and the map of the corrupted pixels; three gated configurations with the digests of their words, PSNR, SSIM and verdicts; key `df, gated`: the probes in the crop, a row of each, the weights at every row end of the three passes, the kernel, the inputs of the ONNX model; the RTL words of the key configuration on the $128\times128$ tile at row 150, column 180 |
+| `/examples/D.2` | Gaussian noise: four configurations; key and RTL `serial` (tile at row 60, column 140) |
+| `/examples/D.3` | salt-and-pepper impulses: three gated configurations; key and RTL `serial, gated` (tile at row 100, column 150) |
+
+The flags and the map of the corrupted pixels give the detector's figures directly:
+
+```python
+import numpy as np
+from afarch import h5io
+b = h5io.read("h5/D_blindspot_gated.h5")
+g = "/examples/D.1"
+(r0, r1), (c0, c1) = b.attrs[g]["crop_rows"], b.attrs[g]["crop_cols"]
+flags = b[g + "/key/probes/flags_crop"]                   # gate flags of the last pass, display crop
+hit = b[g + "/inputs/corrupted"][r0:r1, c0:c1]            # the pixels the scene corrupted
+print((flags & hit).sum() / hit.sum(), (flags & ~hit).sum() / (~hit).sum())   # 0.610, 0.00083
+print((b[g + "/key/probes/kernel"] / 2**20).round(3))     # the learned 5 x 5 predictor, 0 in the blind spot
 ```

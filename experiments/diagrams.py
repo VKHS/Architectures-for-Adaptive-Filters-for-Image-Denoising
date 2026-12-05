@@ -6,7 +6,7 @@
 import sys
 
 from common import FIG
-from afarch.plotstyle import (HwDiagram, REG_FILL as REG_FILL_ALT, INK, INK2, MUTED, BLUE, ORANGE, AQUA, RED,
+from afarch.plotstyle import (HwDiagram, REG_FILL as REG_FILL_ALT, INK, INK2, MUTED, BLUE, ORANGE, AQUA, RED, VIOLET,
                               NEUTRAL, BLUE_LIGHT, ORANGE_LIGHT, AQUA_LIGHT, MEM_FILL, DSP_FILL)
 
 OUT = FIG / "diagrams"
@@ -770,44 +770,131 @@ def schedules():
 
 
 def verification():
-    d = HwDiagram(14.4, 5.6)
-    d.title("Verification: one model, two implementations, every output word compared")
-    d.subtitle("Images are scored on the floating-point algorithm and on the bit-accurate models; the Verilog tops and the "
-               "HLS C++ tops must reproduce the models word for word.")
-    y = 3.05
+    d = HwDiagram(14.6, 7.35)
+    d.title("Verification: one bit-accurate model, three implementations, every output word compared")
+    d.subtitle("Images are scored on the floating-point algorithm and on the bit-accurate models; the Verilog\n"
+               "tops, the HLS C++ tops and the ONNX models must reproduce the models word for word. The HDF5\n"
+               "bundles keep the test vectors, the golden words and the words of every implementation.")
+    y = 4.0
     fl = d.block(1.75, y, 2.8, 1.15, "floating point\nafarch/reference.py\nthe algorithms of the\ncompanion repository",
                  fs=7.6, fill=NEUTRAL)
     md = d.block(6.05, y, 3.3, 1.15, "bit-accurate models\nafarch/fxp.py, engines.py,\nfrontends.py, scenarios.py\n"
                  "one model per class: exact, delayed, block", fs=7.6, fill=BLUE_LIGHT, edge=BLUE)
-    rt = d.block(12.05, 3.85, 3.2, 0.95, "RTL, Verilog-2005\nrtl/engines, rtl/scenarios, rtl/baselines", fs=7.6,
+    rt = d.block(12.15, 5.2, 3.3, 0.9, "RTL, Verilog-2005\nrtl/engines, rtl/scenarios, rtl/baselines", fs=7.6,
                  fill=ORANGE_LIGHT, edge=ORANGE)
-    hl = d.block(12.05, 2.2, 3.2, 0.95, "HLS C++\nhls/include/afhls, hls/src (Vitis HLS style)", fs=7.6,
+    hl = d.block(12.15, 4.0, 3.3, 0.9, "HLS C++\nhls/include/afhls, hls/src (Vitis HLS style)", fs=7.6,
                  fill=AQUA_LIGHT, edge=AQUA)
+    ox = d.block(12.15, 2.8, 3.3, 0.9, "ONNX models\nonnx/*.onnx: 12 graphs, int64 arithmetic,\n"
+                 "hardware blocks as functions", fs=7.4, fill="#e6e1fb", edge=VIOLET)
     d.wire([fl["r"], md["l"]], color=INK2)
     d.text(3.92, y + 0.2, "same scenes", fs=7, color=INK2)
     d.text(3.92, y - 0.22, "PSNR, SSIM", fs=7, color=INK2)
-    d.wire([(md["r"][0], y + 0.25), (9.15, y + 0.25), (9.15, 3.95), (rt["l"][0], 3.95)], color=INK)
-    d.wire([(rt["l"][0], 3.72), (9.35, 3.72), (9.35, y + 0.1), (md["r"][0], y + 0.1)], color=INK)
-    d.wire([(md["r"][0], y - 0.12), (9.35, y - 0.12), (9.35, 2.36), (hl["l"][0], 2.36)], color=INK)
-    d.wire([(hl["l"][0], 2.1), (9.15, 2.1), (9.15, y - 0.27), (md["r"][0], y - 0.27)], color=INK)
-    d.note(9.25, 4.3, "Icarus Verilog -g2005 -Wall", fs=7.0, color=INK2)
-    d.note(9.25, 1.95, "g++ C simulation:\nint64 or ap_int<W>", fs=7.0, color=INK2)
-    d.text(10.43, y + 0.02, "every output\nword equal", fs=7.2, color=RED)
-    ex = d.block(6.05, 0.95, 3.3, 0.75, "experiments/*.py: delay, step, word length,\n18 application examples, "
-                 "algorithm figures", fs=7.0, fill="white")
-    d.wire([md["b"], ex["t"]], color=INK2, lw=1.0)
-    ys = d.block(12.05, 5.0, 3.2, 0.5, "Yosys synth_xilinx: DSP, LUT, FF, SRL, RAM", fs=7.0, fill="white")
+    for blk, yy in ((rt, 5.2), (hl, 4.0), (ox, 2.8)):
+        d.wire([(md["r"][0], y + 0.05), (9.3, y + 0.05), (9.3, yy + 0.12), (blk["l"][0], yy + 0.12)], color=INK)
+        d.wire([(blk["l"][0], yy - 0.12), (9.55, yy - 0.12), (9.55, y - 0.12), (md["r"][0], y - 0.12)], color=INK)
+    d.note(9.75, 5.75, "Icarus Verilog -g2005 -Wall", fs=7.0, color=INK2)
+    d.note(9.75, 4.78, "g++ C simulation:\nint64 or ap_int<W>", fs=7.0, color=INK2)
+    d.note(9.75, 3.42, "onnxruntime", fs=7.0, color=INK2)
+    d.text(8.4, y + 0.42, "every output\nword equal", fs=7.2, color=RED)
+    ys = d.block(12.15, 6.25, 3.3, 0.45, "Yosys synth_xilinx: DSP, LUT, FF, SRL, RAM", fs=7.0, fill="white")
     d.wire([rt["t"], ys["b"]], color=INK2, lw=1.0)
-    vh = d.block(12.05, 0.95, 3.2, 0.75, "Vitis HLS: csim, csynth, cosim, export\nhls/scripts/run_vitis_hls.tcl",
-                 fs=7.0, fill="white")
-    d.wire([hl["b"], vh["t"]], color=INK2, lw=1.0)
-    d.note(0.3, 2.1, "sim/test_engines.py   24 engine cases + 8 measured II\n"
+    vh = d.block(14.0 - 0.0, 1.2, 1.1, 0.95, "Vitis HLS\ncsim, csynth,\ncosim", fs=6.6, fill="white")
+    d.wire([(hl["r"][0], 4.0), (14.0, 4.0), vh["t"]], color=INK2, lw=1.0)
+    nv = d.block(12.15, 1.55, 2.2, 0.7, "Netron, any ONNX\nruntime or tool", fs=7.0, fill="white")
+    d.wire([ox["b"], nv["t"]], color=INK2, lw=1.0)
+    h5 = d.block(6.05, 1.55, 3.3, 1.05, "HDF5 bundles  h5/*.h5\ninput words, golden words, the words of\n"
+                 "RTL / HLS / ONNX, probes, SHA-256 digests", fs=7.2, fill=MEM_FILL, edge="#b07d00")
+    d.wire([md["b"], h5["t"]], color=INK2, lw=1.1)
+    d.wire([(ox["l"][0], 2.55), (9.0, 2.55), (9.0, 1.75), h5["r"]], color=INK2, lw=1.0)
+    d.note(6.05 - 1.65, 0.75, "another implementation checks its words, or their digest, against a bundle",
+           fs=7.0, color=INK2)
+    d.note(0.3, 2.95, "sim/test_engines.py   24 engine cases + 8 measured II\n"
            "sim/test_scenarios.py   32 scenario-top cases\n"
-           "smoke/smoke.py   17 cases, A to F, RTL and HLS\n"
-           "experiments/examples_hw.py   18 examples:\n"
-           "   HLS on the whole frame, RTL on the frame,\n"
-           "   a strip (C) or a tile (D, E)", fs=7.0)
+           "sim/test_onnx.py   the 12 ONNX models, every engine\n"
+           "smoke/smoke.py   17 cases, A to F: RTL, HLS, ONNX\n"
+           "experiments/examples_hw.py   18 examples, 67 configs:\n"
+           "   HLS and ONNX on the whole frame, RTL on the\n"
+           "   frame, a strip (C) or a tile (D, E)\n"
+           "experiments/engine_timing.py   RTL timing, update delay\n"
+           "experiments/h5_bundles.py --check   the bundles", fs=7.0)
     save(d, "verification.png")
+
+
+def onnx_mapping():
+    """Hardware construct -> ONNX pattern: how afarch/onnxmodels.py writes the RTL as a dataflow graph."""
+    d = HwDiagram(14.6, 11.6)
+    d.title("From RTL to ONNX: every hardware construct of the tops and the ONNX pattern that computes it bit-exactly")
+    d.subtitle("All values are int64 tensors; the fixed-point rules of afarch/fxp.py become integer operators, the "
+               "hardware blocks become functions of the domain afarch.hw (graph viewers open them like modules).")
+    rows = [
+        ("register, accumulator", "holds a value from one clock\nto the next: A, Bacc, the gate scale s",
+         ["Scan state", "->", "body", "->", "state'"], "reg"),
+        ("arithmetic shift  a >>> k", "drops the k low bits: floor(a / 2^k)\n(the weight view, the round slice)",
+         ["Mod(a, 2^k)", "Sub", "Div by 2^k"], "shift"),
+        ("saturation to n bits", "clamps after an adder\n(16-bit data, 24-bit weight view)",
+         ["Clip(v, -2^(n-1), 2^(n-1) - 1)"], "sat"),
+        ("multipliers + adder tree", "y = sat16((2^19 + sum w_k x_k) >>> 20)\nDSP cascade or binary tree",
+         ["Mul", "ReduceSum", "Add 2^19", "Asr 20", "Sat16"], "mac"),
+        ("ROM (block RAM)", "cosine table of A, log / exp tables,\nGaussian coefficients of C",
+         ["Gather(table, address)"], "rom"),
+        ("multiplexer", "MODE of B, update enable,\ngated output of D (flag ? y : pixel)",
+         ["Where(select, a, b)"], "mux"),
+        ("D pipeline stages of the update", "delayed LMS: the update of sample n\nreaches the weights at n + D + 1",
+         ["state Q (D x L)", "Gather Q[0]", "A += Q[0]", "Concat(Q[1:], g)"], "fifo"),
+        ("row buffers + window generator", "2-D window with reflected borders\n(V and Lambda read patterns)",
+         ["Reflect", "Gather rows", "GatherElements cols", "Transpose"], "win"),
+        ("raster stream, passes", "one pixel per step, row after row,\npass after pass; weights carry over",
+         ["Loop passes", "Loop rows", "Scan pixels"], "loop"),
+        ("block commit at the row end", "block LMS: frozen weights, summed\nupdate G = e^T X, committed at the end",
+         ["Mul(e, X)", "ReduceSum rows", "Add to A"], "block"),
+    ]
+    y0, dy = 9.85, 0.95
+    d.text(1.25, 10.55, "hardware", fs=9, color=INK2)
+    d.text(4.35, 10.55, "what it does", fs=9, color=INK2)
+    d.text(10.3, 10.55, "ONNX pattern", fs=9, color=INK2)
+    for k, (name, what, chain, sym) in enumerate(rows):
+        y = y0 - k * dy
+        if k % 2 == 0:
+            d.rect(0.15, y - dy / 2, 14.3, dy, fc="#f7f6f3", z=0)
+        x = 0.7
+        if sym == "reg":
+            d.reg(x, y, label="A")
+        elif sym == "shift":
+            d.block(x, y, 0.62, 0.42, ">>> k", fs=7.5, fill="white")
+        elif sym == "sat":
+            d.block(x, y, 0.62, 0.42, "sat n", fs=7.5, fill="white")
+        elif sym == "mac":
+            d.op(x - 0.22, y, "x", r=0.15, fs=9)
+            d.op(x + 0.22, y, "+", r=0.15, fs=9)
+        elif sym == "rom":
+            d.mem(x, y, 0.62, 0.55, "ROM", fs=7)
+        elif sym == "mux":
+            d.mux(x, y, h=0.62, w=0.26)
+        elif sym == "fifo":
+            for j in range(3):
+                d.reg(x - 0.3 + 0.3 * j, y, w=0.24, h=0.36)
+        elif sym == "win":
+            d.mem(x, y, 0.62, 0.55, "rows", fs=7, rows=5)
+        elif sym == "loop":
+            d.block(x, y, 0.62, 0.42, "i, j", fs=7.5, fill="white")
+        elif sym == "block":
+            d.block(x, y, 0.62, 0.42, "sum G", fs=7, fill="white")
+        d.text(1.25, y, name, fs=8.3, ha="left", color=INK)
+        d.note(4.35, y + 0.22, what, fs=7.6)
+        xs = 8.25
+        boxes = [c for c in chain if c != "->"]
+        widths = [0.17 + 0.075 * len(c) for c in boxes]
+        for j, (c, w) in enumerate(zip(boxes, widths)):
+            fill = "#e6e1fb" if c.startswith(("Scan", "Loop")) else ("#cde2fb" if c in ("Sat16", "Asr 20") else
+                                                                 "#ffffff")
+            b = d.block(xs + w / 2, y, w, 0.42, c, fs=7.2, fill=fill)
+            if j:
+                d.wire([(xs - 0.22, y), (xs, y)], color=INK2, lw=1.0)
+            xs += w + 0.22
+    d.note(0.3, 0.38, "Built by afarch/onnxmodels.py with the dependency-free writer afarch/onnxio.py (IR 8, opset 18); "
+           "drawn per model in figures/onnx/; checked word for word by experiments/examples_hw.py and smoke/smoke.py.",
+           fs=7.6, color=INK2)
+    save(d, "onnx_mapping.png")
 
 
 def hls_structure():

@@ -11,8 +11,9 @@ named in each section, and their outputs are in [`results/`](../results).
 Eighteen corrupted scenes, three per scenario, each run through the floating-point algorithm and through the
 fixed-point pipeline of its scenario top with several engines ([`experiments/examples.py`](../experiments/examples.py),
 about 15 minutes; [`results/examples.csv`](../results/examples.csv)). The scenario chapters show every example with
-its figure and its full table; every configuration is also reproduced word for word by the HLS C++ top and, for
-the configurations marked in the chapters, by the Verilog top ([5.4](05-verification.md#54-the-application-examples-through-both-implementations)).
+its figure and its full table; every configuration is also reproduced word for word by the HLS C++ top and the ONNX
+model and, for the configurations marked in the chapters, by the Verilog top
+([5.4](05-verification.md#54-the-application-examples-through-every-implementation)).
 
 <p align="center"><img src="../figures/examples/overview.png" width="100%"></p>
 

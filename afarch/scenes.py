@@ -89,7 +89,8 @@ def scene_f():
     dark = cd[:, None] + td + 0.01 * rng.standard_normal(x.shape)
     dark_ob = cd[:, None] + 0.01 * rng.standard_normal((H, 16))
     dark_ref = 0.8 * td + 0.01 * rng.standard_normal(x.shape)
-    return dict(clean=x, noisy=y, ob=ob, ref=ref, dark=dark, dark_ob=dark_ob, dark_ref=dark_ref)
+    return dict(clean=x, noisy=y, ob=ob, ref=ref, dark=dark, dark_ob=dark_ob, dark_ref=dark_ref, banding=c,
+                telegraph=t)
 
 
 def camera_gaussian(sigma=20 / 255, seed=1000):

@@ -14,12 +14,13 @@
 | D | [Self-tuning blind-spot predictor](scenarios/D.md) | the blind spot, the gate, impulses and Gaussian noise |
 | E | [Adaptive line enhancer](scenarios/E.md) | the ALE gain and its Wiener bound, the blind spot against correlated noise |
 | F | [Reference-sensor canceller](scenarios/F.md) | optical-black columns, the reference channel, dark frames, leave-one-out |
-| 5 | [Verification](05-verification.md) | regressions, smoke tests, the examples through the Verilog and the HLS C++ |
+| 5 | [Verification](05-verification.md) | regressions, smoke tests, the examples through the Verilog, the HLS C++ and the ONNX models |
 | 6 | [Results](06-results.md) | the 18 examples, row-block LMS, design space, synthesis |
 | 7 | [Choosing an architecture](07-choosing.md) | a procedure, three video formats, a worked example |
+| 8 | [ONNX models and HDF5 bundles](08-onnx-and-hdf5.md) | the datapaths as bit-exact dataflow graphs, the test-vector bundles, datapath tours, RTL timing, design-space maps |
 | | [References](references.md) | with DOIs |
 
-Every scenario chapter has the same six sections:
+Every scenario chapter has the same seven sections:
 
 1. **The problem**: the signal model.
 2. **The algorithm**: the derivations, with a figure computed on the models
@@ -27,5 +28,8 @@ Every scenario chapter has the same six sections:
 3. **The architecture (RTL)**: the top, its architectures, their cost, ports and parameters.
 4. **The HLS C++ implementation**: the top function, its loops and pragmas, its configuration, synthesis targets.
 5. **Examples**: three corrupted scenes, each with its figure, its PSNR and SSIM for every engine, and the record of
-   the Verilog and HLS C++ runs that reproduce it word for word.
-6. **Smoke test**: the cases of [`smoke/smoke.py`](../smoke/README.md) for the scenario.
+   the Verilog, HLS C++ and ONNX runs that reproduce it word for word.
+6. **Smoke test**: the cases of [`smoke/smoke.py`](../smoke/README.md) for the scenario, through the RTL, the HLS C++
+   and the ONNX model.
+7. **The ONNX model, the HDF5 bundle and a tour of the datapath**: the scenario's ONNX models, what its bundle in
+   [`h5/`](../h5/README.md) holds, and a figure that follows the key example through the datapath, probe by probe.

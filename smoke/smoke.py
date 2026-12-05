@@ -1,8 +1,9 @@
-"""Smoke tests: every scenario through its RTL top and its HLS C++ top, against the bit-accurate model.
+"""Smoke tests: every scenario through its RTL top, its HLS C++ top and its ONNX model, against the bit-accurate
+model.
 
-    python smoke/smoke.py                      # scenarios A-F, RTL and HLS
+    python smoke/smoke.py                      # scenarios A-F, RTL, HLS and ONNX
     python smoke/smoke.py A D                  # some scenarios
-    python smoke/smoke.py --only rtl           # one implementation (rtl or hls)
+    python smoke/smoke.py --only rtl           # one implementation (rtl, hls or onnx)
     python smoke/smoke.py --ap-types DIR       # HLS with the ap_int headers in DIR (a Vitis HLS include folder,
                                                # or the open HLS_arbitrary_Precision_Types/include)
     python smoke/smoke.py --vitis D            # compare the outputs of a Vitis HLS run (smoke/run_vitis.sh)
@@ -10,7 +11,9 @@
 
 A case is a small corrupted crop (a few hundred pixels) with its configuration. The golden output comes from
 afarch (the same models the experiments use); the RTL runs in Icarus Verilog through the testbenches of tb/, the
-HLS code is compiled with g++ as a C simulation (hls/tb). Both must reproduce the golden output word for word.
+HLS code is compiled with g++ as a C simulation (hls/tb), the ONNX model (onnx/) runs in onnxruntime. All three
+must reproduce the golden output word for word (for F, whose ONNX models return the corrected frame only, the
+ONNX column compares the last frame of the sequence).
 Every case also leaves build/smoke/<case>/vitis_case.tcl, its configuration for the Vitis HLS flow.
 A full run writes results/smoke.json; every run prints one line per case.
 """
@@ -27,6 +30,7 @@ sys.path.insert(0, str(REPO))
 from afarch import hdl, hwrun, scenarios as sc, frontends as fe, reference as ref                   # noqa: E402
 from afarch.engines import Engine, ENGINE_CLASS, adaptation_delay, commit_delay                      # noqa: E402
 from afarch.fxp import Arith                                                                         # noqa: E402
+from afarch import onnxmodels as om                                                                  # noqa: E402
 
 OUT = hdl.BUILD / "smoke"
 
@@ -58,7 +62,9 @@ def case_a(engine, *, S=10, h=24, w=32, passes=2):
     name = f"A_{engine}"
     run = runner(hwrun.scen_a, last=h * w, work=OUT / name, codes=codes, freqs=freqs, S=S, engine=engine,
                  passes=passes, off=off)
-    return dict(name=name, scenario="A", engine=engine, pixels=h * w, golden=golden, run=run,
+    onnx = dict(onnx_model=om.model_for("a", engine), onnx_words=lambda o: o["notch_out"].ravel(),
+                onnx_feeds=om.feeds("a", codes, engine=engine, freqs=freqs, off=off, S=S, passes=passes))
+    return dict(name=name, scenario="A", engine=engine, pixels=h * w, golden=golden, run=run, **onnx,
                 what=f"2 plane waves, L = 4, {passes} passes")
 
 
@@ -74,7 +80,9 @@ def case_b(mode, *, S=6, SK=0, tau=0.08, h=16, w=48, seed=0):
     golden = np.stack([ar.code(out).ravel(), ar.code(track).ravel()], 1)
     name = f"B_{mode}"
     run = runner(hwrun.scen_b, work=OUT / name, codes=codes, S=S, mode=mode, SK=SK, TAU=int(round(tau * 4096)))
-    return dict(name=name, scenario="B", engine="bias", pixels=h * w, golden=golden, run=run,
+    onnx = dict(onnx_model="B_bias", onnx_words=lambda o: np.stack([o["out"].ravel(), o["bias"].ravel()], 1),
+                onnx_feeds=om.feeds("b", codes, S=S, mode=mode, sk=SK, TAU=int(round(tau * 4096))))
+    return dict(name=name, scenario="B", engine="bias", pixels=h * w, golden=golden, run=run, **onnx,
                 what=f"{mode} update, S = {S}")
 
 
@@ -88,7 +96,9 @@ def case_c(engine, *, L=16, DELAY=6, S=6, h=6, w=64):
     golden = ar.code(sc.scenario_c(codes / 4096.0, S=S, L=L, delay=DELAY, engine=engine)).ravel()
     name = f"C_{engine}"
     run = runner(hwrun.scen_c, work=OUT / name, codes=codes, S=S, L=L, DELAY=DELAY, engine=engine)
-    return dict(name=name, scenario="C", engine=engine, pixels=h * w, golden=golden, run=run,
+    onnx = dict(onnx_model=om.model_for("c", engine), onnx_words=lambda o: o["out"].ravel(),
+                onnx_feeds=om.feeds("c", codes, engine=engine, S=S, L=L, delay=DELAY))
+    return dict(name=name, scenario="C", engine=engine, pixels=h * w, golden=golden, run=run, **onnx,
                 what=f"L = {L}, delay {DELAY}")
 
 
@@ -116,7 +126,10 @@ def case_de(engine, *, R=2, HOLE=0, gated=False, S=7, passes=2, h=24, w=32, seed
     run = runner(hwrun.scen_de, last=h * w, work=OUT / name, codes=codes, R=R, HOLE=HOLE, S=S, engine=engine,
                  passes=passes, gated=gated, off=off)
     what = f"{2 * R + 1} x {2 * R + 1} window, blind spot {2 * HOLE + 1} x {2 * HOLE + 1}, L = {L}"
-    return dict(name=name, scenario=scen, engine=engine, pixels=h * w, golden=golden, run=run,
+    onnx = dict(onnx_model=om.model_for("de", engine),
+                onnx_words=lambda o: np.stack([o["out"].ravel(), o["flags"].ravel().astype(np.int64)], 1),
+                onnx_feeds=om.feeds("de", codes, engine=engine, S=S, R=R, H=HOLE, passes=passes, off=off, gated=gated))
+    return dict(name=name, scenario=scen, engine=engine, pixels=h * w, golden=golden, run=run, **onnx,
                 what=what + (", gated" if gated else "") + f", {passes} passes")
 
 
@@ -171,7 +184,18 @@ def case_f(variant, *, engine="serial", S=1, h=10, w=40, seed=0):
     run = runner(hwrun.scen_f, work=OUT / name, frames=frames, S=S, xsel=xsel, engine=engine)
     what = {"ob_cal": "OB reference, 2 dark frames then a frozen frame", "online": "OB reference, online (mode 2)",
             "channel": "reference channel, dark frame then frozen"}[variant] + f", S = {S}"
-    return dict(name=name, scenario="F", engine=engine, pixels=len(golden), golden=golden, run=run, what=what)
+    mode, pix, obc, rf = frames[-1]
+    if variant == "online":
+        model, feeds = "F_ob_online", om.feeds("f_online", pix, ob=obc, S=S)
+    elif variant == "channel":
+        model, feeds = "F_reference_channel", om.feeds("f_channel", pix, ref=rf, dark=frames[0][1],
+                                                       dark_ref=frames[0][3], S=S)
+    else:
+        model, feeds = "F_ob_dark_frame", om.feeds("f_ob", pix, ob=obc, dark=frames[0][1], dark_ob=frames[0][2], S=S,
+                                                   passes=len(frames) - 1)
+    return dict(name=name, scenario="F", engine=engine, pixels=len(golden), golden=golden, run=run,
+                onnx_model=model, onnx_feeds=feeds, onnx_words=lambda o: o["out"].ravel(),
+                onnx_golden=golden[-h * w:], what=what)
 
 
 CASES = {
@@ -220,6 +244,14 @@ def main(argv):
         return 0
     do_rtl = only in (None, "rtl")
     do_hls = only in (None, "hls")
+    do_onnx = only in (None, "onnx")
+    if do_onnx:
+        try:
+            import onnxruntime  # noqa: F401
+            onnx_runner = om.Runner(REPO / "onnx")
+        except ImportError:
+            print("onnxruntime not found: skipping the ONNX models (pip install onnxruntime)")
+            do_onnx = False
     if do_rtl and not hdl.have_iverilog():
         print("iverilog not found: skipping the RTL (use --only hls)")
         do_rtl = False
@@ -227,7 +259,7 @@ def main(argv):
         print("g++ not found: skipping the HLS C simulation")
         do_hls = False
     hls_impl = "vitis" if vitis else "hls"
-    print(f"{'case':22s} {'pixels':>6s}  {'RTL':6s} {'Vitis' if vitis else 'HLS':6s}  configuration")
+    print(f"{'case':22s} {'pixels':>6s}  {'RTL':6s} {'Vitis' if vitis else 'HLS':6s} {'ONNX':6s}  configuration")
     results, allok = [], True
     t0 = time.time()
     for s in sel:
@@ -242,10 +274,20 @@ def main(argv):
                 if note:
                     row[col + "_note"] = note
                 allok &= ok
-            print(f"{c['name']:22s} {c['pixels']:6d}  {row['rtl']:6s} {row['hls']:6s}  {c['what']}", flush=True)
+            if do_onnx:
+                ok, note = compare(c["onnx_words"](onnx_runner.run(c["onnx_model"], c["onnx_feeds"])),
+                                   c.get("onnx_golden", c["golden"]))
+                row["onnx"] = "PASS" if ok else "FAIL"
+                if note:
+                    row["onnx_note"] = note
+                allok &= ok
+            else:
+                row["onnx"] = "skip"
+            print(f"{c['name']:22s} {c['pixels']:6d}  {row['rtl']:6s} {row['hls']:6s} {row['onnx']:6s}  {c['what']}",
+                  flush=True)
             results.append(row)
     print(f"{'ALL PASS' if allok else 'FAILURES'} ({time.time() - t0:.0f} s)")
-    if do_rtl and do_hls and not vitis and sel == list(CASES):
+    if do_rtl and do_hls and do_onnx and not vitis and sel == list(CASES):
         (REPO / "results" / "smoke.json").write_text(json.dumps(dict(cases=results, all_pass=allok,
                                                                      ap_types=bool(ap)), indent=1))
     return 0 if allok else 1
