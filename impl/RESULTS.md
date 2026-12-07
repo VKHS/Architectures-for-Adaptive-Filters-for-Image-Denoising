@@ -122,8 +122,8 @@ nextpnr-ecp5 (LFE5U-85F, CABGA381, speed 6, the 25 MHz clock of the board) and e
 | D_gated_serial | 39.57 | 25 | yes | 8695 (10.4 %) | 1725 | 2 | 397,844 | `9cac775bf5e3fb26` | yes | yes |
 | D_gated_df | 41.03 | 25 | yes | 12657 (15.1 %) | 7898 | 72 | 499,988 | `8d624b136f3c3794` | yes | yes |
 | D_systolic | 45.07 | 25 | yes | 10114 (12.1 %) | 20340 | 72 | 532,987 | `c0bc5d04d76b7ea7` | yes | yes |
-| E_systolic | 48.14 | 25 | yes | 14754 (17.6 %) | 49002 | 120 | 784,831 | `81af7ad86cdbe9a2` | yes | no |
-| E_rowblock | 45.88 | 25 | yes | 19858 (23.7 %) | 15367 | 120 | 652,372 | `f78ea91ecc196bc8` | yes | no |
+| E_systolic | 48.14 | 25 | yes | 14754 (17.6 %) | 49002 | 120 | 784,831 | `81af7ad86cdbe9a2` | yes | yes |
+| E_rowblock | 45.88 | 25 | yes | 19858 (23.7 %) | 15367 | 120 | 652,372 | `f78ea91ecc196bc8` | yes | yes |
 | E_da | 61.8 | 25 | yes | 26481 (31.7 %) | 10177 | 0 | 627,027 | `56bce3e0ddba8830` | yes | yes |
 | F_ob_cal | 45.74 | 25 | yes | 6462 (7.7 %) | 685 | 4 | 362,987 | `0e3cb5b32e4cda09` | yes | yes |
 | F_online | 59.51 | 25 | yes | 3282 (3.9 %) | 681 | 4 | 321,708 | `56d4ce4bbfafdcbc` | yes | yes |
