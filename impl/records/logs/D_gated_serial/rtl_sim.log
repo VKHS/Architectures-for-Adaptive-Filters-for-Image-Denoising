@@ -1,0 +1,3 @@
+$ vvp -n build/impl/D_gated_serial/tb_bist.vvp
+BIST D_gated_serial   PASS crc=e4ed0b93 exp=e4ed0b93 words=768/768 bad=0 first_bad=none cycles=116070 timeout=0
+impl/sim/tb_bist.v:43: $finish called at 1160835000 (1ps)

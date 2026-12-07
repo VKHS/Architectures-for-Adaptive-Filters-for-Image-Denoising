@@ -1,0 +1,5 @@
+$ vvp -n build/impl/E_da/tb_ulx3s_rtl.vvp +uart
+LED 11100011 (done 1 pass 1 fail 0 case 14) at 1499000 ns
+STATUS crc=488deb4c words=768 bad=0 cycles=37201
+UART BIST E_da             PASS crc=488DEB4C exp=488DEB4C n=00000300 bad=00000000 cyc=00009151
+impl/sim/tb_ulx3s.v:58: $finish called at 9399000000 (1ps)

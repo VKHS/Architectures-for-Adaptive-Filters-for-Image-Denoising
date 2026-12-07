@@ -1,0 +1,122 @@
+Warning: Replacing memory \g_tree.nd with list of registers. See rtl/common/adder_tree.v:42
+Warning: Replacing memory \xg with list of registers. See rtl/engines/lms_da.v:157
+Warning: Replacing memory \xr with list of registers. See rtl/engines/lms_da.v:145
+Warning: Replacing memory \tk with list of registers. See rtl/engines/lms_da.v:128
+Warning: Replacing memory \G with list of registers. See rtl/engines/lms_da.v:117
+Warning: Replacing memory \A with list of registers. See rtl/engines/lms_da.v:117
+Warning: Replacing memory \A with list of registers. See rtl/engines/lms_df.v:142
+Warning: Replacing memory \g_vec.xp with list of registers. See rtl/engines/lms_df.v:74
+Warning: Replacing memory \ps with list of registers. See rtl/engines/lms_df.v:107
+Warning: Replacing memory \dq with list of registers. See rtl/engines/lms_df.v:107
+Warning: Replacing memory \aq with list of registers. See rtl/engines/lms_df.v:105
+Warning: Replacing memory \vq with list of registers. See rtl/engines/lms_df.v:105
+Warning: Replacing memory \lane[1].xc with list of registers. See rtl/engines/lms_folded.v:87
+Warning: Replacing memory \lane[1].xp with list of registers. See rtl/engines/lms_folded.v:86
+Warning: Replacing memory \lane[0].xc with list of registers. See rtl/engines/lms_folded.v:87
+Warning: Replacing memory \lane[0].xp with list of registers. See rtl/engines/lms_folded.v:86
+Warning: Replacing memory \A with list of registers. See rtl/engines/lms_rowblock.v:138
+Warning: Replacing memory \g_vec.xp with list of registers. See rtl/engines/lms_rowblock.v:67
+Warning: Replacing memory \ps with list of registers. See rtl/engines/lms_rowblock.v:101
+Warning: Replacing memory \dq with list of registers. See rtl/engines/lms_rowblock.v:101
+Warning: Replacing memory \lq with list of registers. See rtl/engines/lms_rowblock.v:99
+Warning: Replacing memory \aq with list of registers. See rtl/engines/lms_rowblock.v:99
+Warning: Replacing memory \vq with list of registers. See rtl/engines/lms_rowblock.v:99
+Warning: Replacing memory \xr with list of registers. See rtl/engines/lms_serial.v:85
+Warning: Replacing memory \A with list of registers. See rtl/engines/lms_systolic.v:148
+Warning: Replacing memory \g_vec.g_line[7].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[6].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[5].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[4].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[3].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[2].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[1].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[0].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \ea with list of registers. See rtl/engines/lms_systolic.v:135
+Warning: Replacing memory \ec with list of registers. See rtl/engines/lms_systolic.v:135
+Warning: Replacing memory \ps with list of registers. See rtl/engines/lms_systolic.v:114
+Warning: Replacing memory \dq with list of registers. See rtl/engines/lms_systolic.v:114
+Warning: Replacing memory \aq with list of registers. See rtl/engines/lms_systolic.v:112
+Warning: Replacing memory \vq with list of registers. See rtl/engines/lms_systolic.v:112
+Warning: Replacing memory \pixph with list of registers. See rtl/scenarios/scen_a_top.v:71
+Warning: Replacing memory \rowph with list of registers. See rtl/scenarios/scen_a_top.v:71
+Warning: Replacing memory \hz_pipe with list of registers. See rtl/scenarios/scen_c_top.v:122
+Warning: Replacing memory \hj_pipe with list of registers. See rtl/scenarios/scen_c_top.v:141, rtl/scenarios/scen_c_top.v:121
+Warning: Replacing memory \hw with list of registers. See rtl/scenarios/scen_c_top.v:96
+Warning: Replacing memory \win with list of registers. See rtl/scenarios/window_gen.v:128
+Warning: Replacing memory \rsel with list of registers. See rtl/scenarios/window_gen.v:118
+Warning: Replacing memory \bsel with list of registers. See rtl/scenarios/window_gen.v:72
+Warning: Replacing memory \xr with list of registers. See rtl/engines/lms_serial.v:85
+Warning: Replacing memory \g_tree.nd with list of registers. See rtl/common/adder_tree.v:42
+Warning: Replacing memory \hz_pipe with list of registers. See rtl/scenarios/scen_c_top.v:122
+Warning: Replacing memory \hj_pipe with list of registers. See rtl/scenarios/scen_c_top.v:141, rtl/scenarios/scen_c_top.v:121
+Warning: Replacing memory \hw with list of registers. See rtl/scenarios/scen_c_top.v:96
+Warning: Replacing memory \g_tree.nd with list of registers. See rtl/common/adder_tree.v:42
+Warning: Replacing memory \lane[1].xc with list of registers. See rtl/engines/lms_folded.v:87
+Warning: Replacing memory \lane[1].xp with list of registers. See rtl/engines/lms_folded.v:86
+Warning: Replacing memory \lane[0].xc with list of registers. See rtl/engines/lms_folded.v:87
+Warning: Replacing memory \lane[0].xp with list of registers. See rtl/engines/lms_folded.v:86
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [31]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [30]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [29]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [28]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [27]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [26]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [25]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [24]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [23]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [22]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [21]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [20]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [19]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [18]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [17]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [16]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [15]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [14]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [13]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [12]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [11]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [10]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [9]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [8]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [7]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [6]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [5]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [4]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [3]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [2]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [1]:
+Warning: multiple conflicting drivers for $paramod$166ab9670e263cb9f147a606cf328d8a528e16a8\scen_c_top.\i [0]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [31]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [30]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [29]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [28]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [27]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [26]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [25]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [24]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [23]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [22]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [21]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [20]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [19]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [18]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [17]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [16]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [15]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [14]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [13]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [12]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [11]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [10]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [9]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [8]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [7]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [6]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [5]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [4]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [3]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [2]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [1]:
+Warning: multiple conflicting drivers for ulx3s_bist.\u_bist.dut.i [0]:
+Warnings: 111 unique messages, 121 total

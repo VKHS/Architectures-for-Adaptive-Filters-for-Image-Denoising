@@ -1,0 +1,3 @@
+$ vvp -n build/impl/E_da/tb_bist.vvp
+BIST E_da             PASS crc=488deb4c exp=488deb4c words=768/768 bad=0 first_bad=none cycles=37201 timeout=0
+impl/sim/tb_bist.v:43: $finish called at 372145000 (1ps)

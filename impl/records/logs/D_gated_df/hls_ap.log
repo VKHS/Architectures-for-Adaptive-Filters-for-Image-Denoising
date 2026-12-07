@@ -1,0 +1,3 @@
+$ g++ -std=c++14 -O2 -Wall -Wno-unknown-pragmas -Wno-unused-label -Ihls/include -Ihls/csim -DAFHLS_AP_TYPES -isystem <ap_types> -Wno-uninitialized -Wno-maybe-uninitialized impl/hls/cases/bist_D_gated_df.cpp impl/hls/cases/tb_D_gated_df.cpp -o build/impl/hls/bist_D_gated_df_ap
+$ bist_D_gated_df_ap
+HLS BIST D_gated_df PASS crc=c5110417 exp=c5110417 words=768/768 bad=0 first_bad=none

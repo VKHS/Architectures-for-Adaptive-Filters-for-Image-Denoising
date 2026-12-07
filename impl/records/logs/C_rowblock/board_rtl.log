@@ -1,0 +1,5 @@
+$ vvp -n build/impl/C_rowblock/tb_ulx3s_rtl.vvp +uart
+LED 10000011 (done 1 pass 1 fail 0 case 8) at 61000 ns
+STATUS crc=b183d224 words=384 bad=0 cycles=1264
+UART BIST C_rowblock       PASS crc=B183D224 exp=B183D224 n=00000180 bad=00000000 cyc=000004F0
+impl/sim/tb_ulx3s.v:60: $finish called at 7961000000 (1ps)

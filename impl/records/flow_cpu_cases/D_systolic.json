@@ -1,0 +1,64 @@
+{
+ "name": "D_systolic",
+ "case_id": 11,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 7.87,
+   "line": "BIST D_systolic       PASS crc=e9eba0bc exp=e9eba0bc words=768/768 bad=0 first_bad=none cycles=2062 timeout=0",
+   "crc": "e9eba0bc",
+   "cycles": 2062
+  },
+  "board": {
+   "leds": "10110011",
+   "done_ns": 93000,
+   "crc": "e9eba0bc",
+   "words": 768,
+   "bad": 0,
+   "cycles": 2062,
+   "ok": true,
+   "uart_line": "BIST D_systolic       PASS crc=E9EBA0BC exp=E9EBA0BC n=00000300 bad=00000000 cyc=0000080E",
+   "seconds": 10.85
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 42.9,
+   "cells": {
+    "wires": 13704,
+    "ports": 5,
+    "cells": 27066,
+    "CCU2C": 2453,
+    "L6MUX21": 4,
+    "LUT4": 3812,
+    "MULT18X18D": 72,
+    "PFUMX": 289,
+    "TRELLIS_DPR16X4": 96,
+    "TRELLIS_FF": 20340
+   },
+   "warnings": 136,
+   "checkpoint": "impl/ecp5/netlists/D_systolic.json.gz",
+   "checkpoint_sha256": "887830efc7421f7222b2fe53bcc5503eff9192de235e2ca1e17d73d8bce2b93b",
+   "netlist_json_sha256": "061a8a8edad81d3fa829e8f3b94ce0ede1755ebe5551dcd2d839b8ed567207a7",
+   "netlist_bytes": 27223714,
+   "netlist_v_sha256": "3f2d3bac1c99c3839c991e628d32044c7e28360c79515ddea5f1d563573abd28"
+  },
+  "gate": {
+   "leds": "10110011",
+   "done_ns": 93000,
+   "crc": "e9eba0bc",
+   "words": 768,
+   "bad": 0,
+   "cycles": 2062,
+   "ok": true,
+   "same_as_rtl": true,
+   "probes": {
+    "crc": "~dut.\\u_bist.crc_r",
+    "nchk": "dut.\\u_bist.nchk",
+    "nbad": "dut.\\u_bist.nbad",
+    "cycles": "dut.\\u_bist.cycles"
+   },
+   "seconds": 639.2,
+   "netlist_v_sha256": "3f2d3bac1c99c3839c991e628d32044c7e28360c79515ddea5f1d563573abd28"
+  }
+ }
+}

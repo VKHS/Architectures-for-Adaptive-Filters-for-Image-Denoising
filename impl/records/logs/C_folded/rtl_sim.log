@@ -1,0 +1,3 @@
+$ vvp -n build/impl/C_folded/tb_bist.vvp
+BIST C_folded         PASS crc=b9a90c73 exp=b9a90c73 words=384/384 bad=0 first_bad=none cycles=6146 timeout=0
+impl/sim/tb_bist.v:43: $finish called at 61595000 (1ps)

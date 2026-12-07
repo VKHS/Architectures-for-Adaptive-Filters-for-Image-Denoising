@@ -1,0 +1,3 @@
+$ g++ -std=c++14 -O2 -Wall -Wno-unknown-pragmas -Wno-unused-label -Ihls/include -Ihls/csim impl/hls/cases/bist_A_df.cpp impl/hls/cases/tb_A_df.cpp -o build/impl/hls/bist_A_df_i64
+$ bist_A_df_i64
+HLS BIST A_df PASS crc=6a138a03 exp=6a138a03 words=768/768 bad=0 first_bad=none

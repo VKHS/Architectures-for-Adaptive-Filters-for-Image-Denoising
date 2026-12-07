@@ -1,0 +1,3 @@
+$ vvp -n build/impl/C_df/tb_bist.vvp
+BIST C_df             PASS crc=e9006fc3 exp=e9006fc3 words=384/384 bad=0 first_bad=none cycles=1224 timeout=0
+impl/sim/tb_bist.v:43: $finish called at 12375000 (1ps)

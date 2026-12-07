@@ -1,0 +1,22 @@
+
+22. Printing statistics.
+
+=== ulx3s_bist ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    26526 wires
+    51021 wire bits
+    26526 public wires
+    51021 public wire bits
+        5 ports
+       18 port bits
+    30291 cells
+     4602   CCU2C
+      376   L6MUX21
+     8658   LUT4
+      120   MULT18X18D
+     1040   PFUMX
+      128   TRELLIS_DPR16X4
+    15367   TRELLIS_FF
+

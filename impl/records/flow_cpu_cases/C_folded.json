@@ -1,0 +1,58 @@
+{
+ "name": "C_folded",
+ "case_id": 6,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.58,
+   "line": "BIST C_folded         PASS crc=b9a90c73 exp=b9a90c73 words=384/384 bad=0 first_bad=none cycles=6146 timeout=0",
+   "crc": "b9a90c73",
+   "cycles": 6146
+  },
+  "board": {
+   "leds": "01100011",
+   "done_ns": 257000,
+   "crc": "b9a90c73",
+   "words": 384,
+   "bad": 0,
+   "cycles": 6146,
+   "ok": true,
+   "uart_line": "BIST C_folded         PASS crc=B9A90C73 exp=B9A90C73 n=00000180 bad=00000000 cyc=00001802",
+   "seconds": 8.52
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 13.4,
+   "cells": {
+    "wires": 6455,
+    "ports": 5,
+    "cells": 8532,
+    "CCU2C": 1007,
+    "L6MUX21": 152,
+    "LUT4": 3087,
+    "MULT18X18D": 22,
+    "PFUMX": 549,
+    "TRELLIS_DPR16X4": 88,
+    "TRELLIS_FF": 3627
+   },
+   "warnings": 122,
+   "checkpoint": "impl/ecp5/netlists/C_folded.json.gz",
+   "checkpoint_sha256": "b21a95c126f1e6368d540f4b6341d00822b22a176173208f455407fc30247b32",
+   "netlist_json_sha256": "8adb6eb5f0bb19cfbeb26c2e16262f4007c8e16a3d2090218b7b3bed0b076345",
+   "netlist_bytes": 9011037,
+   "netlist_v_sha256": "bffd356e552e5961ca6e4c4989f811f3ed276f65b1f4301a8e6aad39a7df7f79"
+  },
+  "gate": {
+   "leds": "01100011",
+   "done_ns": 257000,
+   "crc": "b9a90c73",
+   "words": 384,
+   "bad": 0,
+   "cycles": 6146,
+   "ok": true,
+   "same_as_rtl": true,
+   "seconds": 253.0,
+   "netlist_v_sha256": "bffd356e552e5961ca6e4c4989f811f3ed276f65b1f4301a8e6aad39a7df7f79"
+  }
+ }
+}

@@ -1,0 +1,3 @@
+$ g++ -std=c++14 -O2 -Wall -Wno-unknown-pragmas -Wno-unused-label -Ihls/include -Ihls/csim impl/hls/cases/bist_B_lms.cpp impl/hls/cases/tb_B_lms.cpp -o build/impl/hls/bist_B_lms_i64
+$ bist_B_lms_i64
+HLS BIST B_lms PASS crc=b8f92292 exp=b8f92292 words=768/768 bad=0 first_bad=none

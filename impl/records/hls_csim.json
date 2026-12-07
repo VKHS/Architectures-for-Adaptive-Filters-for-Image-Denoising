@@ -1,0 +1,331 @@
+{
+ "description": "C simulation of the HLS BIST designs (impl/hls/bist_hls.cpp around hls/src): every output word and the CRC-32 against the bit-accurate model",
+ "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+ "ap_types": "exact-width ap_int: ap_int.h of the HLS arbitrary-precision types (the headers of Vitis HLS, also published as HLS_arbitrary_Precision_Types)",
+ "all_pass": true,
+ "cases": [
+  {
+   "name": "A_serial",
+   "expected_crc32": "2e76b4ad",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST A_serial PASS crc=2e76b4ad exp=2e76b4ad words=768/768 bad=0 first_bad=none",
+    "crc": "2e76b4ad",
+    "compile_seconds": 2.3,
+    "run_seconds": 0.007
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST A_serial PASS crc=2e76b4ad exp=2e76b4ad words=768/768 bad=0 first_bad=none",
+    "crc": "2e76b4ad",
+    "compile_seconds": 0.6,
+    "run_seconds": 0.006
+   },
+   "ok": true
+  },
+  {
+   "name": "A_df",
+   "expected_crc32": "6a138a03",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST A_df PASS crc=6a138a03 exp=6a138a03 words=768/768 bad=0 first_bad=none",
+    "crc": "6a138a03",
+    "compile_seconds": 2.5,
+    "run_seconds": 0.007
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST A_df PASS crc=6a138a03 exp=6a138a03 words=768/768 bad=0 first_bad=none",
+    "crc": "6a138a03",
+    "compile_seconds": 0.5,
+    "run_seconds": 0.006
+   },
+   "ok": true
+  },
+  {
+   "name": "B_lms",
+   "expected_crc32": "b8f92292",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST B_lms PASS crc=b8f92292 exp=b8f92292 words=768/768 bad=0 first_bad=none",
+    "crc": "b8f92292",
+    "compile_seconds": 1.6,
+    "run_seconds": 0.006
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST B_lms PASS crc=b8f92292 exp=b8f92292 words=768/768 bad=0 first_bad=none",
+    "crc": "b8f92292",
+    "compile_seconds": 0.7,
+    "run_seconds": 0.004
+   },
+   "ok": true
+  },
+  {
+   "name": "B_sign",
+   "expected_crc32": "ad2baced",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST B_sign PASS crc=ad2baced exp=ad2baced words=768/768 bad=0 first_bad=none",
+    "crc": "ad2baced",
+    "compile_seconds": 1.5,
+    "run_seconds": 0.004
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST B_sign PASS crc=ad2baced exp=ad2baced words=768/768 bad=0 first_bad=none",
+    "crc": "ad2baced",
+    "compile_seconds": 0.3,
+    "run_seconds": 0.002
+   },
+   "ok": true
+  },
+  {
+   "name": "B_gated",
+   "expected_crc32": "8c61f50b",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST B_gated PASS crc=8c61f50b exp=8c61f50b words=768/768 bad=0 first_bad=none",
+    "crc": "8c61f50b",
+    "compile_seconds": 1.5,
+    "run_seconds": 0.006
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST B_gated PASS crc=8c61f50b exp=8c61f50b words=768/768 bad=0 first_bad=none",
+    "crc": "8c61f50b",
+    "compile_seconds": 0.5,
+    "run_seconds": 0.002
+   },
+   "ok": true
+  },
+  {
+   "name": "C_folded",
+   "expected_crc32": "b9a90c73",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST C_folded PASS crc=b9a90c73 exp=b9a90c73 words=384/384 bad=0 first_bad=none",
+    "crc": "b9a90c73",
+    "compile_seconds": 1.9,
+    "run_seconds": 0.003
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST C_folded PASS crc=b9a90c73 exp=b9a90c73 words=384/384 bad=0 first_bad=none",
+    "crc": "b9a90c73",
+    "compile_seconds": 0.6,
+    "run_seconds": 0.003
+   },
+   "ok": true
+  },
+  {
+   "name": "C_df",
+   "expected_crc32": "e9006fc3",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST C_df PASS crc=e9006fc3 exp=e9006fc3 words=384/384 bad=0 first_bad=none",
+    "crc": "e9006fc3",
+    "compile_seconds": 2.5,
+    "run_seconds": 0.002
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST C_df PASS crc=e9006fc3 exp=e9006fc3 words=384/384 bad=0 first_bad=none",
+    "crc": "e9006fc3",
+    "compile_seconds": 0.5,
+    "run_seconds": 0.002
+   },
+   "ok": true
+  },
+  {
+   "name": "C_rowblock",
+   "expected_crc32": "b183d224",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST C_rowblock PASS crc=b183d224 exp=b183d224 words=384/384 bad=0 first_bad=none",
+    "crc": "b183d224",
+    "compile_seconds": 2.5,
+    "run_seconds": 0.003
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST C_rowblock PASS crc=b183d224 exp=b183d224 words=384/384 bad=0 first_bad=none",
+    "crc": "b183d224",
+    "compile_seconds": 0.4,
+    "run_seconds": 0.002
+   },
+   "ok": true
+  },
+  {
+   "name": "D_gated_serial",
+   "expected_crc32": "e4ed0b93",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST D_gated_serial PASS crc=e4ed0b93 exp=e4ed0b93 words=768/768 bad=0 first_bad=none",
+    "crc": "e4ed0b93",
+    "compile_seconds": 2.3,
+    "run_seconds": 0.005
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST D_gated_serial PASS crc=e4ed0b93 exp=e4ed0b93 words=768/768 bad=0 first_bad=none",
+    "crc": "e4ed0b93",
+    "compile_seconds": 0.6,
+    "run_seconds": 0.002
+   },
+   "ok": true
+  },
+  {
+   "name": "D_gated_df",
+   "expected_crc32": "c5110417",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST D_gated_df PASS crc=c5110417 exp=c5110417 words=768/768 bad=0 first_bad=none",
+    "crc": "c5110417",
+    "compile_seconds": 2.3,
+    "run_seconds": 0.007
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST D_gated_df PASS crc=c5110417 exp=c5110417 words=768/768 bad=0 first_bad=none",
+    "crc": "c5110417",
+    "compile_seconds": 0.6,
+    "run_seconds": 0.003
+   },
+   "ok": true
+  },
+  {
+   "name": "D_systolic",
+   "expected_crc32": "e9eba0bc",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST D_systolic PASS crc=e9eba0bc exp=e9eba0bc words=768/768 bad=0 first_bad=none",
+    "crc": "e9eba0bc",
+    "compile_seconds": 2.1,
+    "run_seconds": 0.006
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST D_systolic PASS crc=e9eba0bc exp=e9eba0bc words=768/768 bad=0 first_bad=none",
+    "crc": "e9eba0bc",
+    "compile_seconds": 0.6,
+    "run_seconds": 0.003
+   },
+   "ok": true
+  },
+  {
+   "name": "E_systolic",
+   "expected_crc32": "ab93aa34",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST E_systolic PASS crc=ab93aa34 exp=ab93aa34 words=768/768 bad=0 first_bad=none",
+    "crc": "ab93aa34",
+    "compile_seconds": 2.2,
+    "run_seconds": 0.01
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST E_systolic PASS crc=ab93aa34 exp=ab93aa34 words=768/768 bad=0 first_bad=none",
+    "crc": "ab93aa34",
+    "compile_seconds": 0.6,
+    "run_seconds": 0.006
+   },
+   "ok": true
+  },
+  {
+   "name": "E_rowblock",
+   "expected_crc32": "be3b8f62",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST E_rowblock PASS crc=be3b8f62 exp=be3b8f62 words=768/768 bad=0 first_bad=none",
+    "crc": "be3b8f62",
+    "compile_seconds": 2.1,
+    "run_seconds": 0.008
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST E_rowblock PASS crc=be3b8f62 exp=be3b8f62 words=768/768 bad=0 first_bad=none",
+    "crc": "be3b8f62",
+    "compile_seconds": 0.6,
+    "run_seconds": 0.006
+   },
+   "ok": true
+  },
+  {
+   "name": "E_da",
+   "expected_crc32": "488deb4c",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST E_da PASS crc=488deb4c exp=488deb4c words=768/768 bad=0 first_bad=none",
+    "crc": "488deb4c",
+    "compile_seconds": 2.3,
+    "run_seconds": 0.02
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST E_da PASS crc=488deb4c exp=488deb4c words=768/768 bad=0 first_bad=none",
+    "crc": "488deb4c",
+    "compile_seconds": 0.8,
+    "run_seconds": 0.004
+   },
+   "ok": true
+  },
+  {
+   "name": "F_ob_cal",
+   "expected_crc32": "a30fb0e3",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST F_ob_cal PASS crc=a30fb0e3 exp=a30fb0e3 words=1200/1200 bad=0 first_bad=none",
+    "crc": "a30fb0e3",
+    "compile_seconds": 2.1,
+    "run_seconds": 0.007
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST F_ob_cal PASS crc=a30fb0e3 exp=a30fb0e3 words=1200/1200 bad=0 first_bad=none",
+    "crc": "a30fb0e3",
+    "compile_seconds": 0.6,
+    "run_seconds": 0.003
+   },
+   "ok": true
+  },
+  {
+   "name": "F_online",
+   "expected_crc32": "17ecf621",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST F_online PASS crc=17ecf621 exp=17ecf621 words=400/400 bad=0 first_bad=none",
+    "crc": "17ecf621",
+    "compile_seconds": 1.9,
+    "run_seconds": 0.002
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST F_online PASS crc=17ecf621 exp=17ecf621 words=400/400 bad=0 first_bad=none",
+    "crc": "17ecf621",
+    "compile_seconds": 0.4,
+    "run_seconds": 0.002
+   },
+   "ok": true
+  },
+  {
+   "name": "F_channel",
+   "expected_crc32": "3c362694",
+   "ap_int": {
+    "ok": true,
+    "line": "HLS BIST F_channel PASS crc=3c362694 exp=3c362694 words=800/800 bad=0 first_bad=none",
+    "crc": "3c362694",
+    "compile_seconds": 2.0,
+    "run_seconds": 0.003
+   },
+   "int64": {
+    "ok": true,
+    "line": "HLS BIST F_channel PASS crc=3c362694 exp=3c362694 words=800/800 bad=0 first_bad=none",
+    "crc": "3c362694",
+    "compile_seconds": 0.5,
+    "run_seconds": 0.002
+   },
+   "ok": true
+  }
+ ]
+}

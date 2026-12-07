@@ -1,0 +1,58 @@
+{
+ "name": "D_gated_serial",
+ "case_id": 9,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 4.1,
+   "line": "BIST D_gated_serial   PASS crc=e4ed0b93 exp=e4ed0b93 words=768/768 bad=0 first_bad=none cycles=116070 timeout=0",
+   "crc": "e4ed0b93",
+   "cycles": 116070
+  },
+  "board": {
+   "leds": "10010011",
+   "done_ns": 4654000,
+   "crc": "e4ed0b93",
+   "words": 768,
+   "bad": 0,
+   "cycles": 116070,
+   "ok": true,
+   "uart_line": "BIST D_gated_serial   PASS crc=E4ED0B93 exp=E4ED0B93 n=00000300 bad=00000000 cyc=0001C566",
+   "seconds": 5.54
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 26.1,
+   "cells": {
+    "wires": 6096,
+    "ports": 5,
+    "cells": 8148,
+    "CCU2C": 652,
+    "L6MUX21": 3,
+    "LUT4": 4995,
+    "MULT18X18D": 2,
+    "PFUMX": 439,
+    "TRELLIS_DPR16X4": 332,
+    "TRELLIS_FF": 1725
+   },
+   "warnings": 60,
+   "checkpoint": "impl/ecp5/netlists/D_gated_serial.json.gz",
+   "checkpoint_sha256": "a729e22cf10f36a6e3fae5fbe92c6585c945fd4b43d1bd61047c42162102280d",
+   "netlist_json_sha256": "8054c6f0dfaee53ffeb1fbfdb18f69e2a3fbfae1fb14e178b9e4fe0fb03af5d3",
+   "netlist_bytes": 8639458,
+   "netlist_v_sha256": "1e74fbcbd7d0abd2ba3d28ec7a0aeeaa799e41f2509c5fe11fa6c2caf2316088"
+  },
+  "gate": {
+   "leds": "10010011",
+   "done_ns": 4654000,
+   "crc": "e4ed0b93",
+   "words": 768,
+   "bad": 0,
+   "cycles": 116070,
+   "ok": true,
+   "same_as_rtl": true,
+   "seconds": 736.8,
+   "netlist_v_sha256": "1e74fbcbd7d0abd2ba3d28ec7a0aeeaa799e41f2509c5fe11fa6c2caf2316088"
+  }
+ }
+}

@@ -76,6 +76,15 @@ graphviz from the file; `functions.png`: the hardware blocks (the functions of t
 
 `layout.png`: the groups, datasets and attributes of a bundle, drawn from the file.
 
+## impl/: the implementation flows ([`impl_figures.py`](../experiments/impl_figures.py), [chapter 9](../docs/09-implementation.md))
+
+`bist_architecture.png` (the BIST design), `board_ulx3s.png` (the ULX3S board top), `versal_block_designs.png`
+(the Versal block designs of the RTL and the HLS flow, the register map), `flows.png` (the two flows with their
+checkpoints), `evidence.png` (every recorded check of every smoke case), `ecp5_resources.png` (Yosys cells,
+nextpnr frequency and utilisation), `bist_waveforms.png` (three BIST runs from their VCD). The figures of the
+transaction-level cores are in [`hardware/figures/impl`](../hardware/figures/impl), drawn by
+[`hardware/impl/figures.py`](../hardware/impl/figures.py).
+
 ## results/: sweeps
 
 | figure | shows | script |

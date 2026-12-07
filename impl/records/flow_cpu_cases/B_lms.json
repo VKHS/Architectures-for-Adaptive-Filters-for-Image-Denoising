@@ -1,0 +1,56 @@
+{
+ "name": "B_lms",
+ "case_id": 3,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.06,
+   "line": "BIST B_lms            PASS crc=b8f92292 exp=b8f92292 words=768/768 bad=0 first_bad=none cycles=841 timeout=0",
+   "crc": "b8f92292",
+   "cycles": 841
+  },
+  "board": {
+   "leds": "00110011",
+   "done_ns": 44000,
+   "crc": "b8f92292",
+   "words": 768,
+   "bad": 0,
+   "cycles": 841,
+   "ok": true,
+   "uart_line": "BIST B_lms            PASS crc=B8F92292 exp=B8F92292 n=00000300 bad=00000000 cyc=00000349",
+   "seconds": 0.85
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 9.6,
+   "cells": {
+    "wires": 3114,
+    "ports": 5,
+    "cells": 4370,
+    "CCU2C": 228,
+    "L6MUX21": 42,
+    "LUT4": 3147,
+    "PFUMX": 519,
+    "TRELLIS_FF": 434
+   },
+   "warnings": 48,
+   "checkpoint": "impl/ecp5/netlists/B_lms.json.gz",
+   "checkpoint_sha256": "977046a2730af4adc6b7fd12aaed66aad432bd5ea1f9ab02d02f439295ac07d8",
+   "netlist_json_sha256": "5f6adc265fd60688dc3ee8e949fef59e7751943cb3428e9fc92e2cb60a10451c",
+   "netlist_bytes": 4845159,
+   "netlist_v_sha256": "7e69245a9a88643a76780c24cb6e1e368e6b0ab507b1c88f65ffa60989144b6b"
+  },
+  "gate": {
+   "leds": "00110011",
+   "done_ns": 44000,
+   "crc": "b8f92292",
+   "words": 768,
+   "bad": 0,
+   "cycles": 841,
+   "ok": true,
+   "same_as_rtl": true,
+   "seconds": 12.5,
+   "netlist_v_sha256": "7e69245a9a88643a76780c24cb6e1e368e6b0ab507b1c88f65ffa60989144b6b"
+  }
+ }
+}

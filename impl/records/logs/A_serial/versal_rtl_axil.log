@@ -1,0 +1,4 @@
+$ vvp -n build/versal_wrappers/A_serial/rtl.vvp
+AXI run 0: ID=42495354 VERSION=00010000 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=2e76b4ad EXP_CRC=2e76b4ad NCHK=768 EXP_N=768 NBAD=0 FIRST_BAD=ffffffff CYCLES=16898 CLK_MHZ=100 NAME=A_serial        
+AXI run 1: ID=42495354 VERSION=00010000 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=2e76b4ad EXP_CRC=2e76b4ad NCHK=768 EXP_N=768 NBAD=0 FIRST_BAD=ffffffff CYCLES=16898 CLK_MHZ=100 NAME=A_serial        
+impl/sim/tb_versal_axil.v:79: $finish called at 339045000 (1ps)

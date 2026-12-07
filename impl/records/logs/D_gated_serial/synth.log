@@ -1,0 +1,116 @@
+$ yosys -q -l build/impl/D_gated_serial/yosys.log -p read_verilog -DBIST=bist_D_gated_serial -DCASE_ID=9 -I rtl/common rtl/common/adder_tree.v rtl/common/lms_err_unit.v rtl/engines/lms_da.v rtl/engines/lms_df.v rtl/engines/lms_engine.v rtl/engines/lms_folded.v rtl/engines/lms_rowblock.v rtl/engines/lms_serial.v rtl/engines/lms_systolic.v rtl/scenarios/scen_a_top.v rtl/scenarios/scen_b_top.v rtl/scenarios/scen_c_top.v rtl/scenarios/scen_de_top.v rtl/scenarios/scen_f_top.v rtl/scenarios/window_gen.v impl/bist/cases/bist_D_gated_serial.v impl/ecp5/uart_status.v impl/ecp5/ulx3s_bist.v; hierarchy -check -top ulx3s_bist; synth_ecp5 -top ulx3s_bist -nobram; setattr -unset src =*; setattr -mod -unset src =*; opt_clean -purge; tee -o impl/records/logs/D_gated_serial/synth_stat.txt stat; write_json build/impl/D_gated_serial/ulx3s_bist.json; write_verilog -noattr build/impl/D_gated_serial/netlist.v
+Warning: Replacing memory \g_tree.nd with list of registers. See rtl/common/adder_tree.v:42
+Warning: Replacing memory \xg with list of registers. See rtl/engines/lms_da.v:157
+Warning: Replacing memory \xr with list of registers. See rtl/engines/lms_da.v:145
+Warning: Replacing memory \tk with list of registers. See rtl/engines/lms_da.v:128
+Warning: Replacing memory \G with list of registers. See rtl/engines/lms_da.v:117
+Warning: Replacing memory \A with list of registers. See rtl/engines/lms_da.v:117
+Warning: Replacing memory \A with list of registers. See rtl/engines/lms_df.v:142
+Warning: Replacing memory \g_vec.xp with list of registers. See rtl/engines/lms_df.v:74
+Warning: Replacing memory \ps with list of registers. See rtl/engines/lms_df.v:107
+Warning: Replacing memory \dq with list of registers. See rtl/engines/lms_df.v:107
+Warning: Replacing memory \aq with list of registers. See rtl/engines/lms_df.v:105
+Warning: Replacing memory \vq with list of registers. See rtl/engines/lms_df.v:105
+Warning: Replacing memory \lane[1].xc with list of registers. See rtl/engines/lms_folded.v:87
+Warning: Replacing memory \lane[1].xp with list of registers. See rtl/engines/lms_folded.v:86
+Warning: Replacing memory \lane[0].xc with list of registers. See rtl/engines/lms_folded.v:87
+Warning: Replacing memory \lane[0].xp with list of registers. See rtl/engines/lms_folded.v:86
+Warning: Replacing memory \A with list of registers. See rtl/engines/lms_rowblock.v:138
+Warning: Replacing memory \g_vec.xp with list of registers. See rtl/engines/lms_rowblock.v:67
+Warning: Replacing memory \ps with list of registers. See rtl/engines/lms_rowblock.v:101
+Warning: Replacing memory \dq with list of registers. See rtl/engines/lms_rowblock.v:101
+Warning: Replacing memory \lq with list of registers. See rtl/engines/lms_rowblock.v:99
+Warning: Replacing memory \aq with list of registers. See rtl/engines/lms_rowblock.v:99
+Warning: Replacing memory \vq with list of registers. See rtl/engines/lms_rowblock.v:99
+Warning: Replacing memory \xr with list of registers. See rtl/engines/lms_serial.v:85
+Warning: Replacing memory \A with list of registers. See rtl/engines/lms_systolic.v:148
+Warning: Replacing memory \g_vec.g_line[7].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[6].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[5].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[4].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[3].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[2].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[1].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \g_vec.g_line[0].ln with list of registers. See rtl/engines/lms_systolic.v:68, rtl/engines/lms_systolic.v:65
+Warning: Replacing memory \ea with list of registers. See rtl/engines/lms_systolic.v:135
+Warning: Replacing memory \ec with list of registers. See rtl/engines/lms_systolic.v:135
+Warning: Replacing memory \ps with list of registers. See rtl/engines/lms_systolic.v:114
+Warning: Replacing memory \dq with list of registers. See rtl/engines/lms_systolic.v:114
+Warning: Replacing memory \aq with list of registers. See rtl/engines/lms_systolic.v:112
+Warning: Replacing memory \vq with list of registers. See rtl/engines/lms_systolic.v:112
+Warning: Replacing memory \pixph with list of registers. See rtl/scenarios/scen_a_top.v:71
+Warning: Replacing memory \rowph with list of registers. See rtl/scenarios/scen_a_top.v:71
+Warning: Replacing memory \hz_pipe with list of registers. See rtl/scenarios/scen_c_top.v:122
+Warning: Replacing memory \hj_pipe with list of registers. See rtl/scenarios/scen_c_top.v:141, rtl/scenarios/scen_c_top.v:121
+Warning: Replacing memory \hw with list of registers. See rtl/scenarios/scen_c_top.v:96
+Warning: Replacing memory \win with list of registers. See rtl/scenarios/window_gen.v:128
+Warning: Replacing memory \rsel with list of registers. See rtl/scenarios/window_gen.v:118
+Warning: Replacing memory \bsel with list of registers. See rtl/scenarios/window_gen.v:72
+Warning: Drivers conflicting with a constant 1'0 driver:
+    port Q[1] of cell $procdff$13342 ($dff)
+    port Q[3] of cell $procdff$13342 ($dff)
+    port Q[4] of cell $procdff$13342 ($dff)
+    port Q[5] of cell $procdff$13342 ($dff)
+    port Q[6] of cell $procdff$13342 ($dff)
+    port Q[7] of cell $procdff$13342 ($dff)
+    port Q[8] of cell $procdff$13342 ($dff)
+    port Q[9] of cell $procdff$13342 ($dff)
+    port Q[10] of cell $procdff$13342 ($dff)
+    port Q[11] of cell $procdff$13342 ($dff)
+    port Q[12] of cell $procdff$13342 ($dff)
+    port Q[13] of cell $procdff$13342 ($dff)
+    port Q[14] of cell $procdff$13342 ($dff)
+    port Q[15] of cell $procdff$13342 ($dff)
+    port Q[16] of cell $procdff$13342 ($dff)
+    port Q[17] of cell $procdff$13342 ($dff)
+    port Q[18] of cell $procdff$13342 ($dff)
+    port Q[19] of cell $procdff$13342 ($dff)
+    port Q[20] of cell $procdff$13342 ($dff)
+    port Q[21] of cell $procdff$13342 ($dff)
+    port Q[22] of cell $procdff$13342 ($dff)
+    port Q[23] of cell $procdff$13342 ($dff)
+    port Q[24] of cell $procdff$13342 ($dff)
+    port Q[25] of cell $procdff$13342 ($dff)
+    port Q[26] of cell $procdff$13342 ($dff)
+    port Q[27] of cell $procdff$13342 ($dff)
+    port Q[28] of cell $procdff$13342 ($dff)
+    port Q[29] of cell $procdff$13342 ($dff)
+    port Q[30] of cell $procdff$13342 ($dff)
+    port Q[31] of cell $procdff$13342 ($dff)
+Warning: Drivers conflicting with a constant 1'1 driver:
+    port Q[0] of cell $procdff$13342 ($dff)
+    port Q[2] of cell $procdff$13342 ($dff)
+Warning: Drivers conflicting with a constant 1'0 driver:
+    port Q[1] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[3] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[4] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[5] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[6] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[7] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[8] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[9] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[10] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[11] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[12] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[13] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[14] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[15] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[16] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[17] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[18] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[19] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[20] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[21] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[22] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[23] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[24] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[25] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[26] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[27] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[28] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[29] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[30] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[31] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+Warning: Drivers conflicting with a constant 1'1 driver:
+    port Q[0] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)
+    port Q[2] of cell $flatten\u_bist.\dut.\wg.$procdff$13342 ($dff)

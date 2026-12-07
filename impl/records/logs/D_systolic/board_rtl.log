@@ -1,0 +1,5 @@
+$ vvp -n build/impl/D_systolic/tb_ulx3s_rtl.vvp +uart
+LED 10110011 (done 1 pass 1 fail 0 case 11) at 93000 ns
+STATUS crc=e9eba0bc words=768 bad=0 cycles=2062
+UART BIST D_systolic       PASS crc=E9EBA0BC exp=E9EBA0BC n=00000300 bad=00000000 cyc=0000080E
+impl/sim/tb_ulx3s.v:58: $finish called at 7993000000 (1ps)

@@ -1,0 +1,3 @@
+$ vvp -n build/impl/F_ob_cal/tb_bist.vvp
+BIST F_ob_cal         PASS crc=a30fb0e3 exp=a30fb0e3 words=1200/1200 bad=0 first_bad=none cycles=6200 timeout=0
+impl/sim/tb_bist.v:43: $finish called at 62135000 (1ps)

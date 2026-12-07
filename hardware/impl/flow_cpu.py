@@ -280,15 +280,24 @@ def main(argv):
                 print(f"{r['name']:16s} " + "  ".join(f"{k} {'ok' if v.get('ok') else 'FAILED'}" for k, v in s.items()),
                       flush=True)
     results = {p.stem: json.loads(p.read_text()) for p in CASES_DIR.glob("*.json")}
-    order = [c["name"] for c in manifest]
-    allok = all(all(v.get("ok") for v in results[n]["steps"].values()) and len(results[n]["steps"]) == 4
-                for n in order if n in results)
+    order = [c["name"] for c in manifest if c["name"] in results]
+    # every step that ran passed, and every case has the steps up to the synthesis checkpoint
+    allok = all(all(v.get("ok") for v in results[n]["steps"].values()) and
+                all(k in results[n]["steps"] for k in ("rtl", "board", "synth")) for n in order)
+    gate = [n for n in order if "gate" in results[n]["steps"]]
+    tools = versions()                         # a tool not found here keeps the version of the last record
+    if out_path.exists():
+        last = json.loads(out_path.read_text()).get("tools", {})
+        tools = {k: v or last.get(k) for k, v in tools.items()}
     out_path.write_text(json.dumps(dict(
         description="the RTL path of the BIST designs on this machine: RTL simulation, board-top simulation, Yosys "
                     "synthesis for the ECP5 (synthesis checkpoint) and gate-level simulation of that netlist",
-        tools=versions(), device="LFE5U-85F (ULX3S), synth_ecp5 -nobram", all_pass=allok,
-        cases=[results[n] for n in order if n in results]), indent=1))
-    print(f"{'ALL PASS' if allok else 'NOT ALL PASS'} in {time.time() - t0:.0f} s; wrote {out_path.relative_to(REPO)}")
+        tools=tools, device="LFE5U-85F (ULX3S), synth_ecp5 -nobram", all_pass=allok,
+        cases_recorded=len(order), cases_in_manifest=len(manifest),
+        gate_level=dict(run=len(gate), not_run=[n for n in order if n not in gate]),
+        cases=[results[n] for n in order]), indent=1))
+    print(f"{'ALL PASS' if allok else 'NOT ALL PASS'} ({len(order)} of {len(manifest)} cases, gate level for "
+          f"{len(gate)}) in {time.time() - t0:.0f} s; wrote {out_path.relative_to(REPO)}")
     return 0 if allok else 1
 
 

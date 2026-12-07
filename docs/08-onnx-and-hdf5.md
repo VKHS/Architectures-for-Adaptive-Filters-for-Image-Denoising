@@ -1,6 +1,6 @@
 # 8. ONNX models and HDF5 bundles
 
-[Contents](../README.md#contents) · previous: [7. Choosing an architecture](07-choosing.md) · next: [References](references.md)
+[Contents](../README.md#contents) · previous: [7. Choosing an architecture](07-choosing.md) · next: [9. From simulation to devices](09-implementation.md)
 
 The Verilog and the HLS C++ implement the datapaths of the six scenarios; this chapter adds two artifacts built on
 them. **Twelve ONNX models** ([`onnx/`](../onnx/README.md)) express the same datapaths as dataflow graphs that any

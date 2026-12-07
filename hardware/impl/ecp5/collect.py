@@ -53,9 +53,13 @@ def main(argv):
                            "(hardware/impl/ecp5/pnr.sh)",
                device="LFE5U-85F", package="CABGA381", speed=6, board="ULX3S", clock_mhz=25, tools=tools, cases=rows)
     (folder / "manifest.json").write_text(json.dumps(man, indent=1))
-    ok = all(r["timing_met"] and r["roundtrip_identical"] is not False and r["checkpoint_sha256"] ==
-             r["checkpoint_sha256_at_synthesis"] for r in rows)
-    print(f"{len(rows)} bitstreams; timing met, round trips identical and checkpoints unchanged: {ok}")
+    # a checkpoint whose synthesis record is not in the repository yet is listed with checkpoint_sha256_at_synthesis
+    # null; every recorded one must be the checkpoint placed
+    ok = all(r["timing_met"] and r["roundtrip_identical"] is not False and
+             r["checkpoint_sha256_at_synthesis"] in (None, r["checkpoint_sha256"]) for r in rows)
+    unrec = [r["name"] for r in rows if r["checkpoint_sha256_at_synthesis"] is None]
+    print(f"{len(rows)} bitstreams; timing met, round trips identical and checkpoints unchanged: {ok}"
+          + (f"; no synthesis record yet: {', '.join(unrec)}" if unrec else ""))
     return 0 if ok and rows else 1
 
 

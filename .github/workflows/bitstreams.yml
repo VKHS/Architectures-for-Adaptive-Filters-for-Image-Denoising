@@ -1,0 +1,95 @@
+name: ECP5 bitstreams
+# Place, route and pack the synthesis checkpoints of impl/ecp5/netlists (written by impl/flow_cpu.py, which
+# also simulates them at gate level) into bitstreams for the ULX3S (LFE5U-85F-6BG381C), with nextpnr-ecp5 and
+# Project Trellis from the OSS CAD Suite, and commit them to impl/ecp5/bitstreams: the bitstreams, the routed
+# configurations (gzip), the nextpnr reports and logs, and the manifest. The commit carries the author of the
+# commit that started the run. The same files are also the artifact "ecp5-bitstreams".
+on:
+  push:
+    paths:
+      - "impl/ecp5/netlists/**"
+      - "impl/ecp5/pnr.sh"
+      - "impl/ecp5/ulx3s_v20.lpf"
+      - "impl/ecp5/collect.py"
+      - ".github/workflows/bitstreams.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ecp5:
+    name: place, route and pack (nextpnr-ecp5, Project Trellis)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: OSS CAD Suite, latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo YosysHQ/oss-cad-suite-build --pattern 'oss-cad-suite-linux-x64-*.tgz' --dir "$RUNNER_TEMP"
+          ls "$RUNNER_TEMP"/oss-cad-suite-linux-x64-*.tgz | xargs -n1 basename > "$RUNNER_TEMP/suite.txt"
+          tar -xzf "$RUNNER_TEMP"/oss-cad-suite-linux-x64-*.tgz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/oss-cad-suite/bin" >> "$GITHUB_PATH"
+      - name: Tool versions
+        run: |
+          python3 - <<'EOF'
+          import json, os, subprocess
+          def first(cmd):
+              r = subprocess.run(cmd, capture_output=True, text=True)
+              return ((r.stdout or r.stderr).strip().splitlines() or [""])[0]
+          t = os.environ["RUNNER_TEMP"]
+          tools = dict(oss_cad_suite=open(t + "/suite.txt").read().strip(), nextpnr_ecp5=first(["nextpnr-ecp5", "--version"]),
+                       ecppack=first(["ecppack", "--version"]), runner="ubuntu-24.04 (GitHub Actions)")
+          json.dump(tools, open(t + "/tools.json", "w"), indent=1)
+          print(json.dumps(tools, indent=1))
+          EOF
+      - name: Place, route and pack every synthesis checkpoint
+        run: |
+          out=build/impl/ecp5/bitstreams
+          mkdir -p "$out"
+          ls impl/ecp5/netlists/*.json.gz | xargs -n1 basename | sed 's/\.json\.gz$//' > "$out/cases.txt"
+          cat "$out/cases.txt" | xargs -P 4 -I{} bash -c "bash impl/ecp5/pnr.sh {} $out > $out/{}.pnr.out 2>&1 || { echo FAILED {}; tail -40 $out/{}.nextpnr.log; exit 1; }"
+          grep -h "achieved\|Max frequency" "$out"/*.nextpnr.log | head -40 || true
+      - name: Round trip of every bitstream (ecpunpack, ecppack, compare)
+        run: |
+          cd build/impl/ecp5/bitstreams
+          for b in *.bit; do
+            n="${b%.bit}"
+            ecpunpack --input "$b" --textcfg "$n.unpacked" > /dev/null 2>&1
+            ecppack --compress --input "$n.unpacked" --bit "$n.repacked" > /dev/null 2>&1
+            if cmp -s "$b" "$n.repacked"; then echo same > "$n.roundtrip"; else echo different > "$n.roundtrip"; fi
+            echo "$n $(cat $n.roundtrip)"
+            rm -f "$n.unpacked" "$n.repacked"
+          done
+      - name: Manifest
+        run: python3 impl/ecp5/collect.py build/impl/ecp5/bitstreams "$RUNNER_TEMP/tools.json"
+      - name: Commit the bitstreams to impl/ecp5/bitstreams
+        run: |
+          out=build/impl/ecp5/bitstreams
+          dst=impl/ecp5/bitstreams
+          rm -rf "$dst"
+          mkdir -p "$dst"
+          cp "$out"/*.bit "$out"/*.report.json "$out"/manifest.json "$dst"/
+          for f in "$out"/*.config "$out"/*.nextpnr.log; do gzip -n -9 -c "$f" > "$dst/$(basename "$f").gz"; done
+          git add -A "$dst"
+          # the logs hold run times: commit only when a bitstream, a routed design, a report or the manifest changed
+          if git diff --cached --quiet -- "$dst/manifest.json" "$dst"/*.bit "$dst"/*.config.gz "$dst"/*.report.json; then
+            echo "the bitstreams are unchanged"
+            exit 0
+          fi
+          export GIT_AUTHOR_NAME="$(git log -1 --format=%an)" GIT_AUTHOR_EMAIL="$(git log -1 --format=%ae)"
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          git commit -q -m "Build the ECP5 bitstreams of the synthesis checkpoints" \
+            -m "nextpnr-ecp5 and ecppack on impl/ecp5/netlists; timing, round trips and checksums in $dst/manifest.json."
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
+          git log -1 --format="%h %an %s"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecp5-bitstreams
+          path: |
+            build/impl/ecp5/bitstreams/*.bit
+            build/impl/ecp5/bitstreams/*.config
+            build/impl/ecp5/bitstreams/*.report.json
+            build/impl/ecp5/bitstreams/*.nextpnr.log
+            build/impl/ecp5/bitstreams/*.roundtrip
+            build/impl/ecp5/bitstreams/manifest.json

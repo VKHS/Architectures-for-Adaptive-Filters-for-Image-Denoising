@@ -1,0 +1,4 @@
+$ vvp -n build/versal_wrappers/D_gated_df/hls.vvp
+AXI run 0: ID=42495354 VERSION=00010001 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=c5110417 EXP_CRC=c5110417 NCHK=768 EXP_N=768 NBAD=0 FIRST_BAD=ffffffff CYCLES=5003 CLK_MHZ=100 NAME=D_gated_df      
+AXI run 1: ID=42495354 VERSION=00010001 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=c5110417 EXP_CRC=c5110417 NCHK=768 EXP_N=768 NBAD=0 FIRST_BAD=ffffffff CYCLES=5003 CLK_MHZ=100 NAME=D_gated_df      
+impl/sim/tb_versal_axil.v:79: $finish called at 101145000 (1ps)

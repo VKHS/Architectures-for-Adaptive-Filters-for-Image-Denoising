@@ -1,0 +1,58 @@
+{
+ "name": "A_serial",
+ "case_id": 1,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.32,
+   "line": "BIST A_serial         PASS crc=2e76b4ad exp=2e76b4ad words=768/768 bad=0 first_bad=none cycles=16898 timeout=0",
+   "crc": "2e76b4ad",
+   "cycles": 16898
+  },
+  "board": {
+   "leds": "00010011",
+   "done_ns": 687000,
+   "crc": "2e76b4ad",
+   "words": 768,
+   "bad": 0,
+   "cycles": 16898,
+   "ok": true,
+   "uart_line": "BIST A_serial         PASS crc=2E76B4AD exp=2E76B4AD n=00000300 bad=00000000 cyc=00004202",
+   "seconds": 1.27
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 17.2,
+   "cells": {
+    "wires": 6171,
+    "ports": 5,
+    "cells": 7580,
+    "CCU2C": 419,
+    "L6MUX21": 315,
+    "LUT4": 4793,
+    "MULT18X18D": 2,
+    "PFUMX": 1237,
+    "TRELLIS_DPR16X4": 21,
+    "TRELLIS_FF": 793
+   },
+   "warnings": 52,
+   "checkpoint": "impl/ecp5/netlists/A_serial.json.gz",
+   "checkpoint_sha256": "f103366f6a35ad189b117f459b2cc9335d40d9cb30b5cfde9cc45bc87738512f",
+   "netlist_json_sha256": "1796bdb68bd369ba3ebd0a3938ccef1642d1a1e09ddab683e5ddeab4b2943c12",
+   "netlist_bytes": 8224274,
+   "netlist_v_sha256": "067f40982c9486ae392bdd66346bc939fe547f7e671f84d566fca48f92b85409"
+  },
+  "gate": {
+   "leds": "00010011",
+   "done_ns": 687000,
+   "crc": "2e76b4ad",
+   "words": 768,
+   "bad": 0,
+   "cycles": 16898,
+   "ok": true,
+   "same_as_rtl": true,
+   "seconds": 49.2,
+   "netlist_v_sha256": "067f40982c9486ae392bdd66346bc939fe547f7e671f84d566fca48f92b85409"
+  }
+ }
+}

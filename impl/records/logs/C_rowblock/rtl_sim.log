@@ -1,0 +1,3 @@
+$ vvp -n build/impl/C_rowblock/tb_bist.vvp
+BIST C_rowblock       PASS crc=b183d224 exp=b183d224 words=384/384 bad=0 first_bad=none cycles=1264 timeout=0
+impl/sim/tb_bist.v:43: $finish called at 12775000 (1ps)

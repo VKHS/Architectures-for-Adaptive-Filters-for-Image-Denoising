@@ -18,6 +18,7 @@
 | 6 | [Results](06-results.md) | the 18 examples, row-block LMS, design space, synthesis |
 | 7 | [Choosing an architecture](07-choosing.md) | a procedure, three video formats, a worked example |
 | 8 | [ONNX models and HDF5 bundles](08-onnx-and-hdf5.md) | the datapaths as bit-exact dataflow graphs, the test-vector bundles, datapath tours, RTL timing, design-space maps |
+| 9 | [From simulation to devices](09-implementation.md) | BIST designs of the 17 smoke cases; the RTL flow to ECP5 bitstreams (checkpoints, gate level, place and route); the HLS flow; the Versal VE2302 designs |
 | | [References](references.md) | with DOIs |
 
 Every scenario chapter has the same seven sections:

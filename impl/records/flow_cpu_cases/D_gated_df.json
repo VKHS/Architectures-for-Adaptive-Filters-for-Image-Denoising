@@ -1,0 +1,58 @@
+{
+ "name": "D_gated_df",
+ "case_id": 10,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 7.58,
+   "line": "BIST D_gated_df       PASS crc=c5110417 exp=c5110417 words=768/768 bad=0 first_bad=none cycles=3049 timeout=0",
+   "crc": "c5110417",
+   "cycles": 3049
+  },
+  "board": {
+   "leds": "10100011",
+   "done_ns": 133000,
+   "crc": "c5110417",
+   "words": 768,
+   "bad": 0,
+   "cycles": 3049,
+   "ok": true,
+   "uart_line": "BIST D_gated_df       PASS crc=C5110417 exp=C5110417 n=00000300 bad=00000000 cyc=00000BE9",
+   "seconds": 10.0
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 38.0,
+   "cells": {
+    "wires": 14072,
+    "ports": 5,
+    "cells": 16330,
+    "CCU2C": 2490,
+    "L6MUX21": 1,
+    "LUT4": 5093,
+    "MULT18X18D": 72,
+    "PFUMX": 488,
+    "TRELLIS_DPR16X4": 288,
+    "TRELLIS_FF": 7898
+   },
+   "warnings": 79,
+   "checkpoint": "impl/ecp5/netlists/D_gated_df.json.gz",
+   "checkpoint_sha256": "5f1fc6be4699de2c4876d7e63d709324e0c4d786352d993ed4a6df9d1ca23898",
+   "netlist_json_sha256": "1a2963d8c4a9f12f139aa30266f427449c0a7004f10f961ee5b0cd64423b5f74",
+   "netlist_bytes": 18136028,
+   "netlist_v_sha256": "253574a9ff905ef158f8212c31c9d4319be640019e22d844e3038a01ce63c9c0"
+  },
+  "gate": {
+   "leds": "10100011",
+   "done_ns": 133000,
+   "crc": "c5110417",
+   "words": 768,
+   "bad": 0,
+   "cycles": 3049,
+   "ok": true,
+   "same_as_rtl": true,
+   "seconds": 1371.0,
+   "netlist_v_sha256": "253574a9ff905ef158f8212c31c9d4319be640019e22d844e3038a01ce63c9c0"
+  }
+ }
+}

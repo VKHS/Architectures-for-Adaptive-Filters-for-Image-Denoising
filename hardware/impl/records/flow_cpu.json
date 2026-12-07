@@ -6,6 +6,12 @@
  },
  "device": "LFE5U-85F (ULX3S), synth_ecp5 -nobram",
  "all_pass": true,
+ "cases_recorded": 6,
+ "cases_in_manifest": 6,
+ "gate_level": {
+  "run": 6,
+  "not_run": []
+ },
  "cases": [
   {
    "name": "A_notch",

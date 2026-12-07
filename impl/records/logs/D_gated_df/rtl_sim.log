@@ -1,0 +1,3 @@
+$ vvp -n build/impl/D_gated_df/tb_bist.vvp
+BIST D_gated_df       PASS crc=c5110417 exp=c5110417 words=768/768 bad=0 first_bad=none cycles=3049 timeout=0
+impl/sim/tb_bist.v:43: $finish called at 30625000 (1ps)

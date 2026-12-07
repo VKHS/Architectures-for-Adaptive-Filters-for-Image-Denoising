@@ -1,0 +1,56 @@
+{
+ "name": "B_sign",
+ "case_id": 4,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.06,
+   "line": "BIST B_sign           PASS crc=ad2baced exp=ad2baced words=768/768 bad=0 first_bad=none cycles=841 timeout=0",
+   "crc": "ad2baced",
+   "cycles": 841
+  },
+  "board": {
+   "leds": "01000011",
+   "done_ns": 44000,
+   "crc": "ad2baced",
+   "words": 768,
+   "bad": 0,
+   "cycles": 841,
+   "ok": true,
+   "uart_line": "BIST B_sign           PASS crc=AD2BACED exp=AD2BACED n=00000300 bad=00000000 cyc=00000349",
+   "seconds": 0.84
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 10.1,
+   "cells": {
+    "wires": 2614,
+    "ports": 5,
+    "cells": 3723,
+    "CCU2C": 231,
+    "L6MUX21": 19,
+    "LUT4": 2652,
+    "PFUMX": 389,
+    "TRELLIS_FF": 432
+   },
+   "warnings": 48,
+   "checkpoint": "impl/ecp5/netlists/B_sign.json.gz",
+   "checkpoint_sha256": "f1240c6d7c7680e50bdacf5f5dac71dddc3cf3485cad9a5b0803babb9f409c11",
+   "netlist_json_sha256": "42036878f491382ea709c0cbb3f625e76021aaa85df6868507a1d71174477cf3",
+   "netlist_bytes": 4278526,
+   "netlist_v_sha256": "694b8de623ab5899d841898e79437c2fb39f6cab4eb33ee70d81be92762cc9b7"
+  },
+  "gate": {
+   "leds": "01000011",
+   "done_ns": 44000,
+   "crc": "ad2baced",
+   "words": 768,
+   "bad": 0,
+   "cycles": 841,
+   "ok": true,
+   "same_as_rtl": true,
+   "seconds": 9.8,
+   "netlist_v_sha256": "694b8de623ab5899d841898e79437c2fb39f6cab4eb33ee70d81be92762cc9b7"
+  }
+ }
+}

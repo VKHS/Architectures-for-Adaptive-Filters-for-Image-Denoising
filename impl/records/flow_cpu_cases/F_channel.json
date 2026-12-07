@@ -1,0 +1,64 @@
+{
+ "name": "F_channel",
+ "case_id": 1,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.19,
+   "line": "BIST F_channel        PASS crc=3c362694 exp=3c362694 words=800/800 bad=0 first_bad=none cycles=3990 timeout=0",
+   "crc": "3c362694",
+   "cycles": 3990
+  },
+  "board": {
+   "leds": "00010011",
+   "done_ns": 170000,
+   "crc": "3c362694",
+   "words": 800,
+   "bad": 0,
+   "cycles": 3990,
+   "ok": true,
+   "uart_line": "BIST F_channel        PASS crc=3C362694 exp=3C362694 n=00000320 bad=00000000 cyc=00000F96",
+   "seconds": 1.24
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 16.2,
+   "cells": {
+    "wires": 6513,
+    "ports": 5,
+    "cells": 7816,
+    "CCU2C": 370,
+    "L6MUX21": 453,
+    "LUT4": 4870,
+    "MULT18X18D": 4,
+    "PFUMX": 1434,
+    "TRELLIS_DPR16X4": 8,
+    "TRELLIS_FF": 677
+   },
+   "warnings": 50,
+   "checkpoint": "impl/ecp5/netlists/F_channel.json.gz",
+   "checkpoint_sha256": "9b49d6e63647b452dff09a9650924c60c73ec98d0ae5e68be4bdab22c8fd173b",
+   "netlist_json_sha256": "bfd34fa69f4c289d3827a13acd508868db0b3d9ee605813cb07769a71a50476a",
+   "netlist_bytes": 8242861,
+   "netlist_v_sha256": "19c3124af7efdcb882339b115bfc367410ba79abcabcb061bf9595b0f3f217a0"
+  },
+  "gate": {
+   "leds": "00010011",
+   "done_ns": 170000,
+   "crc": "3c362694",
+   "words": 800,
+   "bad": 0,
+   "cycles": 3990,
+   "ok": true,
+   "same_as_rtl": true,
+   "probes": {
+    "crc": "~dut.\\u_bist.crc_r",
+    "nchk": "dut.\\u_bist.nchk",
+    "nbad": "dut.\\u_bist.nbad",
+    "cycles": "dut.\\u_bist.cycles"
+   },
+   "seconds": 24.7,
+   "netlist_v_sha256": "19c3124af7efdcb882339b115bfc367410ba79abcabcb061bf9595b0f3f217a0"
+  }
+ }
+}

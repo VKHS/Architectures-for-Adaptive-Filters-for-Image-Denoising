@@ -1,0 +1,5 @@
+$ vvp -n build/impl/F_online/tb_ulx3s_rtl.vvp +uart
+LED 00000011 (done 1 pass 1 fail 0 case 0) at 113000 ns
+STATUS crc=17ecf621 words=400 bad=0 cycles=2552
+UART BIST F_online         PASS crc=17ECF621 exp=17ECF621 n=00000190 bad=00000000 cyc=000009F8
+impl/sim/tb_ulx3s.v:58: $finish called at 8013000000 (1ps)

@@ -1,0 +1,4 @@
+$ vvp -n build/versal_wrappers/B_gated/rtl.vvp
+AXI run 0: ID=42495354 VERSION=00010000 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=8c61f50b EXP_CRC=8c61f50b NCHK=768 EXP_N=768 NBAD=0 FIRST_BAD=ffffffff CYCLES=841 CLK_MHZ=100 NAME=B_gated         
+AXI run 1: ID=42495354 VERSION=00010000 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=8c61f50b EXP_CRC=8c61f50b NCHK=768 EXP_N=768 NBAD=0 FIRST_BAD=ffffffff CYCLES=841 CLK_MHZ=100 NAME=B_gated         
+impl/sim/tb_versal_axil.v:79: $finish called at 17925000 (1ps)

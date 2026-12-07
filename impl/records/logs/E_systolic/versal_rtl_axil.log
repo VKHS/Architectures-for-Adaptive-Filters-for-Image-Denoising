@@ -1,0 +1,4 @@
+$ vvp -n build/versal_wrappers/E_systolic/rtl.vvp
+AXI run 0: ID=42495354 VERSION=00010000 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=ab93aa34 EXP_CRC=ab93aa34 NCHK=768 EXP_N=768 NBAD=0 FIRST_BAD=ffffffff CYCLES=2254 CLK_MHZ=100 NAME=E_systolic      
+AXI run 1: ID=42495354 VERSION=00010000 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=ab93aa34 EXP_CRC=ab93aa34 NCHK=768 EXP_N=768 NBAD=0 FIRST_BAD=ffffffff CYCLES=2254 CLK_MHZ=100 NAME=E_systolic      
+impl/sim/tb_versal_axil.v:79: $finish called at 46165000 (1ps)

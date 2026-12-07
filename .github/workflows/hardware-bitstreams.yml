@@ -71,7 +71,11 @@ jobs:
           cp "$out"/*.bit "$out"/*.report.json "$out"/manifest.json "$dst"/
           for f in "$out"/*.config "$out"/*.nextpnr.log; do gzip -n -9 -c "$f" > "$dst/$(basename "$f").gz"; done
           git add -A "$dst"
-          if git diff --cached --quiet; then echo "the bitstreams are unchanged"; exit 0; fi
+          # the logs hold run times: commit only when a bitstream, a routed design, a report or the manifest changed
+          if git diff --cached --quiet -- "$dst/manifest.json" "$dst"/*.bit "$dst"/*.config.gz "$dst"/*.report.json; then
+            echo "the bitstreams are unchanged"
+            exit 0
+          fi
           export GIT_AUTHOR_NAME="$(git log -1 --format=%an)" GIT_AUTHOR_EMAIL="$(git log -1 --format=%ae)"
           export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
           git commit -q -m "Build the ECP5 bitstreams of the hardware/ cores" \

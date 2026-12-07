@@ -1,0 +1,58 @@
+{
+ "name": "C_df",
+ "case_id": 7,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.66,
+   "line": "BIST C_df             PASS crc=e9006fc3 exp=e9006fc3 words=384/384 bad=0 first_bad=none cycles=1224 timeout=0",
+   "crc": "e9006fc3",
+   "cycles": 1224
+  },
+  "board": {
+   "leds": "01110011",
+   "done_ns": 60000,
+   "crc": "e9006fc3",
+   "words": 384,
+   "bad": 0,
+   "cycles": 1224,
+   "ok": true,
+   "uart_line": "BIST C_df             PASS crc=E9006FC3 exp=E9006FC3 n=00000180 bad=00000000 cyc=000004C8",
+   "seconds": 9.93
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 17.7,
+   "cells": {
+    "wires": 11010,
+    "ports": 5,
+    "cells": 11332,
+    "CCU2C": 2107,
+    "L6MUX21": 160,
+    "LUT4": 2839,
+    "MULT18X18D": 64,
+    "PFUMX": 561,
+    "TRELLIS_DPR16X4": 64,
+    "TRELLIS_FF": 5537
+   },
+   "warnings": 137,
+   "checkpoint": "impl/ecp5/netlists/C_df.json.gz",
+   "checkpoint_sha256": "26c07101c86a74934ac156e30730d9a04c6899e787f76345befe3b0c221e9d99",
+   "netlist_json_sha256": "e0d84899ffb35a0cff24a1df5784a052a73679d59055d4fc11ac2e092d21867f",
+   "netlist_bytes": 13090623,
+   "netlist_v_sha256": "82831e73b0e8efd1e10bb27c44928c6e3e2197dc947150ecd127c108a857a138"
+  },
+  "gate": {
+   "leds": "01110011",
+   "done_ns": 60000,
+   "crc": "e9006fc3",
+   "words": 384,
+   "bad": 0,
+   "cycles": 1224,
+   "ok": true,
+   "same_as_rtl": true,
+   "seconds": 246.5,
+   "netlist_v_sha256": "82831e73b0e8efd1e10bb27c44928c6e3e2197dc947150ecd127c108a857a138"
+  }
+ }
+}

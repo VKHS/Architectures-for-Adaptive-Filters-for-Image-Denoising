@@ -1,0 +1,58 @@
+{
+ "name": "C_rowblock",
+ "case_id": 8,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.59,
+   "line": "BIST C_rowblock       PASS crc=b183d224 exp=b183d224 words=384/384 bad=0 first_bad=none cycles=1264 timeout=0",
+   "crc": "b183d224",
+   "cycles": 1264
+  },
+  "board": {
+   "leds": "10000011",
+   "done_ns": 61000,
+   "crc": "b183d224",
+   "words": 384,
+   "bad": 0,
+   "cycles": 1264,
+   "ok": true,
+   "uart_line": "BIST C_rowblock       PASS crc=B183D224 exp=B183D224 n=00000180 bad=00000000 cyc=000004F0",
+   "seconds": 9.25
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 20.0,
+   "cells": {
+    "wires": 13164,
+    "ports": 5,
+    "cells": 13428,
+    "CCU2C": 2498,
+    "L6MUX21": 114,
+    "LUT4": 3918,
+    "MULT18X18D": 64,
+    "PFUMX": 457,
+    "TRELLIS_DPR16X4": 64,
+    "TRELLIS_FF": 6313
+   },
+   "warnings": 140,
+   "checkpoint": "impl/ecp5/netlists/C_rowblock.json.gz",
+   "checkpoint_sha256": "9282236d2e757b6a50877346fe026e4520d448eeedf6197c8627fa50fde7aa1b",
+   "netlist_json_sha256": "502f202747977f657bdecdc491e67d7f5a0157529592a16b380447c6bfaf1b26",
+   "netlist_bytes": 15793219,
+   "netlist_v_sha256": "da5e021fe8b906ac5fa3e4c2c3fa5aec99bda6be80b1b242978b25a2eb478bcd"
+  },
+  "gate": {
+   "leds": "10000011",
+   "done_ns": 61000,
+   "crc": "b183d224",
+   "words": 384,
+   "bad": 0,
+   "cycles": 1264,
+   "ok": true,
+   "same_as_rtl": true,
+   "seconds": 338.5,
+   "netlist_v_sha256": "da5e021fe8b906ac5fa3e4c2c3fa5aec99bda6be80b1b242978b25a2eb478bcd"
+  }
+ }
+}

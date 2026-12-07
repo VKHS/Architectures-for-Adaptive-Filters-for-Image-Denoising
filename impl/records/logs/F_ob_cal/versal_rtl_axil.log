@@ -1,0 +1,4 @@
+$ vvp -n build/versal_wrappers/F_ob_cal/rtl.vvp
+AXI run 0: ID=42495354 VERSION=00010000 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=a30fb0e3 EXP_CRC=a30fb0e3 NCHK=1200 EXP_N=1200 NBAD=0 FIRST_BAD=ffffffff CYCLES=6200 CLK_MHZ=100 NAME=F_ob_cal        
+AXI run 1: ID=42495354 VERSION=00010000 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=a30fb0e3 EXP_CRC=a30fb0e3 NCHK=1200 EXP_N=1200 NBAD=0 FIRST_BAD=ffffffff CYCLES=6200 CLK_MHZ=100 NAME=F_ob_cal        
+impl/sim/tb_versal_axil.v:79: $finish called at 125085000 (1ps)

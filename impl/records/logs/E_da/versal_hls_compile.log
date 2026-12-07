@@ -1,0 +1,1 @@
+$ iverilog -g2005 -Wall -Wno-timescale -Wno-implicit-dimensions -I build/versal_wrappers/E_da -I rtl/common -s tb_versal_axil -DWRAPPER=versal_bist_hls -o build/versal_wrappers/E_da/hls.vvp impl/versal/hls/versal_bist_hls.v impl/sim/mock_bist_hls_top.v impl/versal/common/axil_status.v impl/sim/tb_versal_axil.v

@@ -1,0 +1,57 @@
+{
+ "name": "A_df",
+ "case_id": 2,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.16,
+   "line": "BIST A_df             PASS crc=6a138a03 exp=6a138a03 words=768/768 bad=0 first_bad=none cycles=1717 timeout=0",
+   "crc": "6a138a03",
+   "cycles": 1717
+  },
+  "board": {
+   "leds": "00100011",
+   "done_ns": 79000,
+   "crc": "6a138a03",
+   "words": 768,
+   "bad": 0,
+   "cycles": 1717,
+   "ok": true,
+   "uart_line": "BIST A_df             PASS crc=6A138A03 exp=6A138A03 n=00000300 bad=00000000 cyc=000006B5",
+   "seconds": 1.3
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 17.7,
+   "cells": {
+    "wires": 7040,
+    "ports": 5,
+    "cells": 8480,
+    "CCU2C": 640,
+    "L6MUX21": 323,
+    "LUT4": 4824,
+    "MULT18X18D": 12,
+    "PFUMX": 1217,
+    "TRELLIS_FF": 1464
+   },
+   "warnings": 65,
+   "checkpoint": "impl/ecp5/netlists/A_df.json.gz",
+   "checkpoint_sha256": "4f1706107916c962fe33b938fdf33f23907296d9855fe080570d5d7a95f0d263",
+   "netlist_json_sha256": "041200a8f98a01dcdbe7dd85d3cc8a203f08b6017fb2503e2947a85c46e98f69",
+   "netlist_bytes": 9320740,
+   "netlist_v_sha256": "747d8b06680aa410eeeb67e2cc14f53e435a9a7480c9e7c3b2929b4cf45fee31"
+  },
+  "gate": {
+   "leds": "00100011",
+   "done_ns": 79000,
+   "crc": "6a138a03",
+   "words": 768,
+   "bad": 0,
+   "cycles": 1717,
+   "ok": true,
+   "same_as_rtl": true,
+   "seconds": 34.5,
+   "netlist_v_sha256": "747d8b06680aa410eeeb67e2cc14f53e435a9a7480c9e7c3b2929b4cf45fee31"
+  }
+ }
+}

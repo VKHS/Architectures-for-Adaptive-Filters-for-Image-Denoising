@@ -17,7 +17,8 @@ twice, **in Verilog and in HLS C++**, and once more as **bit-exact ONNX models**
 All three reproduce a bit-accurate model **word for word**: the Verilog on 56 regression cases, all three on 17
 smoke cases and on eighteen application examples (67 configurations, 16.9 million words for HLS and for ONNX).
 **HDF5 bundles** keep, for every scenario, the test vectors, the golden words, the words of every implementation,
-the internal signals of the datapath and the inputs that re-run each example's key configuration from the file alone. Every resource figure is a Yosys count; every image result is computed on
+the internal signals of the datapath and the inputs that re-run each example's key configuration from the file alone. Every resource figure is a Yosys count (the ECP5
+place-and-route results of [chapter 9](docs/09-implementation.md) are nextpnr's); every image result is computed on
 the models that the implementations match. The six **transaction-level cores** that map the algorithms of the
 companion repository one to one, with their testbenches, golden vectors, BIST designs, ECP5 bitstreams and Versal
 RTL and HLS flows, are in [`hardware/`](hardware/README.md).
@@ -38,13 +39,14 @@ RTL and HLS flows, are in [`hardware/`](hardware/README.md).
 | 6 | [Results](docs/06-results.md) | the eighteen application examples, row-block LMS, design space, synthesis |
 | 7 | [Choosing an architecture](docs/07-choosing.md) | a procedure, the scenarios at three video formats, a worked example |
 | 8 | [ONNX models and HDF5 bundles](docs/08-onnx-and-hdf5.md) | the datapaths as bit-exact dataflow graphs; the test-vector bundles; tours of the six datapaths; the engines' timing on the RTL; design-space maps over the step and the delay |
+| 9 | [From simulation to devices](docs/09-implementation.md) | the 17 smoke cases as built-in self-tests; the RTL flow to ECP5 bitstreams with its checkpoints and gate-level simulation; the HLS flow; the Versal VE2302 block designs |
 | | [References](docs/references.md) | with DOIs; BibTeX in [`references.bib`](references.bib) |
 
 Every folder has its own guide: [`rtl/`](rtl/README.md) · [`hls/`](hls/README.md) · [`onnx/`](onnx/README.md) ·
 [`h5/`](h5/README.md) · [`tb/`](tb/README.md) ·
 [`sim/`](sim/README.md) · [`smoke/`](smoke/README.md) · [`syn/`](syn/README.md) · [`afarch/`](afarch/README.md) ·
 [`experiments/`](experiments/README.md) · [`figures/`](figures/README.md) · [`results/`](results/README.md) ·
-[`docs/`](docs/README.md) · [`data/`](data/README.md) · [`hardware/`](hardware/README.md).
+[`docs/`](docs/README.md) · [`data/`](data/README.md) · [`impl/`](impl/README.md) · [`hardware/`](hardware/README.md).
 
 ## The six scenarios, from algorithm to hardware
 
@@ -267,11 +269,13 @@ tb/                     Verilog testbenches
 sim/                    test_engines.py, test_scenarios.py, test_onnx.py: bit-exact regressions
 smoke/                  smoke.py (every scenario: RTL, HLS and ONNX), run_vitis.sh
 syn/                    synth_engines.py, synth_tops.py (Yosys), vivado_ooc.tcl (Vivado, timing)
+impl/                   the smoke cases as BIST designs: bist/, sim/, ecp5/ (checkpoints, bitstreams), hls/, versal/,
+                        records/, flow_cpu.py, report.py, RESULTS.md
 experiments/            examples, examples_hw, algorithms, delay_sweep, rowblock_wordlength, design_space, diagrams,
                         onnx_export, h5_bundles, datapath_tours, engine_timing, onnx_studies, verification_matrix
 docs/                   the chapters
 results/                csv and json outputs of every script
-figures/                algorithms/, examples/, diagrams/, results/, onnx/, h5/
+figures/                algorithms/, examples/, diagrams/, results/, onnx/, h5/, impl/
 data/                   test images (CC0 / public domain)
 hardware/               the six transaction-level cores (one serial LMS engine) of the companion repository
   rtl/, tb/, vectors/   Verilog-2005 cores and front-end blocks, their testbenches, the golden transactions
@@ -299,6 +303,8 @@ python experiments/engine_timing.py           # the engines' timing and update d
 python experiments/algorithms.py              # the algorithm figures of the six chapters
 python syn/synth_engines.py                   # Yosys cell counts of the engines
 bash scripts/run_all.sh                       # everything, in order
+python impl/flow_cpu.py                       # the 17 BIST designs: RTL, board top, ECP5 checkpoints, gate level
+python impl/hls/run_csim.py --ap-types <dir>  # the HLS BIST designs in C simulation
 bash hardware/run_smoke.sh                    # hardware/: the six transaction-level cores, their testbenches
 python hardware/impl/flow_cpu.py              # hardware/: BIST designs, board top, ECP5 checkpoints, gate level
 
@@ -310,7 +316,8 @@ bash smoke/run_vitis.sh                       # C simulation, synthesis and co-s
 The results in this repository were produced with Python 3.13, NumPy 2.5, SciPy 1.18, Icarus Verilog 12.0,
 Yosys 0.71, g++ 13, onnxruntime 1.29 and HDF5 1.10.10. [`syn/vivado_ooc.tcl`](syn/vivado_ooc.tcl) runs any module through Vivado out of context
 (place, route, timing) and [`hls/scripts/run_vitis_hls.tcl`](hls/scripts/run_vitis_hls.tcl) any smoke case through
-Vitis HLS; no Vivado or Vitis result is reported here.
+Vitis HLS; [`impl/versal/run.sh`](impl/versal/run.sh) builds the Versal designs of chapter 9. No Vivado or Vitis
+result is reported here; the ECP5 bitstreams are built by GitHub Actions with nextpnr-ecp5 and Project Trellis.
 
 ## Citation
 

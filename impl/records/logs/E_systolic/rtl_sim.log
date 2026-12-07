@@ -1,0 +1,3 @@
+$ vvp -n build/impl/E_systolic/tb_bist.vvp
+BIST E_systolic       PASS crc=ab93aa34 exp=ab93aa34 words=768/768 bad=0 first_bad=none cycles=2254 timeout=0
+impl/sim/tb_bist.v:43: $finish called at 22675000 (1ps)

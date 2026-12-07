@@ -1,0 +1,64 @@
+{
+ "name": "F_ob_cal",
+ "case_id": 15,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.19,
+   "line": "BIST F_ob_cal         PASS crc=a30fb0e3 exp=a30fb0e3 words=1200/1200 bad=0 first_bad=none cycles=6200 timeout=0",
+   "crc": "a30fb0e3",
+   "cycles": 6200
+  },
+  "board": {
+   "leds": "11110011",
+   "done_ns": 259000,
+   "crc": "a30fb0e3",
+   "words": 1200,
+   "bad": 0,
+   "cycles": 6200,
+   "ok": true,
+   "uart_line": "BIST F_ob_cal         PASS crc=A30FB0E3 exp=A30FB0E3 n=000004B0 bad=00000000 cyc=00001838",
+   "seconds": 1.81
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 19.9,
+   "cells": {
+    "wires": 6958,
+    "ports": 5,
+    "cells": 8543,
+    "CCU2C": 374,
+    "L6MUX21": 526,
+    "LUT4": 5458,
+    "MULT18X18D": 4,
+    "PFUMX": 1488,
+    "TRELLIS_DPR16X4": 8,
+    "TRELLIS_FF": 685
+   },
+   "warnings": 50,
+   "checkpoint": "impl/ecp5/netlists/F_ob_cal.json.gz",
+   "checkpoint_sha256": "bbfc60cfe44fbf80806e0f1aa32332bee8e3b07cde4cb429c29d10cc3ad7a01d",
+   "netlist_json_sha256": "4beec1256e8ddd0edea9b019e1bda26ccfbbd7bcd009e2f6ebb3da45e0ba4e7e",
+   "netlist_bytes": 9762013,
+   "netlist_v_sha256": "3b8fa11c2548f124a70f21b683df40ccd304b868a2fb930f4e566a023e764421"
+  },
+  "gate": {
+   "leds": "11110011",
+   "done_ns": 259000,
+   "crc": "a30fb0e3",
+   "words": 1200,
+   "bad": 0,
+   "cycles": 6200,
+   "ok": true,
+   "same_as_rtl": true,
+   "probes": {
+    "crc": "~dut.\\u_bist.crc_r",
+    "nchk": "dut.\\u_bist.nchk",
+    "nbad": "dut.\\u_bist.nbad",
+    "cycles": "dut.\\u_bist.cycles"
+   },
+   "seconds": 47.6,
+   "netlist_v_sha256": "3b8fa11c2548f124a70f21b683df40ccd304b868a2fb930f4e566a023e764421"
+  }
+ }
+}

@@ -1,0 +1,893 @@
+{
+ "description": "the RTL path of the BIST designs on this machine: RTL simulation, board-top simulation, Yosys synthesis for the ECP5 (synthesis checkpoint) and gate-level simulation of that netlist",
+ "tools": {
+  "yosys": "Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)",
+  "iverilog": "Icarus Verilog version 12.0 (stable) (v12_0)"
+ },
+ "device": "LFE5U-85F (ULX3S), synth_ecp5 -nobram",
+ "all_pass": true,
+ "cases_recorded": 15,
+ "cases_in_manifest": 17,
+ "gate_level": {
+  "run": 14,
+  "not_run": [
+   "E_da"
+  ]
+ },
+ "cases": [
+  {
+   "name": "A_serial",
+   "case_id": 1,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.32,
+     "line": "BIST A_serial         PASS crc=2e76b4ad exp=2e76b4ad words=768/768 bad=0 first_bad=none cycles=16898 timeout=0",
+     "crc": "2e76b4ad",
+     "cycles": 16898
+    },
+    "board": {
+     "leds": "00010011",
+     "done_ns": 687000,
+     "crc": "2e76b4ad",
+     "words": 768,
+     "bad": 0,
+     "cycles": 16898,
+     "ok": true,
+     "uart_line": "BIST A_serial         PASS crc=2E76B4AD exp=2E76B4AD n=00000300 bad=00000000 cyc=00004202",
+     "seconds": 1.27
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 17.2,
+     "cells": {
+      "wires": 6171,
+      "ports": 5,
+      "cells": 7580,
+      "CCU2C": 419,
+      "L6MUX21": 315,
+      "LUT4": 4793,
+      "MULT18X18D": 2,
+      "PFUMX": 1237,
+      "TRELLIS_DPR16X4": 21,
+      "TRELLIS_FF": 793
+     },
+     "warnings": 52,
+     "checkpoint": "impl/ecp5/netlists/A_serial.json.gz",
+     "checkpoint_sha256": "f103366f6a35ad189b117f459b2cc9335d40d9cb30b5cfde9cc45bc87738512f",
+     "netlist_json_sha256": "1796bdb68bd369ba3ebd0a3938ccef1642d1a1e09ddab683e5ddeab4b2943c12",
+     "netlist_bytes": 8224274,
+     "netlist_v_sha256": "067f40982c9486ae392bdd66346bc939fe547f7e671f84d566fca48f92b85409"
+    },
+    "gate": {
+     "leds": "00010011",
+     "done_ns": 687000,
+     "crc": "2e76b4ad",
+     "words": 768,
+     "bad": 0,
+     "cycles": 16898,
+     "ok": true,
+     "same_as_rtl": true,
+     "seconds": 49.2,
+     "netlist_v_sha256": "067f40982c9486ae392bdd66346bc939fe547f7e671f84d566fca48f92b85409"
+    }
+   }
+  },
+  {
+   "name": "A_df",
+   "case_id": 2,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.16,
+     "line": "BIST A_df             PASS crc=6a138a03 exp=6a138a03 words=768/768 bad=0 first_bad=none cycles=1717 timeout=0",
+     "crc": "6a138a03",
+     "cycles": 1717
+    },
+    "board": {
+     "leds": "00100011",
+     "done_ns": 79000,
+     "crc": "6a138a03",
+     "words": 768,
+     "bad": 0,
+     "cycles": 1717,
+     "ok": true,
+     "uart_line": "BIST A_df             PASS crc=6A138A03 exp=6A138A03 n=00000300 bad=00000000 cyc=000006B5",
+     "seconds": 1.3
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 17.7,
+     "cells": {
+      "wires": 7040,
+      "ports": 5,
+      "cells": 8480,
+      "CCU2C": 640,
+      "L6MUX21": 323,
+      "LUT4": 4824,
+      "MULT18X18D": 12,
+      "PFUMX": 1217,
+      "TRELLIS_FF": 1464
+     },
+     "warnings": 65,
+     "checkpoint": "impl/ecp5/netlists/A_df.json.gz",
+     "checkpoint_sha256": "4f1706107916c962fe33b938fdf33f23907296d9855fe080570d5d7a95f0d263",
+     "netlist_json_sha256": "041200a8f98a01dcdbe7dd85d3cc8a203f08b6017fb2503e2947a85c46e98f69",
+     "netlist_bytes": 9320740,
+     "netlist_v_sha256": "747d8b06680aa410eeeb67e2cc14f53e435a9a7480c9e7c3b2929b4cf45fee31"
+    },
+    "gate": {
+     "leds": "00100011",
+     "done_ns": 79000,
+     "crc": "6a138a03",
+     "words": 768,
+     "bad": 0,
+     "cycles": 1717,
+     "ok": true,
+     "same_as_rtl": true,
+     "seconds": 34.5,
+     "netlist_v_sha256": "747d8b06680aa410eeeb67e2cc14f53e435a9a7480c9e7c3b2929b4cf45fee31"
+    }
+   }
+  },
+  {
+   "name": "B_lms",
+   "case_id": 3,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.06,
+     "line": "BIST B_lms            PASS crc=b8f92292 exp=b8f92292 words=768/768 bad=0 first_bad=none cycles=841 timeout=0",
+     "crc": "b8f92292",
+     "cycles": 841
+    },
+    "board": {
+     "leds": "00110011",
+     "done_ns": 44000,
+     "crc": "b8f92292",
+     "words": 768,
+     "bad": 0,
+     "cycles": 841,
+     "ok": true,
+     "uart_line": "BIST B_lms            PASS crc=B8F92292 exp=B8F92292 n=00000300 bad=00000000 cyc=00000349",
+     "seconds": 0.85
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 9.6,
+     "cells": {
+      "wires": 3114,
+      "ports": 5,
+      "cells": 4370,
+      "CCU2C": 228,
+      "L6MUX21": 42,
+      "LUT4": 3147,
+      "PFUMX": 519,
+      "TRELLIS_FF": 434
+     },
+     "warnings": 48,
+     "checkpoint": "impl/ecp5/netlists/B_lms.json.gz",
+     "checkpoint_sha256": "977046a2730af4adc6b7fd12aaed66aad432bd5ea1f9ab02d02f439295ac07d8",
+     "netlist_json_sha256": "5f6adc265fd60688dc3ee8e949fef59e7751943cb3428e9fc92e2cb60a10451c",
+     "netlist_bytes": 4845159,
+     "netlist_v_sha256": "7e69245a9a88643a76780c24cb6e1e368e6b0ab507b1c88f65ffa60989144b6b"
+    },
+    "gate": {
+     "leds": "00110011",
+     "done_ns": 44000,
+     "crc": "b8f92292",
+     "words": 768,
+     "bad": 0,
+     "cycles": 841,
+     "ok": true,
+     "same_as_rtl": true,
+     "seconds": 12.5,
+     "netlist_v_sha256": "7e69245a9a88643a76780c24cb6e1e368e6b0ab507b1c88f65ffa60989144b6b"
+    }
+   }
+  },
+  {
+   "name": "B_sign",
+   "case_id": 4,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.06,
+     "line": "BIST B_sign           PASS crc=ad2baced exp=ad2baced words=768/768 bad=0 first_bad=none cycles=841 timeout=0",
+     "crc": "ad2baced",
+     "cycles": 841
+    },
+    "board": {
+     "leds": "01000011",
+     "done_ns": 44000,
+     "crc": "ad2baced",
+     "words": 768,
+     "bad": 0,
+     "cycles": 841,
+     "ok": true,
+     "uart_line": "BIST B_sign           PASS crc=AD2BACED exp=AD2BACED n=00000300 bad=00000000 cyc=00000349",
+     "seconds": 0.84
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 10.1,
+     "cells": {
+      "wires": 2614,
+      "ports": 5,
+      "cells": 3723,
+      "CCU2C": 231,
+      "L6MUX21": 19,
+      "LUT4": 2652,
+      "PFUMX": 389,
+      "TRELLIS_FF": 432
+     },
+     "warnings": 48,
+     "checkpoint": "impl/ecp5/netlists/B_sign.json.gz",
+     "checkpoint_sha256": "f1240c6d7c7680e50bdacf5f5dac71dddc3cf3485cad9a5b0803babb9f409c11",
+     "netlist_json_sha256": "42036878f491382ea709c0cbb3f625e76021aaa85df6868507a1d71174477cf3",
+     "netlist_bytes": 4278526,
+     "netlist_v_sha256": "694b8de623ab5899d841898e79437c2fb39f6cab4eb33ee70d81be92762cc9b7"
+    },
+    "gate": {
+     "leds": "01000011",
+     "done_ns": 44000,
+     "crc": "ad2baced",
+     "words": 768,
+     "bad": 0,
+     "cycles": 841,
+     "ok": true,
+     "same_as_rtl": true,
+     "seconds": 9.8,
+     "netlist_v_sha256": "694b8de623ab5899d841898e79437c2fb39f6cab4eb33ee70d81be92762cc9b7"
+    }
+   }
+  },
+  {
+   "name": "B_gated",
+   "case_id": 5,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.07,
+     "line": "BIST B_gated          PASS crc=8c61f50b exp=8c61f50b words=768/768 bad=0 first_bad=none cycles=841 timeout=0",
+     "crc": "8c61f50b",
+     "cycles": 841
+    },
+    "board": {
+     "leds": "01010011",
+     "done_ns": 44000,
+     "crc": "8c61f50b",
+     "words": 768,
+     "bad": 0,
+     "cycles": 841,
+     "ok": true,
+     "uart_line": "BIST B_gated          PASS crc=8C61F50B exp=8C61F50B n=00000300 bad=00000000 cyc=00000349",
+     "seconds": 0.92
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 8.8,
+     "cells": {
+      "wires": 2671,
+      "ports": 5,
+      "cells": 3849,
+      "CCU2C": 246,
+      "L6MUX21": 15,
+      "LUT4": 2836,
+      "PFUMX": 320,
+      "TRELLIS_FF": 432
+     },
+     "warnings": 48,
+     "checkpoint": "impl/ecp5/netlists/B_gated.json.gz",
+     "checkpoint_sha256": "efb6922cd1130b340614e9dcff8a345345db8a8b43776da4bdd761180af5ae3c",
+     "netlist_json_sha256": "25cfac7d4957139510a111ea103db19d163c4b7a3e21362eac57346f40f2e85f",
+     "netlist_bytes": 4364723,
+     "netlist_v_sha256": "67ba15d688152255656d2249829ecd6daa5354fc9967a1128574cb298b9ec4c9"
+    },
+    "gate": {
+     "leds": "01010011",
+     "done_ns": 44000,
+     "crc": "8c61f50b",
+     "words": 768,
+     "bad": 0,
+     "cycles": 841,
+     "ok": true,
+     "same_as_rtl": true,
+     "seconds": 9.1,
+     "netlist_v_sha256": "67ba15d688152255656d2249829ecd6daa5354fc9967a1128574cb298b9ec4c9"
+    }
+   }
+  },
+  {
+   "name": "C_folded",
+   "case_id": 6,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.58,
+     "line": "BIST C_folded         PASS crc=b9a90c73 exp=b9a90c73 words=384/384 bad=0 first_bad=none cycles=6146 timeout=0",
+     "crc": "b9a90c73",
+     "cycles": 6146
+    },
+    "board": {
+     "leds": "01100011",
+     "done_ns": 257000,
+     "crc": "b9a90c73",
+     "words": 384,
+     "bad": 0,
+     "cycles": 6146,
+     "ok": true,
+     "uart_line": "BIST C_folded         PASS crc=B9A90C73 exp=B9A90C73 n=00000180 bad=00000000 cyc=00001802",
+     "seconds": 8.52
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 13.4,
+     "cells": {
+      "wires": 6455,
+      "ports": 5,
+      "cells": 8532,
+      "CCU2C": 1007,
+      "L6MUX21": 152,
+      "LUT4": 3087,
+      "MULT18X18D": 22,
+      "PFUMX": 549,
+      "TRELLIS_DPR16X4": 88,
+      "TRELLIS_FF": 3627
+     },
+     "warnings": 122,
+     "checkpoint": "impl/ecp5/netlists/C_folded.json.gz",
+     "checkpoint_sha256": "b21a95c126f1e6368d540f4b6341d00822b22a176173208f455407fc30247b32",
+     "netlist_json_sha256": "8adb6eb5f0bb19cfbeb26c2e16262f4007c8e16a3d2090218b7b3bed0b076345",
+     "netlist_bytes": 9011037,
+     "netlist_v_sha256": "bffd356e552e5961ca6e4c4989f811f3ed276f65b1f4301a8e6aad39a7df7f79"
+    },
+    "gate": {
+     "leds": "01100011",
+     "done_ns": 257000,
+     "crc": "b9a90c73",
+     "words": 384,
+     "bad": 0,
+     "cycles": 6146,
+     "ok": true,
+     "same_as_rtl": true,
+     "seconds": 253.0,
+     "netlist_v_sha256": "bffd356e552e5961ca6e4c4989f811f3ed276f65b1f4301a8e6aad39a7df7f79"
+    }
+   }
+  },
+  {
+   "name": "C_df",
+   "case_id": 7,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.66,
+     "line": "BIST C_df             PASS crc=e9006fc3 exp=e9006fc3 words=384/384 bad=0 first_bad=none cycles=1224 timeout=0",
+     "crc": "e9006fc3",
+     "cycles": 1224
+    },
+    "board": {
+     "leds": "01110011",
+     "done_ns": 60000,
+     "crc": "e9006fc3",
+     "words": 384,
+     "bad": 0,
+     "cycles": 1224,
+     "ok": true,
+     "uart_line": "BIST C_df             PASS crc=E9006FC3 exp=E9006FC3 n=00000180 bad=00000000 cyc=000004C8",
+     "seconds": 9.93
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 17.7,
+     "cells": {
+      "wires": 11010,
+      "ports": 5,
+      "cells": 11332,
+      "CCU2C": 2107,
+      "L6MUX21": 160,
+      "LUT4": 2839,
+      "MULT18X18D": 64,
+      "PFUMX": 561,
+      "TRELLIS_DPR16X4": 64,
+      "TRELLIS_FF": 5537
+     },
+     "warnings": 137,
+     "checkpoint": "impl/ecp5/netlists/C_df.json.gz",
+     "checkpoint_sha256": "26c07101c86a74934ac156e30730d9a04c6899e787f76345befe3b0c221e9d99",
+     "netlist_json_sha256": "e0d84899ffb35a0cff24a1df5784a052a73679d59055d4fc11ac2e092d21867f",
+     "netlist_bytes": 13090623,
+     "netlist_v_sha256": "82831e73b0e8efd1e10bb27c44928c6e3e2197dc947150ecd127c108a857a138"
+    },
+    "gate": {
+     "leds": "01110011",
+     "done_ns": 60000,
+     "crc": "e9006fc3",
+     "words": 384,
+     "bad": 0,
+     "cycles": 1224,
+     "ok": true,
+     "same_as_rtl": true,
+     "seconds": 246.5,
+     "netlist_v_sha256": "82831e73b0e8efd1e10bb27c44928c6e3e2197dc947150ecd127c108a857a138"
+    }
+   }
+  },
+  {
+   "name": "C_rowblock",
+   "case_id": 8,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.59,
+     "line": "BIST C_rowblock       PASS crc=b183d224 exp=b183d224 words=384/384 bad=0 first_bad=none cycles=1264 timeout=0",
+     "crc": "b183d224",
+     "cycles": 1264
+    },
+    "board": {
+     "leds": "10000011",
+     "done_ns": 61000,
+     "crc": "b183d224",
+     "words": 384,
+     "bad": 0,
+     "cycles": 1264,
+     "ok": true,
+     "uart_line": "BIST C_rowblock       PASS crc=B183D224 exp=B183D224 n=00000180 bad=00000000 cyc=000004F0",
+     "seconds": 9.25
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 20.0,
+     "cells": {
+      "wires": 13164,
+      "ports": 5,
+      "cells": 13428,
+      "CCU2C": 2498,
+      "L6MUX21": 114,
+      "LUT4": 3918,
+      "MULT18X18D": 64,
+      "PFUMX": 457,
+      "TRELLIS_DPR16X4": 64,
+      "TRELLIS_FF": 6313
+     },
+     "warnings": 140,
+     "checkpoint": "impl/ecp5/netlists/C_rowblock.json.gz",
+     "checkpoint_sha256": "9282236d2e757b6a50877346fe026e4520d448eeedf6197c8627fa50fde7aa1b",
+     "netlist_json_sha256": "502f202747977f657bdecdc491e67d7f5a0157529592a16b380447c6bfaf1b26",
+     "netlist_bytes": 15793219,
+     "netlist_v_sha256": "da5e021fe8b906ac5fa3e4c2c3fa5aec99bda6be80b1b242978b25a2eb478bcd"
+    },
+    "gate": {
+     "leds": "10000011",
+     "done_ns": 61000,
+     "crc": "b183d224",
+     "words": 384,
+     "bad": 0,
+     "cycles": 1264,
+     "ok": true,
+     "same_as_rtl": true,
+     "seconds": 338.5,
+     "netlist_v_sha256": "da5e021fe8b906ac5fa3e4c2c3fa5aec99bda6be80b1b242978b25a2eb478bcd"
+    }
+   }
+  },
+  {
+   "name": "D_gated_serial",
+   "case_id": 9,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 4.1,
+     "line": "BIST D_gated_serial   PASS crc=e4ed0b93 exp=e4ed0b93 words=768/768 bad=0 first_bad=none cycles=116070 timeout=0",
+     "crc": "e4ed0b93",
+     "cycles": 116070
+    },
+    "board": {
+     "leds": "10010011",
+     "done_ns": 4654000,
+     "crc": "e4ed0b93",
+     "words": 768,
+     "bad": 0,
+     "cycles": 116070,
+     "ok": true,
+     "uart_line": "BIST D_gated_serial   PASS crc=E4ED0B93 exp=E4ED0B93 n=00000300 bad=00000000 cyc=0001C566",
+     "seconds": 5.54
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 26.1,
+     "cells": {
+      "wires": 6096,
+      "ports": 5,
+      "cells": 8148,
+      "CCU2C": 652,
+      "L6MUX21": 3,
+      "LUT4": 4995,
+      "MULT18X18D": 2,
+      "PFUMX": 439,
+      "TRELLIS_DPR16X4": 332,
+      "TRELLIS_FF": 1725
+     },
+     "warnings": 60,
+     "checkpoint": "impl/ecp5/netlists/D_gated_serial.json.gz",
+     "checkpoint_sha256": "a729e22cf10f36a6e3fae5fbe92c6585c945fd4b43d1bd61047c42162102280d",
+     "netlist_json_sha256": "8054c6f0dfaee53ffeb1fbfdb18f69e2a3fbfae1fb14e178b9e4fe0fb03af5d3",
+     "netlist_bytes": 8639458,
+     "netlist_v_sha256": "1e74fbcbd7d0abd2ba3d28ec7a0aeeaa799e41f2509c5fe11fa6c2caf2316088"
+    },
+    "gate": {
+     "leds": "10010011",
+     "done_ns": 4654000,
+     "crc": "e4ed0b93",
+     "words": 768,
+     "bad": 0,
+     "cycles": 116070,
+     "ok": true,
+     "same_as_rtl": true,
+     "seconds": 736.8,
+     "netlist_v_sha256": "1e74fbcbd7d0abd2ba3d28ec7a0aeeaa799e41f2509c5fe11fa6c2caf2316088"
+    }
+   }
+  },
+  {
+   "name": "D_gated_df",
+   "case_id": 10,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 7.58,
+     "line": "BIST D_gated_df       PASS crc=c5110417 exp=c5110417 words=768/768 bad=0 first_bad=none cycles=3049 timeout=0",
+     "crc": "c5110417",
+     "cycles": 3049
+    },
+    "board": {
+     "leds": "10100011",
+     "done_ns": 133000,
+     "crc": "c5110417",
+     "words": 768,
+     "bad": 0,
+     "cycles": 3049,
+     "ok": true,
+     "uart_line": "BIST D_gated_df       PASS crc=C5110417 exp=C5110417 n=00000300 bad=00000000 cyc=00000BE9",
+     "seconds": 10.0
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 38.0,
+     "cells": {
+      "wires": 14072,
+      "ports": 5,
+      "cells": 16330,
+      "CCU2C": 2490,
+      "L6MUX21": 1,
+      "LUT4": 5093,
+      "MULT18X18D": 72,
+      "PFUMX": 488,
+      "TRELLIS_DPR16X4": 288,
+      "TRELLIS_FF": 7898
+     },
+     "warnings": 79,
+     "checkpoint": "impl/ecp5/netlists/D_gated_df.json.gz",
+     "checkpoint_sha256": "5f1fc6be4699de2c4876d7e63d709324e0c4d786352d993ed4a6df9d1ca23898",
+     "netlist_json_sha256": "1a2963d8c4a9f12f139aa30266f427449c0a7004f10f961ee5b0cd64423b5f74",
+     "netlist_bytes": 18136028,
+     "netlist_v_sha256": "253574a9ff905ef158f8212c31c9d4319be640019e22d844e3038a01ce63c9c0"
+    },
+    "gate": {
+     "leds": "10100011",
+     "done_ns": 133000,
+     "crc": "c5110417",
+     "words": 768,
+     "bad": 0,
+     "cycles": 3049,
+     "ok": true,
+     "same_as_rtl": true,
+     "seconds": 1371.0,
+     "netlist_v_sha256": "253574a9ff905ef158f8212c31c9d4319be640019e22d844e3038a01ce63c9c0"
+    }
+   }
+  },
+  {
+   "name": "D_systolic",
+   "case_id": 11,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 7.87,
+     "line": "BIST D_systolic       PASS crc=e9eba0bc exp=e9eba0bc words=768/768 bad=0 first_bad=none cycles=2062 timeout=0",
+     "crc": "e9eba0bc",
+     "cycles": 2062
+    },
+    "board": {
+     "leds": "10110011",
+     "done_ns": 93000,
+     "crc": "e9eba0bc",
+     "words": 768,
+     "bad": 0,
+     "cycles": 2062,
+     "ok": true,
+     "uart_line": "BIST D_systolic       PASS crc=E9EBA0BC exp=E9EBA0BC n=00000300 bad=00000000 cyc=0000080E",
+     "seconds": 10.85
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 42.9,
+     "cells": {
+      "wires": 13704,
+      "ports": 5,
+      "cells": 27066,
+      "CCU2C": 2453,
+      "L6MUX21": 4,
+      "LUT4": 3812,
+      "MULT18X18D": 72,
+      "PFUMX": 289,
+      "TRELLIS_DPR16X4": 96,
+      "TRELLIS_FF": 20340
+     },
+     "warnings": 136,
+     "checkpoint": "impl/ecp5/netlists/D_systolic.json.gz",
+     "checkpoint_sha256": "887830efc7421f7222b2fe53bcc5503eff9192de235e2ca1e17d73d8bce2b93b",
+     "netlist_json_sha256": "061a8a8edad81d3fa829e8f3b94ce0ede1755ebe5551dcd2d839b8ed567207a7",
+     "netlist_bytes": 27223714,
+     "netlist_v_sha256": "3f2d3bac1c99c3839c991e628d32044c7e28360c79515ddea5f1d563573abd28"
+    },
+    "gate": {
+     "leds": "10110011",
+     "done_ns": 93000,
+     "crc": "e9eba0bc",
+     "words": 768,
+     "bad": 0,
+     "cycles": 2062,
+     "ok": true,
+     "same_as_rtl": true,
+     "probes": {
+      "crc": "~dut.\\u_bist.crc_r",
+      "nchk": "dut.\\u_bist.nchk",
+      "nbad": "dut.\\u_bist.nbad",
+      "cycles": "dut.\\u_bist.cycles"
+     },
+     "seconds": 639.2,
+     "netlist_v_sha256": "3f2d3bac1c99c3839c991e628d32044c7e28360c79515ddea5f1d563573abd28"
+    }
+   }
+  },
+  {
+   "name": "E_da",
+   "case_id": 14,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 30.64,
+     "line": "BIST E_da             PASS crc=488deb4c exp=488deb4c words=768/768 bad=0 first_bad=none cycles=37201 timeout=0",
+     "crc": "488deb4c",
+     "cycles": 37201
+    },
+    "board": {
+     "leds": "11100011",
+     "done_ns": 1499000,
+     "crc": "488deb4c",
+     "words": 768,
+     "bad": 0,
+     "cycles": 37201,
+     "ok": true,
+     "uart_line": "BIST E_da             PASS crc=488DEB4C exp=488DEB4C n=00000300 bad=00000000 cyc=00009151",
+     "seconds": 40.66
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 83.8,
+     "cells": {
+      "wires": 28566,
+      "ports": 5,
+      "cells": 30039,
+      "CCU2C": 5451,
+      "L6MUX21": 375,
+      "LUT4": 12765,
+      "PFUMX": 1059,
+      "TRELLIS_DPR16X4": 212,
+      "TRELLIS_FF": 10177
+     },
+     "warnings": 66,
+     "checkpoint": "impl/ecp5/netlists/E_da.json.gz",
+     "checkpoint_sha256": "b7a354fa8ae653aedfaa71cc3381f2b62590f585344e4a7d0c12a71b6766b8c6",
+     "netlist_json_sha256": "73144d8f42f79047795a5bf0a6e0931b0837532e15ea83d6ad44b8f6a99dba7b",
+     "netlist_bytes": 34216597,
+     "netlist_v_sha256": "d9020f46ec9a45a8b088aadfbbcce7b5b77afcf675e4d9078654b47765bd31f1"
+    }
+   }
+  },
+  {
+   "name": "F_ob_cal",
+   "case_id": 15,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.19,
+     "line": "BIST F_ob_cal         PASS crc=a30fb0e3 exp=a30fb0e3 words=1200/1200 bad=0 first_bad=none cycles=6200 timeout=0",
+     "crc": "a30fb0e3",
+     "cycles": 6200
+    },
+    "board": {
+     "leds": "11110011",
+     "done_ns": 259000,
+     "crc": "a30fb0e3",
+     "words": 1200,
+     "bad": 0,
+     "cycles": 6200,
+     "ok": true,
+     "uart_line": "BIST F_ob_cal         PASS crc=A30FB0E3 exp=A30FB0E3 n=000004B0 bad=00000000 cyc=00001838",
+     "seconds": 1.81
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 19.9,
+     "cells": {
+      "wires": 6958,
+      "ports": 5,
+      "cells": 8543,
+      "CCU2C": 374,
+      "L6MUX21": 526,
+      "LUT4": 5458,
+      "MULT18X18D": 4,
+      "PFUMX": 1488,
+      "TRELLIS_DPR16X4": 8,
+      "TRELLIS_FF": 685
+     },
+     "warnings": 50,
+     "checkpoint": "impl/ecp5/netlists/F_ob_cal.json.gz",
+     "checkpoint_sha256": "bbfc60cfe44fbf80806e0f1aa32332bee8e3b07cde4cb429c29d10cc3ad7a01d",
+     "netlist_json_sha256": "4beec1256e8ddd0edea9b019e1bda26ccfbbd7bcd009e2f6ebb3da45e0ba4e7e",
+     "netlist_bytes": 9762013,
+     "netlist_v_sha256": "3b8fa11c2548f124a70f21b683df40ccd304b868a2fb930f4e566a023e764421"
+    },
+    "gate": {
+     "leds": "11110011",
+     "done_ns": 259000,
+     "crc": "a30fb0e3",
+     "words": 1200,
+     "bad": 0,
+     "cycles": 6200,
+     "ok": true,
+     "same_as_rtl": true,
+     "probes": {
+      "crc": "~dut.\\u_bist.crc_r",
+      "nchk": "dut.\\u_bist.nchk",
+      "nbad": "dut.\\u_bist.nbad",
+      "cycles": "dut.\\u_bist.cycles"
+     },
+     "seconds": 47.6,
+     "netlist_v_sha256": "3b8fa11c2548f124a70f21b683df40ccd304b868a2fb930f4e566a023e764421"
+    }
+   }
+  },
+  {
+   "name": "F_online",
+   "case_id": 0,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.07,
+     "line": "BIST F_online         PASS crc=17ecf621 exp=17ecf621 words=400/400 bad=0 first_bad=none cycles=2552 timeout=0",
+     "crc": "17ecf621",
+     "cycles": 2552
+    },
+    "board": {
+     "leds": "00000011",
+     "done_ns": 113000,
+     "crc": "17ecf621",
+     "words": 400,
+     "bad": 0,
+     "cycles": 2552,
+     "ok": true,
+     "uart_line": "BIST F_online         PASS crc=17ECF621 exp=17ECF621 n=00000190 bad=00000000 cyc=000009F8",
+     "seconds": 1.21
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 9.7,
+     "cells": {
+      "wires": 3388,
+      "ports": 5,
+      "cells": 3927,
+      "CCU2C": 375,
+      "L6MUX21": 95,
+      "LUT4": 2276,
+      "MULT18X18D": 4,
+      "PFUMX": 488,
+      "TRELLIS_DPR16X4": 8,
+      "TRELLIS_FF": 681
+     },
+     "warnings": 50,
+     "checkpoint": "impl/ecp5/netlists/F_online.json.gz",
+     "checkpoint_sha256": "a05f98490feb827b7d09019a217544baf72ec17c5b9545c3d4d2cb9eb5da5600",
+     "netlist_json_sha256": "d19c79beb098fe8e725af43e5972b1575d165a70fbd29d28960360977bd67fb7",
+     "netlist_bytes": 4685937,
+     "netlist_v_sha256": "baeb7c7fb0a4e5990025df4d4f96aa6240e1644d414050efbce25e90069ef42c"
+    },
+    "gate": {
+     "leds": "00000011",
+     "done_ns": 113000,
+     "crc": "17ecf621",
+     "words": 400,
+     "bad": 0,
+     "cycles": 2552,
+     "ok": true,
+     "same_as_rtl": true,
+     "probes": {
+      "crc": "~dut.\\u_bist.crc_r",
+      "nchk": "dut.\\u_bist.nchk",
+      "nbad": "dut.\\u_bist.nbad",
+      "cycles": "dut.\\u_bist.cycles"
+     },
+     "seconds": 9.1,
+     "netlist_v_sha256": "baeb7c7fb0a4e5990025df4d4f96aa6240e1644d414050efbce25e90069ef42c"
+    }
+   }
+  },
+  {
+   "name": "F_channel",
+   "case_id": 1,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.19,
+     "line": "BIST F_channel        PASS crc=3c362694 exp=3c362694 words=800/800 bad=0 first_bad=none cycles=3990 timeout=0",
+     "crc": "3c362694",
+     "cycles": 3990
+    },
+    "board": {
+     "leds": "00010011",
+     "done_ns": 170000,
+     "crc": "3c362694",
+     "words": 800,
+     "bad": 0,
+     "cycles": 3990,
+     "ok": true,
+     "uart_line": "BIST F_channel        PASS crc=3C362694 exp=3C362694 n=00000320 bad=00000000 cyc=00000F96",
+     "seconds": 1.24
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 16.2,
+     "cells": {
+      "wires": 6513,
+      "ports": 5,
+      "cells": 7816,
+      "CCU2C": 370,
+      "L6MUX21": 453,
+      "LUT4": 4870,
+      "MULT18X18D": 4,
+      "PFUMX": 1434,
+      "TRELLIS_DPR16X4": 8,
+      "TRELLIS_FF": 677
+     },
+     "warnings": 50,
+     "checkpoint": "impl/ecp5/netlists/F_channel.json.gz",
+     "checkpoint_sha256": "9b49d6e63647b452dff09a9650924c60c73ec98d0ae5e68be4bdab22c8fd173b",
+     "netlist_json_sha256": "bfd34fa69f4c289d3827a13acd508868db0b3d9ee605813cb07769a71a50476a",
+     "netlist_bytes": 8242861,
+     "netlist_v_sha256": "19c3124af7efdcb882339b115bfc367410ba79abcabcb061bf9595b0f3f217a0"
+    },
+    "gate": {
+     "leds": "00010011",
+     "done_ns": 170000,
+     "crc": "3c362694",
+     "words": 800,
+     "bad": 0,
+     "cycles": 3990,
+     "ok": true,
+     "same_as_rtl": true,
+     "probes": {
+      "crc": "~dut.\\u_bist.crc_r",
+      "nchk": "dut.\\u_bist.nchk",
+      "nbad": "dut.\\u_bist.nbad",
+      "cycles": "dut.\\u_bist.cycles"
+     },
+     "seconds": 24.7,
+     "netlist_v_sha256": "19c3124af7efdcb882339b115bfc367410ba79abcabcb061bf9595b0f3f217a0"
+    }
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 # hardware/impl: the six cores as built-in self-tests, on an ECP5 board and on a Versal VE2302
 
 [hardware/](../README.md) · [Results tables](RESULTS.md) · [Verification](../docs/verification.md) ·
-[Repository](../../README.md)
+[Repository](../../README.md) · [Chapter 9](../../docs/09-implementation.md)
 
 This folder takes the six cores of [`../rtl`](../rtl), in the configurations of their testbenches
 ([`../tb`](../tb)), from simulation to devices, twice: as **RTL**, and as **HLS C++** with the same

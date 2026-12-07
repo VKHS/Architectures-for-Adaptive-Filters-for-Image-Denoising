@@ -1,0 +1,3 @@
+$ vvp -n build/impl/F_online/tb_bist.vvp
+BIST F_online         PASS crc=17ecf621 exp=17ecf621 words=400/400 bad=0 first_bad=none cycles=2552 timeout=0
+impl/sim/tb_bist.v:43: $finish called at 25655000 (1ps)

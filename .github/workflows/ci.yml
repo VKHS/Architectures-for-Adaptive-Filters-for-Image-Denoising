@@ -81,3 +81,30 @@ jobs:
         run: python sim/test_onnx.py --rebuild
       - name: The HDF5 bundles read back with h5py, the digests and verdicts checked, the ONNX models re-run
         run: python experiments/h5_bundles.py --check
+  bist:
+    name: BIST designs, HLS BIST C simulation, Versal wrappers
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog g++
+      - name: The 17 BIST designs at RTL (impl/bist/cases)
+        run: |
+          for f in impl/bist/cases/bist_*.v; do
+            c=$(basename "$f" .v)
+            iverilog -g2005 -Wall -Wno-timescale -Wno-implicit-dimensions -I rtl/common -s tb_bist -DBIST="$c" \
+              -o "$RUNNER_TEMP/$c" rtl/common/*.v rtl/engines/*.v rtl/scenarios/*.v "$f" impl/sim/tb_bist.v
+            vvp -n "$RUNNER_TEMP/$c" | tee "$RUNNER_TEMP/$c.log"
+            grep -q " PASS " "$RUNNER_TEMP/$c.log"
+          done
+      - name: The HLS BIST designs in C simulation, ap_int of exact widths and 64-bit integers
+        run: |
+          git clone --depth 1 https://github.com/Xilinx/HLS_arbitrary_Precision_Types.git "$RUNNER_TEMP/ap_types"
+          python impl/hls/run_csim.py --ap-types "$RUNNER_TEMP/ap_types/include"
+      - name: The Versal wrappers over AXI4-Lite
+        run: python impl/versal/check_wrappers.py

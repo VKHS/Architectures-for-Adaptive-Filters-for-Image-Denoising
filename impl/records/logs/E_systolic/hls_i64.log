@@ -1,0 +1,3 @@
+$ g++ -std=c++14 -O2 -Wall -Wno-unknown-pragmas -Wno-unused-label -Ihls/include -Ihls/csim impl/hls/cases/bist_E_systolic.cpp impl/hls/cases/tb_E_systolic.cpp -o build/impl/hls/bist_E_systolic_i64
+$ bist_E_systolic_i64
+HLS BIST E_systolic PASS crc=ab93aa34 exp=ab93aa34 words=768/768 bad=0 first_bad=none
