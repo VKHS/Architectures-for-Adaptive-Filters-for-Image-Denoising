@@ -1,0 +1,970 @@
+{
+ "description": "ECP5 bitstreams of the BIST designs for the ULX3S (LFE5U-85F-6BG381C): nextpnr-ecp5 and ecppack on the synthesis checkpoints of impl/ecp5/netlists (impl/ecp5/pnr.sh)",
+ "device": "LFE5U-85F",
+ "package": "CABGA381",
+ "speed": 6,
+ "board": "ULX3S",
+ "clock_mhz": 25,
+ "tools": {
+  "oss_cad_suite": "oss-cad-suite-linux-x64-20261207.tgz",
+  "nextpnr_ecp5": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version nextpnr-0.11.1-146-gff473630)",
+  "ecppack": "Project Trellis ecppack Version 1.4-90-g40ce645",
+  "runner": "ubuntu-24.04 (GitHub Actions)"
+ },
+ "cases": [
+  {
+   "name": "A_serial",
+   "case_id": 1,
+   "led_case": 1,
+   "bitstream": "A_serial.bit",
+   "routed_config": "A_serial.config.gz",
+   "report": "A_serial.report.json",
+   "nextpnr_log": "A_serial.nextpnr.log.gz",
+   "bitstream_bytes": 357532,
+   "bitstream_sha256": "822a379fc1f19267c6ad4a86ca3163bdaf84969457fdab340bc836c2d40293a7",
+   "routed_config_sha256": "d7c340c350f28ae99f39ec4c8f3f55baff869ae3137a9c57e0c09aa70ac24d2c",
+   "checkpoint": "impl/ecp5/netlists/A_serial.json.gz",
+   "checkpoint_sha256": "f103366f6a35ad189b117f459b2cc9335d40d9cb30b5cfde9cc45bc87738512f",
+   "checkpoint_sha256_at_synthesis": "f103366f6a35ad189b117f459b2cc9335d40d9cb30b5cfde9cc45bc87738512f",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 60.55,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "MULT18X18D": {
+     "used": 2,
+     "available": 156
+    },
+    "TRELLIS_COMB": {
+     "used": 5969,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 793,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "TRELLIS_RAMW": {
+     "used": 21,
+     "available": 10455
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "2e76b4ad"
+  },
+  {
+   "name": "A_df",
+   "case_id": 2,
+   "led_case": 2,
+   "bitstream": "A_df.bit",
+   "routed_config": "A_df.config.gz",
+   "report": "A_df.report.json",
+   "nextpnr_log": "A_df.nextpnr.log.gz",
+   "bitstream_bytes": 364711,
+   "bitstream_sha256": "58a6e4ad49f347533c73bdb055f6849063335e1b4d6aba4b7bcd05b816b5c0da",
+   "routed_config_sha256": "d28d37133d79594c70b2bc5149ae8b3b280309a219534c653715cc66d0e2e935",
+   "checkpoint": "impl/ecp5/netlists/A_df.json.gz",
+   "checkpoint_sha256": "4f1706107916c962fe33b938fdf33f23907296d9855fe080570d5d7a95f0d263",
+   "checkpoint_sha256_at_synthesis": "4f1706107916c962fe33b938fdf33f23907296d9855fe080570d5d7a95f0d263",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 56.81,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "MULT18X18D": {
+     "used": 12,
+     "available": 156
+    },
+    "TRELLIS_COMB": {
+     "used": 6380,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 1464,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "6a138a03"
+  },
+  {
+   "name": "B_lms",
+   "case_id": 3,
+   "led_case": 3,
+   "bitstream": "B_lms.bit",
+   "routed_config": "B_lms.config.gz",
+   "report": "B_lms.report.json",
+   "nextpnr_log": "B_lms.nextpnr.log.gz",
+   "bitstream_bytes": 328079,
+   "bitstream_sha256": "f527c2a00de49459418abab9fb2df02a77494a3997364f0e1dd1c3c2412cf5aa",
+   "routed_config_sha256": "93b0ecd7a1b57c3f20d711da4f72d12666dd4e92d9cdc14a30cfd6136ebbab48",
+   "checkpoint": "impl/ecp5/netlists/B_lms.json.gz",
+   "checkpoint_sha256": "977046a2730af4adc6b7fd12aaed66aad432bd5ea1f9ab02d02f439295ac07d8",
+   "checkpoint_sha256_at_synthesis": "977046a2730af4adc6b7fd12aaed66aad432bd5ea1f9ab02d02f439295ac07d8",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 55.9,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "TRELLIS_COMB": {
+     "used": 3753,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 434,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "b8f92292"
+  },
+  {
+   "name": "B_sign",
+   "case_id": 4,
+   "led_case": 4,
+   "bitstream": "B_sign.bit",
+   "routed_config": "B_sign.config.gz",
+   "report": "B_sign.report.json",
+   "nextpnr_log": "B_sign.nextpnr.log.gz",
+   "bitstream_bytes": 320127,
+   "bitstream_sha256": "4b816750c483a4ea5d54c825e1c243c60ca8ebc8d418441e3783790700c9a909",
+   "routed_config_sha256": "bd0f1c724adce8df781fdfa10e942aa3a71f42f9832e06fb1d92c47a93c75dba",
+   "checkpoint": "impl/ecp5/netlists/B_sign.json.gz",
+   "checkpoint_sha256": "f1240c6d7c7680e50bdacf5f5dac71dddc3cf3485cad9a5b0803babb9f409c11",
+   "checkpoint_sha256_at_synthesis": "f1240c6d7c7680e50bdacf5f5dac71dddc3cf3485cad9a5b0803babb9f409c11",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 58.05,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "TRELLIS_COMB": {
+     "used": 3268,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 432,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "ad2baced"
+  },
+  {
+   "name": "B_gated",
+   "case_id": 5,
+   "led_case": 5,
+   "bitstream": "B_gated.bit",
+   "routed_config": "B_gated.config.gz",
+   "report": "B_gated.report.json",
+   "nextpnr_log": "B_gated.nextpnr.log.gz",
+   "bitstream_bytes": 324823,
+   "bitstream_sha256": "418b69f4b8f51a40c50706f934f5d45276d4811711f128f1bff25cb926715879",
+   "routed_config_sha256": "8235784447ca6e0475b7cf6c28af09d8b614720a7a4e4254d726d11430f56bb8",
+   "checkpoint": "impl/ecp5/netlists/B_gated.json.gz",
+   "checkpoint_sha256": "efb6922cd1130b340614e9dcff8a345345db8a8b43776da4bdd761180af5ae3c",
+   "checkpoint_sha256_at_synthesis": "efb6922cd1130b340614e9dcff8a345345db8a8b43776da4bdd761180af5ae3c",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 41.7,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "TRELLIS_COMB": {
+     "used": 3490,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 432,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "8c61f50b"
+  },
+  {
+   "name": "C_folded",
+   "case_id": 6,
+   "led_case": 6,
+   "bitstream": "C_folded.bit",
+   "routed_config": "C_folded.config.gz",
+   "report": "C_folded.report.json",
+   "nextpnr_log": "C_folded.nextpnr.log.gz",
+   "bitstream_bytes": 376758,
+   "bitstream_sha256": "de4df2c115b9bacdc7c4afc13984ed79ee633e8fea5b11aed953490095abf49a",
+   "routed_config_sha256": "a17ed72fc6941c29530f37294bface8e3543119ba5057070938f32721dccb8da",
+   "checkpoint": "impl/ecp5/netlists/C_folded.json.gz",
+   "checkpoint_sha256": "b21a95c126f1e6368d540f4b6341d00822b22a176173208f455407fc30247b32",
+   "checkpoint_sha256_at_synthesis": "b21a95c126f1e6368d540f4b6341d00822b22a176173208f455407fc30247b32",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 70.9,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "MULT18X18D": {
+     "used": 22,
+     "available": 156
+    },
+    "TRELLIS_COMB": {
+     "used": 6043,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 3627,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "TRELLIS_RAMW": {
+     "used": 88,
+     "available": 10455
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "b9a90c73"
+  },
+  {
+   "name": "C_df",
+   "case_id": 7,
+   "led_case": 7,
+   "bitstream": "C_df.bit",
+   "routed_config": "C_df.config.gz",
+   "report": "C_df.report.json",
+   "nextpnr_log": "C_df.nextpnr.log.gz",
+   "bitstream_bytes": 419044,
+   "bitstream_sha256": "4115f701c70f142e1d6637511c7784249ac5f691c0e6ef6ad2eac1b73f66a906",
+   "routed_config_sha256": "940ad0c1b4b05a188f880b2f71ef82881c2b9c3831e59b6d9c3a2be1625aadf9",
+   "checkpoint": "impl/ecp5/netlists/C_df.json.gz",
+   "checkpoint_sha256": "26c07101c86a74934ac156e30730d9a04c6899e787f76345befe3b0c221e9d99",
+   "checkpoint_sha256_at_synthesis": "26c07101c86a74934ac156e30730d9a04c6899e787f76345befe3b0c221e9d99",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 51.75,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "MULT18X18D": {
+     "used": 64,
+     "available": 156
+    },
+    "TRELLIS_COMB": {
+     "used": 8123,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 5537,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "TRELLIS_RAMW": {
+     "used": 64,
+     "available": 10455
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "e9006fc3"
+  },
+  {
+   "name": "C_rowblock",
+   "case_id": 8,
+   "led_case": 8,
+   "bitstream": "C_rowblock.bit",
+   "routed_config": "C_rowblock.config.gz",
+   "report": "C_rowblock.report.json",
+   "nextpnr_log": "C_rowblock.nextpnr.log.gz",
+   "bitstream_bytes": 442033,
+   "bitstream_sha256": "95afc8cdf35f3a4c6a7acaaf6200cd2dace6f135ae6319efcb393369f04dbd44",
+   "routed_config_sha256": "ea7a1fd32ef5367c96690d18590a831e241e1c97fbd30f2c393d4d1fd66016c5",
+   "checkpoint": "impl/ecp5/netlists/C_rowblock.json.gz",
+   "checkpoint_sha256": "9282236d2e757b6a50877346fe026e4520d448eeedf6197c8627fa50fde7aa1b",
+   "checkpoint_sha256_at_synthesis": "9282236d2e757b6a50877346fe026e4520d448eeedf6197c8627fa50fde7aa1b",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 54.33,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "MULT18X18D": {
+     "used": 64,
+     "available": 156
+    },
+    "TRELLIS_COMB": {
+     "used": 10050,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 6313,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "TRELLIS_RAMW": {
+     "used": 64,
+     "available": 10455
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "b183d224"
+  },
+  {
+   "name": "D_gated_serial",
+   "case_id": 9,
+   "led_case": 9,
+   "bitstream": "D_gated_serial.bit",
+   "routed_config": "D_gated_serial.config.gz",
+   "report": "D_gated_serial.report.json",
+   "nextpnr_log": "D_gated_serial.nextpnr.log.gz",
+   "bitstream_bytes": 397844,
+   "bitstream_sha256": "9cac775bf5e3fb26dacceb41cf12eb4fd61f11670424b5b3f86d22e03cbf5c78",
+   "routed_config_sha256": "b18c5ec2678451df5669331f3e6412fe506ad4d99ed4acb618a29c3267d9996a",
+   "checkpoint": "impl/ecp5/netlists/D_gated_serial.json.gz",
+   "checkpoint_sha256": "a729e22cf10f36a6e3fae5fbe92c6585c945fd4b43d1bd61047c42162102280d",
+   "checkpoint_sha256_at_synthesis": "a729e22cf10f36a6e3fae5fbe92c6585c945fd4b43d1bd61047c42162102280d",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 39.57,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "MULT18X18D": {
+     "used": 2,
+     "available": 156
+    },
+    "TRELLIS_COMB": {
+     "used": 8695,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 1725,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "TRELLIS_RAMW": {
+     "used": 332,
+     "available": 10455
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "e4ed0b93"
+  },
+  {
+   "name": "D_gated_df",
+   "case_id": 10,
+   "led_case": 10,
+   "bitstream": "D_gated_df.bit",
+   "routed_config": "D_gated_df.config.gz",
+   "report": "D_gated_df.report.json",
+   "nextpnr_log": "D_gated_df.nextpnr.log.gz",
+   "bitstream_bytes": 499988,
+   "bitstream_sha256": "8d624b136f3c379482fd26b3617830bd966a0d14955e3f8b61129adfe05ce794",
+   "routed_config_sha256": "a8a9e801bb2c52d7ea3d06a93ce5164f1f4cb9bc098c1eeb634764608f020e66",
+   "checkpoint": "impl/ecp5/netlists/D_gated_df.json.gz",
+   "checkpoint_sha256": "5f1fc6be4699de2c4876d7e63d709324e0c4d786352d993ed4a6df9d1ca23898",
+   "checkpoint_sha256_at_synthesis": "5f1fc6be4699de2c4876d7e63d709324e0c4d786352d993ed4a6df9d1ca23898",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 41.03,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "MULT18X18D": {
+     "used": 72,
+     "available": 156
+    },
+    "TRELLIS_COMB": {
+     "used": 12657,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 7898,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "TRELLIS_RAMW": {
+     "used": 288,
+     "available": 10455
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "c5110417"
+  },
+  {
+   "name": "D_systolic",
+   "case_id": 11,
+   "led_case": 11,
+   "bitstream": "D_systolic.bit",
+   "routed_config": "D_systolic.config.gz",
+   "report": "D_systolic.report.json",
+   "nextpnr_log": "D_systolic.nextpnr.log.gz",
+   "bitstream_bytes": 532987,
+   "bitstream_sha256": "c0bc5d04d76b7ea7e0c15dee568bbe7d1266da5b03becd3ed9c7a8a65fff471d",
+   "routed_config_sha256": "4d7a1ece30bc404d60f5123eac071992f4c819e7e6bdaaddd64c9c88d89f0d1b",
+   "checkpoint": "impl/ecp5/netlists/D_systolic.json.gz",
+   "checkpoint_sha256": "887830efc7421f7222b2fe53bcc5503eff9192de235e2ca1e17d73d8bce2b93b",
+   "checkpoint_sha256_at_synthesis": "887830efc7421f7222b2fe53bcc5503eff9192de235e2ca1e17d73d8bce2b93b",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 45.07,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "MULT18X18D": {
+     "used": 72,
+     "available": 156
+    },
+    "TRELLIS_COMB": {
+     "used": 10114,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 20340,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "TRELLIS_RAMW": {
+     "used": 96,
+     "available": 10455
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "e9eba0bc"
+  },
+  {
+   "name": "E_systolic",
+   "case_id": 12,
+   "led_case": 12,
+   "bitstream": "E_systolic.bit",
+   "routed_config": "E_systolic.config.gz",
+   "report": "E_systolic.report.json",
+   "nextpnr_log": "E_systolic.nextpnr.log.gz",
+   "bitstream_bytes": 784831,
+   "bitstream_sha256": "81af7ad86cdbe9a2fe8d7cf8acafba974527fb600343ef4682f274e675a9d45c",
+   "routed_config_sha256": "56bc1857d3939058ac3976d8b917444e32925d7642c6c40f47e63a6b876261e0",
+   "checkpoint": "impl/ecp5/netlists/E_systolic.json.gz",
+   "checkpoint_sha256": "a1a3ca6dfd002c04383fc5bfd8800def948954279ddb49836483b0d8a3df3443",
+   "checkpoint_sha256_at_synthesis": null,
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 48.14,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "MULT18X18D": {
+     "used": 120,
+     "available": 156
+    },
+    "TRELLIS_COMB": {
+     "used": 14754,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 49002,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "TRELLIS_RAMW": {
+     "used": 128,
+     "available": 10455
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "ab93aa34"
+  },
+  {
+   "name": "E_rowblock",
+   "case_id": 13,
+   "led_case": 13,
+   "bitstream": "E_rowblock.bit",
+   "routed_config": "E_rowblock.config.gz",
+   "report": "E_rowblock.report.json",
+   "nextpnr_log": "E_rowblock.nextpnr.log.gz",
+   "bitstream_bytes": 652372,
+   "bitstream_sha256": "f78ea91ecc196bc87cab86c51f4e01fe02aa7af3453da8bfa373c999883c4854",
+   "routed_config_sha256": "2a397826a8aa51c39ffc810cdf6073359cff5e4dcd9261d445ac2c6bad34bbfd",
+   "checkpoint": "impl/ecp5/netlists/E_rowblock.json.gz",
+   "checkpoint_sha256": "eb41e0ff62bd3a06eb04417b228adaaefcabf363631fa3578ba904cb3e418dba",
+   "checkpoint_sha256_at_synthesis": null,
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 45.88,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "MULT18X18D": {
+     "used": 120,
+     "available": 156
+    },
+    "TRELLIS_COMB": {
+     "used": 19858,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 15367,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "TRELLIS_RAMW": {
+     "used": 128,
+     "available": 10455
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "be3b8f62"
+  },
+  {
+   "name": "E_da",
+   "case_id": 14,
+   "led_case": 14,
+   "bitstream": "E_da.bit",
+   "routed_config": "E_da.config.gz",
+   "report": "E_da.report.json",
+   "nextpnr_log": "E_da.nextpnr.log.gz",
+   "bitstream_bytes": 627027,
+   "bitstream_sha256": "56bce3e0ddba8830a540be4511422ec1993a12873cb1b4f1ebc062a769bdbdd4",
+   "routed_config_sha256": "30e8015d1708b641742420af1c2acdebcef6879a0f3cd21624ac73e9541e404d",
+   "checkpoint": "impl/ecp5/netlists/E_da.json.gz",
+   "checkpoint_sha256": "b7a354fa8ae653aedfaa71cc3381f2b62590f585344e4a7d0c12a71b6766b8c6",
+   "checkpoint_sha256_at_synthesis": "b7a354fa8ae653aedfaa71cc3381f2b62590f585344e4a7d0c12a71b6766b8c6",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 61.8,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "TRELLIS_COMB": {
+     "used": 26481,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 10177,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "TRELLIS_RAMW": {
+     "used": 212,
+     "available": 10455
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "488deb4c"
+  },
+  {
+   "name": "F_ob_cal",
+   "case_id": 15,
+   "led_case": 15,
+   "bitstream": "F_ob_cal.bit",
+   "routed_config": "F_ob_cal.config.gz",
+   "report": "F_ob_cal.report.json",
+   "nextpnr_log": "F_ob_cal.nextpnr.log.gz",
+   "bitstream_bytes": 362987,
+   "bitstream_sha256": "0e3cb5b32e4cda093dd30de14afffd8ec3cbe53a5534b03c75bc6ca374d84658",
+   "routed_config_sha256": "620b778be90e982a849630435d7bad0df157bbd688cd40ac3d8b278ec0ff6142",
+   "checkpoint": "impl/ecp5/netlists/F_ob_cal.json.gz",
+   "checkpoint_sha256": "bbfc60cfe44fbf80806e0f1aa32332bee8e3b07cde4cb429c29d10cc3ad7a01d",
+   "checkpoint_sha256_at_synthesis": "bbfc60cfe44fbf80806e0f1aa32332bee8e3b07cde4cb429c29d10cc3ad7a01d",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 45.74,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "MULT18X18D": {
+     "used": 4,
+     "available": 156
+    },
+    "TRELLIS_COMB": {
+     "used": 6462,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 685,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "TRELLIS_RAMW": {
+     "used": 8,
+     "available": 10455
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "a30fb0e3"
+  },
+  {
+   "name": "F_online",
+   "case_id": 16,
+   "led_case": 0,
+   "bitstream": "F_online.bit",
+   "routed_config": "F_online.config.gz",
+   "report": "F_online.report.json",
+   "nextpnr_log": "F_online.nextpnr.log.gz",
+   "bitstream_bytes": 321708,
+   "bitstream_sha256": "56d4ce4bbfafdcbcc95da1663fd85cecd062db473971b34c8e156754caee8436",
+   "routed_config_sha256": "774e63a32927c17e98d02abc86d3ed8e7705bc6c5b95d4c6f78485b76b447adb",
+   "checkpoint": "impl/ecp5/netlists/F_online.json.gz",
+   "checkpoint_sha256": "a05f98490feb827b7d09019a217544baf72ec17c5b9545c3d4d2cb9eb5da5600",
+   "checkpoint_sha256_at_synthesis": "a05f98490feb827b7d09019a217544baf72ec17c5b9545c3d4d2cb9eb5da5600",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 59.51,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "MULT18X18D": {
+     "used": 4,
+     "available": 156
+    },
+    "TRELLIS_COMB": {
+     "used": 3282,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 681,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "TRELLIS_RAMW": {
+     "used": 8,
+     "available": 10455
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "17ecf621"
+  },
+  {
+   "name": "F_channel",
+   "case_id": 17,
+   "led_case": 1,
+   "bitstream": "F_channel.bit",
+   "routed_config": "F_channel.config.gz",
+   "report": "F_channel.report.json",
+   "nextpnr_log": "F_channel.nextpnr.log.gz",
+   "bitstream_bytes": 356304,
+   "bitstream_sha256": "0169d790da9a356f7b86aac7c010cf32deb5f95f8edaa8c03f1702e81b486e84",
+   "routed_config_sha256": "704d72095ea899f4b96922782be9811693229e9c23048ef9fa37fca19adb3813",
+   "checkpoint": "impl/ecp5/netlists/F_channel.json.gz",
+   "checkpoint_sha256": "9b49d6e63647b452dff09a9650924c60c73ec98d0ae5e68be4bdab22c8fd173b",
+   "checkpoint_sha256_at_synthesis": "9b49d6e63647b452dff09a9650924c60c73ec98d0ae5e68be4bdab22c8fd173b",
+   "roundtrip_identical": true,
+   "fmax": {
+    "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
+     "achieved_mhz": 47.79,
+     "constraint_mhz": 25
+    }
+   },
+   "timing_met": true,
+   "utilization": {
+    "DCCA": {
+     "used": 1,
+     "available": 56
+    },
+    "GND": {
+     "used": 1,
+     "available": 1
+    },
+    "MULT18X18D": {
+     "used": 4,
+     "available": 156
+    },
+    "TRELLIS_COMB": {
+     "used": 5862,
+     "available": 83640
+    },
+    "TRELLIS_FF": {
+     "used": 677,
+     "available": 83640
+    },
+    "TRELLIS_IO": {
+     "used": 18,
+     "available": 205
+    },
+    "TRELLIS_RAMW": {
+     "used": 8,
+     "available": 10455
+    },
+    "VCC": {
+     "used": 1,
+     "available": 1
+    }
+   },
+   "expected_crc32": "3c362694"
+  }
+ ]
+}
