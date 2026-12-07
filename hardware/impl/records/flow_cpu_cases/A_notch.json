@@ -1,0 +1,63 @@
+{
+ "name": "A_notch",
+ "case_id": 1,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.14,
+   "line": "BIST A_notch          PASS crc=3f720093 exp=3f720093 words=104/104 bad=0 first_bad=none cycles=1128 timeout=0",
+   "crc": "3f720093",
+   "cycles": 1128
+  },
+  "board": {
+   "leds": "00010011",
+   "done_ns": 56000,
+   "crc": "3f720093",
+   "words": 104,
+   "bad": 0,
+   "cycles": 1128,
+   "ok": true,
+   "uart_line": "BIST A_notch          PASS crc=3F720093 exp=3F720093 n=00000068 bad=00000000 cyc=00000468",
+   "seconds": 1.28
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 13.6,
+   "cells": {
+    "wires": 2688,
+    "ports": 5,
+    "cells": 2894,
+    "CCU2C": 373,
+    "L6MUX21": 111,
+    "LUT4": 1578,
+    "MULT18X18D": 1,
+    "PFUMX": 300,
+    "TRELLIS_FF": 531
+   },
+   "warnings": 2,
+   "checkpoint": "hardware/impl/ecp5/netlists/A_notch.json.gz",
+   "checkpoint_sha256": "3edd0ceb357872b1f4707b76caf880373c4790774f4217f85fd85e7fd27086e5",
+   "netlist_json_sha256": "bdb059eb1bd43db45bffdebcd3d0c3a928bb98a8c62cc674a1d74e7ff33e95ec",
+   "netlist_bytes": 3757551,
+   "netlist_v_sha256": "9a3be913aa0fcf4700b3937367e156bdf4caa2729825b468c49348d4753adfdb"
+  },
+  "gate": {
+   "leds": "00010011",
+   "done_ns": 56000,
+   "crc": "3f720093",
+   "words": 104,
+   "bad": 0,
+   "cycles": 1128,
+   "ok": true,
+   "same_as_rtl": true,
+   "probes": {
+    "crc": "~dut.\\u_bist.crc_r",
+    "nchk": "dut.\\u_bist.nchk",
+    "nbad": "dut.\\u_bist.nbad",
+    "cycles": "dut.\\u_bist.cycles"
+   },
+   "seconds": 6.6,
+   "netlist_v_sha256": "9a3be913aa0fcf4700b3937367e156bdf4caa2729825b468c49348d4753adfdb"
+  }
+ }
+}

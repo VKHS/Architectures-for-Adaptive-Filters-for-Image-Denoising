@@ -1,0 +1,4 @@
+$ vvp -n build/versal_wrappers/F_reference/hls.vvp
+AXI run 0: ID=42495354 VERSION=00010001 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=4b400b72 EXP_CRC=4b400b72 NCHK=210 EXP_N=210 NBAD=0 FIRST_BAD=ffffffff CYCLES=5003 CLK_MHZ=100 NAME=F_reference     
+AXI run 1: ID=42495354 VERSION=00010001 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=4b400b72 EXP_CRC=4b400b72 NCHK=210 EXP_N=210 NBAD=0 FIRST_BAD=ffffffff CYCLES=5003 CLK_MHZ=100 NAME=F_reference     
+hardware/impl/sim/tb_versal_axil.v:80: $finish called at 101145000 (1ps)

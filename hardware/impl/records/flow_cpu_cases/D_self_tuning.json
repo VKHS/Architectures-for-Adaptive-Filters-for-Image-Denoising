@@ -1,0 +1,63 @@
+{
+ "name": "D_self_tuning",
+ "case_id": 4,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.03,
+   "line": "BIST D_self_tuning    PASS crc=07bba631 exp=07bba631 words=40/40 bad=0 first_bad=none cycles=2008 timeout=0",
+   "crc": "07bba631",
+   "cycles": 2008
+  },
+  "board": {
+   "leds": "01000011",
+   "done_ns": 91000,
+   "crc": "07bba631",
+   "words": 40,
+   "bad": 0,
+   "cycles": 2008,
+   "ok": true,
+   "uart_line": "BIST D_self_tuning    PASS crc=07BBA631 exp=07BBA631 n=00000028 bad=00000000 cyc=000007D8",
+   "seconds": 0.76
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 18.6,
+   "cells": {
+    "wires": 2416,
+    "ports": 5,
+    "cells": 3332,
+    "CCU2C": 321,
+    "L6MUX21": 33,
+    "LUT4": 1734,
+    "MULT18X18D": 1,
+    "PFUMX": 237,
+    "TRELLIS_FF": 1006
+   },
+   "warnings": 2,
+   "checkpoint": "hardware/impl/ecp5/netlists/D_self_tuning.json.gz",
+   "checkpoint_sha256": "3b82afd3d2e5b185d88f5741d996331e151e6089ad707c6a50068b93ae06199a",
+   "netlist_json_sha256": "123217a8ec985ec27446ab74e285ba0f8952f481ae93ca26f772c18e68421c67",
+   "netlist_bytes": 3942878,
+   "netlist_v_sha256": "98d5a3cca311995f7df9ab955df60afb5abbdc319c4ae34c18899d12c8781482"
+  },
+  "gate": {
+   "leds": "01000011",
+   "done_ns": 91000,
+   "crc": "07bba631",
+   "words": 40,
+   "bad": 0,
+   "cycles": 2008,
+   "ok": true,
+   "same_as_rtl": true,
+   "probes": {
+    "crc": "~dut.\\u_bist.crc_r",
+    "nchk": "dut.\\u_bist.nchk",
+    "nbad": "dut.\\u_bist.nbad",
+    "cycles": "dut.\\u_bist.cycles"
+   },
+   "seconds": 4.9,
+   "netlist_v_sha256": "98d5a3cca311995f7df9ab955df60afb5abbdc319c4ae34c18899d12c8781482"
+  }
+ }
+}

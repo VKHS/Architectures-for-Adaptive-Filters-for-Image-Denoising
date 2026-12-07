@@ -1,0 +1,3 @@
+$ vvp -n build/hardware_impl/B_bias/tb_bist.vvp
+BIST B_bias           PASS crc=dea59962 exp=dea59962 words=56/56 bad=0 first_bad=none cycles=336 timeout=0
+hardware/impl/sim/tb_bist.v:43: $finish called at 3495000 (1ps)

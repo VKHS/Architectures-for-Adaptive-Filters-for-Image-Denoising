@@ -1,0 +1,62 @@
+{
+ "name": "B_bias",
+ "case_id": 2,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.04,
+   "line": "BIST B_bias           PASS crc=dea59962 exp=dea59962 words=56/56 bad=0 first_bad=none cycles=336 timeout=0",
+   "crc": "dea59962",
+   "cycles": 336
+  },
+  "board": {
+   "leds": "00100011",
+   "done_ns": 24000,
+   "crc": "dea59962",
+   "words": 56,
+   "bad": 0,
+   "cycles": 336,
+   "ok": true,
+   "uart_line": "BIST B_bias           PASS crc=DEA59962 exp=DEA59962 n=00000038 bad=00000000 cyc=00000150",
+   "seconds": 0.95
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 27.7,
+   "cells": {
+    "wires": 2093,
+    "ports": 5,
+    "cells": 2379,
+    "CCU2C": 202,
+    "L6MUX21": 135,
+    "LUT4": 1352,
+    "PFUMX": 346,
+    "TRELLIS_FF": 344
+   },
+   "warnings": 2,
+   "checkpoint": "hardware/impl/ecp5/netlists/B_bias.json.gz",
+   "checkpoint_sha256": "75b882c6b491edc7071ae0105fd683df8d49cd361e47cc71eb913f2357484047",
+   "netlist_json_sha256": "e7926f1f090c79e723ec846130d24015f9ceb7601c5103110ca3a3cff1c98582",
+   "netlist_bytes": 3173449,
+   "netlist_v_sha256": "e4cb389487ebd6c2148e24be10ff67b1f7631e1a08705ce2f92dddc46b7be453"
+  },
+  "gate": {
+   "leds": "00100011",
+   "done_ns": 24000,
+   "crc": "dea59962",
+   "words": 56,
+   "bad": 0,
+   "cycles": 336,
+   "ok": true,
+   "same_as_rtl": true,
+   "probes": {
+    "crc": "~dut.\\u_bist.crc_r",
+    "nchk": "dut.\\u_bist.nchk",
+    "nbad": "dut.\\u_bist.nbad",
+    "cycles": "dut.\\u_bist.cycles"
+   },
+   "seconds": 2.5,
+   "netlist_v_sha256": "e4cb389487ebd6c2148e24be10ff67b1f7631e1a08705ce2f92dddc46b7be453"
+  }
+ }
+}

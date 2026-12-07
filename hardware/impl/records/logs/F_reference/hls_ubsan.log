@@ -1,0 +1,3 @@
+$ g++ -std=c++14 -O1 -g -fsanitize=undefined -fno-sanitize-recover=all -Wall -Wextra -Wno-unknown-pragmas hardware/impl/hls/cases/bist_F_reference.cpp hardware/impl/hls/cases/tb_F_reference.cpp -o build/hardware_impl/hls/bist_F_reference_ubsan
+$ bist_F_reference_ubsan
+HLS BIST F_reference PASS crc=4b400b72 exp=4b400b72 words=210/210 bad=0 first_bad=none

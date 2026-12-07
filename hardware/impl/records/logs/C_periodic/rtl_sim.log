@@ -1,0 +1,3 @@
+$ vvp -n build/hardware_impl/C_periodic/tb_bist.vvp
+BIST C_periodic       PASS crc=4715ecaf exp=4715ecaf words=384/384 bad=0 first_bad=none cycles=5721 timeout=0
+hardware/impl/sim/tb_bist.v:43: $finish called at 57345000 (1ps)

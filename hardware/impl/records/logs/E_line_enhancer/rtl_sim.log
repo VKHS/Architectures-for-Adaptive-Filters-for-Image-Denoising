@@ -1,0 +1,3 @@
+$ vvp -n build/hardware_impl/E_line_enhancer/tb_bist.vvp
+BIST E_line_enhancer  PASS crc=49710688 exp=49710688 words=144/144 bad=0 first_bad=none cycles=16241 timeout=0
+hardware/impl/sim/tb_bist.v:43: $finish called at 162545000 (1ps)

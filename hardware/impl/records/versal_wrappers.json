@@ -1,0 +1,540 @@
+{
+ "description": "the Versal wrappers in Icarus Verilog: hardware/impl/versal/rtl/versal_bist_rtl.v with the core's BIST design, and hardware/impl/versal/hls/versal_bist_hls.v with the stand-in hardware/impl/sim/mock_bist_hls_top.v (its cycles are the stand-in's latency, not those of the HLS design); two runs each, the second started by a write to CONTROL, every register read over AXI4-Lite",
+ "all_pass": true,
+ "cases": [
+  {
+   "name": "A_notch",
+   "rtl": {
+    "ok": true,
+    "runs": [
+     {
+      "run": 0,
+      "id": "42495354",
+      "version": "00010000",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "3f720093",
+      "exp_crc": "3f720093",
+      "nchk": 104,
+      "exp_n": 104,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 1128,
+      "clk_mhz": 100,
+      "name": "A_notch",
+      "ok": true
+     },
+     {
+      "run": 1,
+      "id": "42495354",
+      "version": "00010000",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "3f720093",
+      "exp_crc": "3f720093",
+      "nchk": 104,
+      "exp_n": 104,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 1128,
+      "clk_mhz": 100,
+      "name": "A_notch",
+      "ok": true
+     }
+    ]
+   },
+   "hls_controller": {
+    "ok": true,
+    "runs": [
+     {
+      "run": 0,
+      "id": "42495354",
+      "version": "00010001",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "3f720093",
+      "exp_crc": "3f720093",
+      "nchk": 104,
+      "exp_n": 104,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5003,
+      "clk_mhz": 100,
+      "name": "A_notch",
+      "ok": true
+     },
+     {
+      "run": 1,
+      "id": "42495354",
+      "version": "00010001",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "3f720093",
+      "exp_crc": "3f720093",
+      "nchk": 104,
+      "exp_n": 104,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5003,
+      "clk_mhz": 100,
+      "name": "A_notch",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "B_bias",
+   "rtl": {
+    "ok": true,
+    "runs": [
+     {
+      "run": 0,
+      "id": "42495354",
+      "version": "00010000",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "dea59962",
+      "exp_crc": "dea59962",
+      "nchk": 56,
+      "exp_n": 56,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 336,
+      "clk_mhz": 100,
+      "name": "B_bias",
+      "ok": true
+     },
+     {
+      "run": 1,
+      "id": "42495354",
+      "version": "00010000",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "dea59962",
+      "exp_crc": "dea59962",
+      "nchk": 56,
+      "exp_n": 56,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 336,
+      "clk_mhz": 100,
+      "name": "B_bias",
+      "ok": true
+     }
+    ]
+   },
+   "hls_controller": {
+    "ok": true,
+    "runs": [
+     {
+      "run": 0,
+      "id": "42495354",
+      "version": "00010001",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "dea59962",
+      "exp_crc": "dea59962",
+      "nchk": 56,
+      "exp_n": 56,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5003,
+      "clk_mhz": 100,
+      "name": "B_bias",
+      "ok": true
+     },
+     {
+      "run": 1,
+      "id": "42495354",
+      "version": "00010001",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "dea59962",
+      "exp_crc": "dea59962",
+      "nchk": 56,
+      "exp_n": 56,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5003,
+      "clk_mhz": 100,
+      "name": "B_bias",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "C_periodic",
+   "rtl": {
+    "ok": true,
+    "runs": [
+     {
+      "run": 0,
+      "id": "42495354",
+      "version": "00010000",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "4715ecaf",
+      "exp_crc": "4715ecaf",
+      "nchk": 384,
+      "exp_n": 384,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5721,
+      "clk_mhz": 100,
+      "name": "C_periodic",
+      "ok": true
+     },
+     {
+      "run": 1,
+      "id": "42495354",
+      "version": "00010000",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "4715ecaf",
+      "exp_crc": "4715ecaf",
+      "nchk": 384,
+      "exp_n": 384,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5721,
+      "clk_mhz": 100,
+      "name": "C_periodic",
+      "ok": true
+     }
+    ]
+   },
+   "hls_controller": {
+    "ok": true,
+    "runs": [
+     {
+      "run": 0,
+      "id": "42495354",
+      "version": "00010001",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "4715ecaf",
+      "exp_crc": "4715ecaf",
+      "nchk": 384,
+      "exp_n": 384,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5003,
+      "clk_mhz": 100,
+      "name": "C_periodic",
+      "ok": true
+     },
+     {
+      "run": 1,
+      "id": "42495354",
+      "version": "00010001",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "4715ecaf",
+      "exp_crc": "4715ecaf",
+      "nchk": 384,
+      "exp_n": 384,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5003,
+      "clk_mhz": 100,
+      "name": "C_periodic",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "D_self_tuning",
+   "rtl": {
+    "ok": true,
+    "runs": [
+     {
+      "run": 0,
+      "id": "42495354",
+      "version": "00010000",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "07bba631",
+      "exp_crc": "07bba631",
+      "nchk": 40,
+      "exp_n": 40,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 2008,
+      "clk_mhz": 100,
+      "name": "D_self_tuning",
+      "ok": true
+     },
+     {
+      "run": 1,
+      "id": "42495354",
+      "version": "00010000",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "07bba631",
+      "exp_crc": "07bba631",
+      "nchk": 40,
+      "exp_n": 40,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 2008,
+      "clk_mhz": 100,
+      "name": "D_self_tuning",
+      "ok": true
+     }
+    ]
+   },
+   "hls_controller": {
+    "ok": true,
+    "runs": [
+     {
+      "run": 0,
+      "id": "42495354",
+      "version": "00010001",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "07bba631",
+      "exp_crc": "07bba631",
+      "nchk": 40,
+      "exp_n": 40,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5003,
+      "clk_mhz": 100,
+      "name": "D_self_tuning",
+      "ok": true
+     },
+     {
+      "run": 1,
+      "id": "42495354",
+      "version": "00010001",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "07bba631",
+      "exp_crc": "07bba631",
+      "nchk": 40,
+      "exp_n": 40,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5003,
+      "clk_mhz": 100,
+      "name": "D_self_tuning",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "E_line_enhancer",
+   "rtl": {
+    "ok": true,
+    "runs": [
+     {
+      "run": 0,
+      "id": "42495354",
+      "version": "00010000",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "49710688",
+      "exp_crc": "49710688",
+      "nchk": 144,
+      "exp_n": 144,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 16241,
+      "clk_mhz": 100,
+      "name": "E_line_enhancer",
+      "ok": true
+     },
+     {
+      "run": 1,
+      "id": "42495354",
+      "version": "00010000",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "49710688",
+      "exp_crc": "49710688",
+      "nchk": 144,
+      "exp_n": 144,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 16241,
+      "clk_mhz": 100,
+      "name": "E_line_enhancer",
+      "ok": true
+     }
+    ]
+   },
+   "hls_controller": {
+    "ok": true,
+    "runs": [
+     {
+      "run": 0,
+      "id": "42495354",
+      "version": "00010001",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "49710688",
+      "exp_crc": "49710688",
+      "nchk": 144,
+      "exp_n": 144,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5003,
+      "clk_mhz": 100,
+      "name": "E_line_enhancer",
+      "ok": true
+     },
+     {
+      "run": 1,
+      "id": "42495354",
+      "version": "00010001",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "49710688",
+      "exp_crc": "49710688",
+      "nchk": 144,
+      "exp_n": 144,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5003,
+      "clk_mhz": 100,
+      "name": "E_line_enhancer",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "F_reference",
+   "rtl": {
+    "ok": true,
+    "runs": [
+     {
+      "run": 0,
+      "id": "42495354",
+      "version": "00010000",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "4b400b72",
+      "exp_crc": "4b400b72",
+      "nchk": 210,
+      "exp_n": 210,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 1873,
+      "clk_mhz": 100,
+      "name": "F_reference",
+      "ok": true
+     },
+     {
+      "run": 1,
+      "id": "42495354",
+      "version": "00010000",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "4b400b72",
+      "exp_crc": "4b400b72",
+      "nchk": 210,
+      "exp_n": 210,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 1873,
+      "clk_mhz": 100,
+      "name": "F_reference",
+      "ok": true
+     }
+    ]
+   },
+   "hls_controller": {
+    "ok": true,
+    "runs": [
+     {
+      "run": 0,
+      "id": "42495354",
+      "version": "00010001",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "4b400b72",
+      "exp_crc": "4b400b72",
+      "nchk": 210,
+      "exp_n": 210,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5003,
+      "clk_mhz": 100,
+      "name": "F_reference",
+      "ok": true
+     },
+     {
+      "run": 1,
+      "id": "42495354",
+      "version": "00010001",
+      "status": "00000003",
+      "done": 1,
+      "passed": 1,
+      "timeout": 0,
+      "crc": "4b400b72",
+      "exp_crc": "4b400b72",
+      "nchk": 210,
+      "exp_n": 210,
+      "nbad": 0,
+      "first_bad": "ffffffff",
+      "cycles": 5003,
+      "clk_mhz": 100,
+      "name": "F_reference",
+      "ok": true
+     }
+    ]
+   }
+  }
+ ]
+}

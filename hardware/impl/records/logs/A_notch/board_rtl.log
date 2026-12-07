@@ -1,0 +1,5 @@
+$ vvp -n build/hardware_impl/A_notch/tb_ulx3s_rtl.vvp +uart
+LED 00010011 (done 1 pass 1 fail 0 case 1) at 56000 ns
+STATUS crc=3f720093 words=104 bad=0 cycles=1128
+UART BIST A_notch          PASS crc=3F720093 exp=3F720093 n=00000068 bad=00000000 cyc=00000468
+hardware/impl/sim/tb_ulx3s.v:58: $finish called at 7956000000 (1ps)

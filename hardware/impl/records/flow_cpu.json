@@ -1,0 +1,388 @@
+{
+ "description": "the RTL path of the BIST designs on this machine: RTL simulation, board-top simulation, Yosys synthesis for the ECP5 (synthesis checkpoint) and gate-level simulation of that netlist",
+ "tools": {
+  "yosys": "Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)",
+  "iverilog": "Icarus Verilog version 12.0 (stable) (v12_0)"
+ },
+ "device": "LFE5U-85F (ULX3S), synth_ecp5 -nobram",
+ "all_pass": true,
+ "cases": [
+  {
+   "name": "A_notch",
+   "case_id": 1,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.14,
+     "line": "BIST A_notch          PASS crc=3f720093 exp=3f720093 words=104/104 bad=0 first_bad=none cycles=1128 timeout=0",
+     "crc": "3f720093",
+     "cycles": 1128
+    },
+    "board": {
+     "leds": "00010011",
+     "done_ns": 56000,
+     "crc": "3f720093",
+     "words": 104,
+     "bad": 0,
+     "cycles": 1128,
+     "ok": true,
+     "uart_line": "BIST A_notch          PASS crc=3F720093 exp=3F720093 n=00000068 bad=00000000 cyc=00000468",
+     "seconds": 1.28
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 13.6,
+     "cells": {
+      "wires": 2688,
+      "ports": 5,
+      "cells": 2894,
+      "CCU2C": 373,
+      "L6MUX21": 111,
+      "LUT4": 1578,
+      "MULT18X18D": 1,
+      "PFUMX": 300,
+      "TRELLIS_FF": 531
+     },
+     "warnings": 2,
+     "checkpoint": "hardware/impl/ecp5/netlists/A_notch.json.gz",
+     "checkpoint_sha256": "3edd0ceb357872b1f4707b76caf880373c4790774f4217f85fd85e7fd27086e5",
+     "netlist_json_sha256": "bdb059eb1bd43db45bffdebcd3d0c3a928bb98a8c62cc674a1d74e7ff33e95ec",
+     "netlist_bytes": 3757551,
+     "netlist_v_sha256": "9a3be913aa0fcf4700b3937367e156bdf4caa2729825b468c49348d4753adfdb"
+    },
+    "gate": {
+     "leds": "00010011",
+     "done_ns": 56000,
+     "crc": "3f720093",
+     "words": 104,
+     "bad": 0,
+     "cycles": 1128,
+     "ok": true,
+     "same_as_rtl": true,
+     "probes": {
+      "crc": "~dut.\\u_bist.crc_r",
+      "nchk": "dut.\\u_bist.nchk",
+      "nbad": "dut.\\u_bist.nbad",
+      "cycles": "dut.\\u_bist.cycles"
+     },
+     "seconds": 6.6,
+     "netlist_v_sha256": "9a3be913aa0fcf4700b3937367e156bdf4caa2729825b468c49348d4753adfdb"
+    }
+   }
+  },
+  {
+   "name": "B_bias",
+   "case_id": 2,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.04,
+     "line": "BIST B_bias           PASS crc=dea59962 exp=dea59962 words=56/56 bad=0 first_bad=none cycles=336 timeout=0",
+     "crc": "dea59962",
+     "cycles": 336
+    },
+    "board": {
+     "leds": "00100011",
+     "done_ns": 24000,
+     "crc": "dea59962",
+     "words": 56,
+     "bad": 0,
+     "cycles": 336,
+     "ok": true,
+     "uart_line": "BIST B_bias           PASS crc=DEA59962 exp=DEA59962 n=00000038 bad=00000000 cyc=00000150",
+     "seconds": 0.95
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 27.7,
+     "cells": {
+      "wires": 2093,
+      "ports": 5,
+      "cells": 2379,
+      "CCU2C": 202,
+      "L6MUX21": 135,
+      "LUT4": 1352,
+      "PFUMX": 346,
+      "TRELLIS_FF": 344
+     },
+     "warnings": 2,
+     "checkpoint": "hardware/impl/ecp5/netlists/B_bias.json.gz",
+     "checkpoint_sha256": "75b882c6b491edc7071ae0105fd683df8d49cd361e47cc71eb913f2357484047",
+     "netlist_json_sha256": "e7926f1f090c79e723ec846130d24015f9ceb7601c5103110ca3a3cff1c98582",
+     "netlist_bytes": 3173449,
+     "netlist_v_sha256": "e4cb389487ebd6c2148e24be10ff67b1f7631e1a08705ce2f92dddc46b7be453"
+    },
+    "gate": {
+     "leds": "00100011",
+     "done_ns": 24000,
+     "crc": "dea59962",
+     "words": 56,
+     "bad": 0,
+     "cycles": 336,
+     "ok": true,
+     "same_as_rtl": true,
+     "probes": {
+      "crc": "~dut.\\u_bist.crc_r",
+      "nchk": "dut.\\u_bist.nchk",
+      "nbad": "dut.\\u_bist.nbad",
+      "cycles": "dut.\\u_bist.cycles"
+     },
+     "seconds": 2.5,
+     "netlist_v_sha256": "e4cb389487ebd6c2148e24be10ff67b1f7631e1a08705ce2f92dddc46b7be453"
+    }
+   }
+  },
+  {
+   "name": "C_periodic",
+   "case_id": 3,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.13,
+     "line": "BIST C_periodic       PASS crc=4715ecaf exp=4715ecaf words=384/384 bad=0 first_bad=none cycles=5721 timeout=0",
+     "crc": "4715ecaf",
+     "cycles": 5721
+    },
+    "board": {
+     "leds": "00110011",
+     "done_ns": 240000,
+     "crc": "4715ecaf",
+     "words": 384,
+     "bad": 0,
+     "cycles": 5721,
+     "ok": true,
+     "uart_line": "BIST C_periodic       PASS crc=4715ECAF exp=4715ECAF n=00000180 bad=00000000 cyc=00001659",
+     "seconds": 0.91
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 29.9,
+     "cells": {
+      "wires": 3087,
+      "ports": 5,
+      "cells": 3332,
+      "CCU2C": 415,
+      "L6MUX21": 119,
+      "LUT4": 1828,
+      "MULT18X18D": 1,
+      "PFUMX": 354,
+      "TRELLIS_FF": 615
+     },
+     "warnings": 3,
+     "checkpoint": "hardware/impl/ecp5/netlists/C_periodic.json.gz",
+     "checkpoint_sha256": "b4d2530ab892eb2f847dd9c7337ca79683877ce3df6d3cc2500d3f2c381e6f9b",
+     "netlist_json_sha256": "cd21ca02d3877ee321902877132434832b026a85a12370af07d7329040d8db41",
+     "netlist_bytes": 4158294,
+     "netlist_v_sha256": "f96506946d1a642fdb07f4d44a9e7274f3c29631c810711a7c1b1fe0f522ba21"
+    },
+    "gate": {
+     "leds": "00110011",
+     "done_ns": 240000,
+     "crc": "4715ecaf",
+     "words": 384,
+     "bad": 0,
+     "cycles": 5721,
+     "ok": true,
+     "same_as_rtl": true,
+     "probes": {
+      "crc": "~dut.\\u_bist.crc_r",
+      "nchk": "dut.\\u_bist.nchk",
+      "nbad": "dut.\\u_uart.nbad",
+      "cycles": "dut.\\u_bist.cycles"
+     },
+     "seconds": 15.8,
+     "netlist_v_sha256": "f96506946d1a642fdb07f4d44a9e7274f3c29631c810711a7c1b1fe0f522ba21"
+    }
+   }
+  },
+  {
+   "name": "D_self_tuning",
+   "case_id": 4,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.03,
+     "line": "BIST D_self_tuning    PASS crc=07bba631 exp=07bba631 words=40/40 bad=0 first_bad=none cycles=2008 timeout=0",
+     "crc": "07bba631",
+     "cycles": 2008
+    },
+    "board": {
+     "leds": "01000011",
+     "done_ns": 91000,
+     "crc": "07bba631",
+     "words": 40,
+     "bad": 0,
+     "cycles": 2008,
+     "ok": true,
+     "uart_line": "BIST D_self_tuning    PASS crc=07BBA631 exp=07BBA631 n=00000028 bad=00000000 cyc=000007D8",
+     "seconds": 0.76
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 18.6,
+     "cells": {
+      "wires": 2416,
+      "ports": 5,
+      "cells": 3332,
+      "CCU2C": 321,
+      "L6MUX21": 33,
+      "LUT4": 1734,
+      "MULT18X18D": 1,
+      "PFUMX": 237,
+      "TRELLIS_FF": 1006
+     },
+     "warnings": 2,
+     "checkpoint": "hardware/impl/ecp5/netlists/D_self_tuning.json.gz",
+     "checkpoint_sha256": "3b82afd3d2e5b185d88f5741d996331e151e6089ad707c6a50068b93ae06199a",
+     "netlist_json_sha256": "123217a8ec985ec27446ab74e285ba0f8952f481ae93ca26f772c18e68421c67",
+     "netlist_bytes": 3942878,
+     "netlist_v_sha256": "98d5a3cca311995f7df9ab955df60afb5abbdc319c4ae34c18899d12c8781482"
+    },
+    "gate": {
+     "leds": "01000011",
+     "done_ns": 91000,
+     "crc": "07bba631",
+     "words": 40,
+     "bad": 0,
+     "cycles": 2008,
+     "ok": true,
+     "same_as_rtl": true,
+     "probes": {
+      "crc": "~dut.\\u_bist.crc_r",
+      "nchk": "dut.\\u_bist.nchk",
+      "nbad": "dut.\\u_bist.nbad",
+      "cycles": "dut.\\u_bist.cycles"
+     },
+     "seconds": 4.9,
+     "netlist_v_sha256": "98d5a3cca311995f7df9ab955df60afb5abbdc319c4ae34c18899d12c8781482"
+    }
+   }
+  },
+  {
+   "name": "E_line_enhancer",
+   "case_id": 5,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.53,
+     "line": "BIST E_line_enhancer  PASS crc=49710688 exp=49710688 words=144/144 bad=0 first_bad=none cycles=16241 timeout=0",
+     "crc": "49710688",
+     "cycles": 16241
+    },
+    "board": {
+     "leds": "01010011",
+     "done_ns": 660000,
+     "crc": "49710688",
+     "words": 144,
+     "bad": 0,
+     "cycles": 16241,
+     "ok": true,
+     "uart_line": "BIST E_line_enhancer  PASS crc=49710688 exp=49710688 n=00000090 bad=00000000 cyc=00003F71",
+     "seconds": 1.58
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 25.4,
+     "cells": {
+      "wires": 3245,
+      "ports": 5,
+      "cells": 4786,
+      "CCU2C": 375,
+      "L6MUX21": 71,
+      "LUT4": 2412,
+      "MULT18X18D": 1,
+      "PFUMX": 412,
+      "TRELLIS_FF": 1515
+     },
+     "warnings": 2,
+     "checkpoint": "hardware/impl/ecp5/netlists/E_line_enhancer.json.gz",
+     "checkpoint_sha256": "591bf58e4caeff2058a0efe8e3b6f32c84c4205316d247870ed8fe44947f71c8",
+     "netlist_json_sha256": "703c9cfa55b55f5ce7a4304c2d3ff7c61db3eacb189bf3fff286234b8a3980d8",
+     "netlist_bytes": 5351193,
+     "netlist_v_sha256": "c234d11a5554663d5180d594a4ac9038873e72287ab1b99318d242d8813d5173"
+    },
+    "gate": {
+     "leds": "01010011",
+     "done_ns": 660000,
+     "crc": "49710688",
+     "words": 144,
+     "bad": 0,
+     "cycles": 16241,
+     "ok": true,
+     "same_as_rtl": true,
+     "probes": {
+      "crc": "~dut.\\u_bist.crc_r",
+      "nchk": "dut.\\u_bist.nchk",
+      "nbad": "dut.\\u_bist.nbad",
+      "cycles": "dut.\\u_bist.cycles"
+     },
+     "seconds": 68.2,
+     "netlist_v_sha256": "c234d11a5554663d5180d594a4ac9038873e72287ab1b99318d242d8813d5173"
+    }
+   }
+  },
+  {
+   "name": "F_reference",
+   "case_id": 6,
+   "steps": {
+    "rtl": {
+     "ok": true,
+     "seconds": 0.1,
+     "line": "BIST F_reference      PASS crc=4b400b72 exp=4b400b72 words=210/210 bad=0 first_bad=none cycles=1873 timeout=0",
+     "crc": "4b400b72",
+     "cycles": 1873
+    },
+    "board": {
+     "leds": "01100011",
+     "done_ns": 86000,
+     "crc": "4b400b72",
+     "words": 210,
+     "bad": 0,
+     "cycles": 1873,
+     "ok": true,
+     "uart_line": "BIST F_reference      PASS crc=4B400B72 exp=4B400B72 n=000000D2 bad=00000000 cyc=00000751",
+     "seconds": 0.8
+    },
+    "synth": {
+     "ok": true,
+     "seconds": 17.5,
+     "cells": {
+      "wires": 2795,
+      "ports": 5,
+      "cells": 3037,
+      "CCU2C": 372,
+      "L6MUX21": 117,
+      "LUT4": 1695,
+      "MULT18X18D": 1,
+      "PFUMX": 334,
+      "TRELLIS_FF": 518
+     },
+     "warnings": 2,
+     "checkpoint": "hardware/impl/ecp5/netlists/F_reference.json.gz",
+     "checkpoint_sha256": "d50d8b1cbf043da6912466d66ab55b5641aa590b83870605c3bc37d986ea25c6",
+     "netlist_json_sha256": "292686745496db0d7e89d20681033135ac598a42278cdc120742bb7eeaec7b4f",
+     "netlist_bytes": 3826459,
+     "netlist_v_sha256": "b24ec567bc10198c6abf91ecbb0b911d1f93b3d3371804b725eb39f13d9a35f3"
+    },
+    "gate": {
+     "leds": "01100011",
+     "done_ns": 86000,
+     "crc": "4b400b72",
+     "words": 210,
+     "bad": 0,
+     "cycles": 1873,
+     "ok": true,
+     "same_as_rtl": true,
+     "probes": {
+      "crc": "~dut.\\u_bist.crc_r",
+      "nchk": "dut.\\u_bist.nchk",
+      "nbad": "dut.\\u_bist.nbad",
+      "cycles": "dut.\\u_bist.cycles"
+     },
+     "seconds": 9.6,
+     "netlist_v_sha256": "b24ec567bc10198c6abf91ecbb0b911d1f93b3d3371804b725eb39f13d9a35f3"
+    }
+   }
+  }
+ ]
+}

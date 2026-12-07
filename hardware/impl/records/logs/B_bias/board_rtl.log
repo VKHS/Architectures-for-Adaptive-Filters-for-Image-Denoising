@@ -1,0 +1,5 @@
+$ vvp -n build/hardware_impl/B_bias/tb_ulx3s_rtl.vvp +uart
+LED 00100011 (done 1 pass 1 fail 0 case 2) at 24000 ns
+STATUS crc=dea59962 words=56 bad=0 cycles=336
+UART BIST B_bias           PASS crc=DEA59962 exp=DEA59962 n=00000038 bad=00000000 cyc=00000150
+hardware/impl/sim/tb_ulx3s.v:58: $finish called at 7924000000 (1ps)

@@ -1,0 +1,3 @@
+$ g++ -std=c++14 -O2 -Wall -Wextra -Wno-unknown-pragmas hardware/impl/hls/cases/bist_C_periodic.cpp hardware/impl/hls/cases/tb_C_periodic.cpp -o build/hardware_impl/hls/bist_C_periodic_o2
+$ bist_C_periodic_o2
+HLS BIST C_periodic PASS crc=4715ecaf exp=4715ecaf words=384/384 bad=0 first_bad=none

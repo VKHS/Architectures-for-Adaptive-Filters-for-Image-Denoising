@@ -1,0 +1,3 @@
+$ g++ -std=c++14 -O2 -Wall -Wextra -Wno-unknown-pragmas hardware/impl/hls/cases/bist_E_line_enhancer.cpp hardware/impl/hls/cases/tb_E_line_enhancer.cpp -o build/hardware_impl/hls/bist_E_line_enhancer_o2
+$ bist_E_line_enhancer_o2
+HLS BIST E_line_enhancer PASS crc=49710688 exp=49710688 words=144/144 bad=0 first_bad=none

@@ -1,0 +1,3 @@
+$ g++ -std=c++14 -O1 -g -fsanitize=undefined -fno-sanitize-recover=all -Wall -Wextra -Wno-unknown-pragmas hardware/impl/hls/cases/bist_A_notch.cpp hardware/impl/hls/cases/tb_A_notch.cpp -o build/hardware_impl/hls/bist_A_notch_ubsan
+$ bist_A_notch_ubsan
+HLS BIST A_notch PASS crc=3f720093 exp=3f720093 words=104/104 bad=0 first_bad=none

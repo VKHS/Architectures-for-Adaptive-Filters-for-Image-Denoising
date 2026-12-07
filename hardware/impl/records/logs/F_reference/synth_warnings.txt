@@ -1,0 +1,2 @@
+Warning: Replacing memory \history with list of registers. See hardware/rtl/scenario_c_periodic.v:22
+Warnings: 1 unique messages, 1 total

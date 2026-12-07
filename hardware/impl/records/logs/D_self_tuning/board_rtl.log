@@ -1,0 +1,5 @@
+$ vvp -n build/hardware_impl/D_self_tuning/tb_ulx3s_rtl.vvp +uart
+LED 01000011 (done 1 pass 1 fail 0 case 4) at 91000 ns
+STATUS crc=07bba631 words=40 bad=0 cycles=2008
+UART BIST D_self_tuning    PASS crc=07BBA631 exp=07BBA631 n=00000028 bad=00000000 cyc=000007D8
+hardware/impl/sim/tb_ulx3s.v:58: $finish called at 7991000000 (1ps)

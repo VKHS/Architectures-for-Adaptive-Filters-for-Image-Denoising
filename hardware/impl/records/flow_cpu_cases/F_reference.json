@@ -1,0 +1,63 @@
+{
+ "name": "F_reference",
+ "case_id": 6,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.1,
+   "line": "BIST F_reference      PASS crc=4b400b72 exp=4b400b72 words=210/210 bad=0 first_bad=none cycles=1873 timeout=0",
+   "crc": "4b400b72",
+   "cycles": 1873
+  },
+  "board": {
+   "leds": "01100011",
+   "done_ns": 86000,
+   "crc": "4b400b72",
+   "words": 210,
+   "bad": 0,
+   "cycles": 1873,
+   "ok": true,
+   "uart_line": "BIST F_reference      PASS crc=4B400B72 exp=4B400B72 n=000000D2 bad=00000000 cyc=00000751",
+   "seconds": 0.8
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 17.5,
+   "cells": {
+    "wires": 2795,
+    "ports": 5,
+    "cells": 3037,
+    "CCU2C": 372,
+    "L6MUX21": 117,
+    "LUT4": 1695,
+    "MULT18X18D": 1,
+    "PFUMX": 334,
+    "TRELLIS_FF": 518
+   },
+   "warnings": 2,
+   "checkpoint": "hardware/impl/ecp5/netlists/F_reference.json.gz",
+   "checkpoint_sha256": "d50d8b1cbf043da6912466d66ab55b5641aa590b83870605c3bc37d986ea25c6",
+   "netlist_json_sha256": "292686745496db0d7e89d20681033135ac598a42278cdc120742bb7eeaec7b4f",
+   "netlist_bytes": 3826459,
+   "netlist_v_sha256": "b24ec567bc10198c6abf91ecbb0b911d1f93b3d3371804b725eb39f13d9a35f3"
+  },
+  "gate": {
+   "leds": "01100011",
+   "done_ns": 86000,
+   "crc": "4b400b72",
+   "words": 210,
+   "bad": 0,
+   "cycles": 1873,
+   "ok": true,
+   "same_as_rtl": true,
+   "probes": {
+    "crc": "~dut.\\u_bist.crc_r",
+    "nchk": "dut.\\u_bist.nchk",
+    "nbad": "dut.\\u_bist.nbad",
+    "cycles": "dut.\\u_bist.cycles"
+   },
+   "seconds": 9.6,
+   "netlist_v_sha256": "b24ec567bc10198c6abf91ecbb0b911d1f93b3d3371804b725eb39f13d9a35f3"
+  }
+ }
+}

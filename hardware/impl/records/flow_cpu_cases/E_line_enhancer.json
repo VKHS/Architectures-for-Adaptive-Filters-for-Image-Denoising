@@ -1,0 +1,63 @@
+{
+ "name": "E_line_enhancer",
+ "case_id": 5,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.53,
+   "line": "BIST E_line_enhancer  PASS crc=49710688 exp=49710688 words=144/144 bad=0 first_bad=none cycles=16241 timeout=0",
+   "crc": "49710688",
+   "cycles": 16241
+  },
+  "board": {
+   "leds": "01010011",
+   "done_ns": 660000,
+   "crc": "49710688",
+   "words": 144,
+   "bad": 0,
+   "cycles": 16241,
+   "ok": true,
+   "uart_line": "BIST E_line_enhancer  PASS crc=49710688 exp=49710688 n=00000090 bad=00000000 cyc=00003F71",
+   "seconds": 1.58
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 25.4,
+   "cells": {
+    "wires": 3245,
+    "ports": 5,
+    "cells": 4786,
+    "CCU2C": 375,
+    "L6MUX21": 71,
+    "LUT4": 2412,
+    "MULT18X18D": 1,
+    "PFUMX": 412,
+    "TRELLIS_FF": 1515
+   },
+   "warnings": 2,
+   "checkpoint": "hardware/impl/ecp5/netlists/E_line_enhancer.json.gz",
+   "checkpoint_sha256": "591bf58e4caeff2058a0efe8e3b6f32c84c4205316d247870ed8fe44947f71c8",
+   "netlist_json_sha256": "703c9cfa55b55f5ce7a4304c2d3ff7c61db3eacb189bf3fff286234b8a3980d8",
+   "netlist_bytes": 5351193,
+   "netlist_v_sha256": "c234d11a5554663d5180d594a4ac9038873e72287ab1b99318d242d8813d5173"
+  },
+  "gate": {
+   "leds": "01010011",
+   "done_ns": 660000,
+   "crc": "49710688",
+   "words": 144,
+   "bad": 0,
+   "cycles": 16241,
+   "ok": true,
+   "same_as_rtl": true,
+   "probes": {
+    "crc": "~dut.\\u_bist.crc_r",
+    "nchk": "dut.\\u_bist.nchk",
+    "nbad": "dut.\\u_bist.nbad",
+    "cycles": "dut.\\u_bist.cycles"
+   },
+   "seconds": 68.2,
+   "netlist_v_sha256": "c234d11a5554663d5180d594a4ac9038873e72287ab1b99318d242d8813d5173"
+  }
+ }
+}

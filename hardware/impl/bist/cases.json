@@ -1,0 +1,114 @@
+{
+ "description": "BIST designs of the six cores, in the configurations of their testbenches (hardware/tb): the golden transactions of hardware/vectors in on-chip ROM, checked output by output, under back-pressure, and by CRC-32",
+ "generator": "hardware/impl/gen_bist.py",
+ "cases": [
+  {
+   "name": "A_notch",
+   "core": "scenario_a_notch",
+   "vectors": "hardware/vectors/a.txt",
+   "what": "adaptive notch, one harmonic (cos, sin references), mu = 2^-3",
+   "parameters": ".MU_SHIFT(3)",
+   "transactions": 104,
+   "crc_words": 208,
+   "expected_crc32": "3f720093",
+   "references_bits": 32,
+   "files": {
+    "rtl": "hardware/impl/bist/bist_A_notch.v",
+    "hls_case": "hardware/impl/hls/cases/A_notch.h",
+    "hls_design": "hardware/impl/hls/cases/bist_A_notch.cpp",
+    "hls_testbench": "hardware/impl/hls/cases/tb_A_notch.cpp",
+    "versal_macros": "hardware/impl/versal/cases/A_notch.vh"
+   }
+  },
+  {
+   "name": "B_bias",
+   "core": "scenario_b_bias",
+   "vectors": "hardware/vectors/b.txt",
+   "what": "sign-error bias estimator with two-phase row replay, mu = 2^-6",
+   "parameters": ".MU_SHIFT(6)",
+   "transactions": 56,
+   "crc_words": 112,
+   "expected_crc32": "dea59962",
+   "references_bits": 0,
+   "files": {
+    "rtl": "hardware/impl/bist/bist_B_bias.v",
+    "hls_case": "hardware/impl/hls/cases/B_bias.h",
+    "hls_design": "hardware/impl/hls/cases/bist_B_bias.cpp",
+    "hls_testbench": "hardware/impl/hls/cases/tb_B_bias.cpp",
+    "versal_macros": "hardware/impl/versal/cases/B_bias.vh"
+   }
+  },
+  {
+   "name": "C_periodic",
+   "core": "scenario_c_periodic",
+   "vectors": "hardware/vectors/c.txt",
+   "what": "reference-free canceller, 4 taps, delay 2, mu = 2^-3",
+   "parameters": ".TAPS(4),.DELAY(2),.MU_SHIFT(3)",
+   "transactions": 384,
+   "crc_words": 768,
+   "expected_crc32": "4715ecaf",
+   "references_bits": 0,
+   "files": {
+    "rtl": "hardware/impl/bist/bist_C_periodic.v",
+    "hls_case": "hardware/impl/hls/cases/C_periodic.h",
+    "hls_design": "hardware/impl/hls/cases/bist_C_periodic.cpp",
+    "hls_testbench": "hardware/impl/hls/cases/tb_C_periodic.cpp",
+    "versal_macros": "hardware/impl/versal/cases/C_periodic.vh"
+   }
+  },
+  {
+   "name": "D_self_tuning",
+   "core": "scenario_d_self_tuning",
+   "vectors": "hardware/vectors/d.txt",
+   "what": "self-tuning 5 x 5 blind-spot predictor with the gate, 24 taps, mu = 2^-5",
+   "parameters": ".MU_SHIFT(5),.INIT_WEIGHT(16'sd170)",
+   "transactions": 40,
+   "crc_words": 80,
+   "expected_crc32": "07bba631",
+   "references_bits": 400,
+   "files": {
+    "rtl": "hardware/impl/bist/bist_D_self_tuning.v",
+    "hls_case": "hardware/impl/hls/cases/D_self_tuning.h",
+    "hls_design": "hardware/impl/hls/cases/bist_D_self_tuning.cpp",
+    "hls_testbench": "hardware/impl/hls/cases/tb_D_self_tuning.cpp",
+    "versal_macros": "hardware/impl/versal/cases/D_self_tuning.vh"
+   }
+  },
+  {
+   "name": "E_line_enhancer",
+   "core": "scenario_e_line_enhancer",
+   "vectors": "hardware/vectors/e.txt",
+   "what": "9 x 9 line enhancer with a 5 x 5 hole, 56 taps, mu = 2^-5",
+   "parameters": ".R(4),.H(2),.MU_SHIFT(5)",
+   "transactions": 144,
+   "crc_words": 288,
+   "expected_crc32": "49710688",
+   "references_bits": 1296,
+   "files": {
+    "rtl": "hardware/impl/bist/bist_E_line_enhancer.v",
+    "hls_case": "hardware/impl/hls/cases/E_line_enhancer.h",
+    "hls_design": "hardware/impl/hls/cases/bist_E_line_enhancer.cpp",
+    "hls_testbench": "hardware/impl/hls/cases/tb_E_line_enhancer.cpp",
+    "versal_macros": "hardware/impl/versal/cases/E_line_enhancer.vh"
+   }
+  },
+  {
+   "name": "F_reference",
+   "core": "scenario_f_reference",
+   "vectors": "hardware/vectors/f.txt",
+   "what": "reference-sensor canceller, one tap, mu = 2^-3",
+   "parameters": ".MU_SHIFT(3)",
+   "transactions": 210,
+   "crc_words": 420,
+   "expected_crc32": "4b400b72",
+   "references_bits": 16,
+   "files": {
+    "rtl": "hardware/impl/bist/bist_F_reference.v",
+    "hls_case": "hardware/impl/hls/cases/F_reference.h",
+    "hls_design": "hardware/impl/hls/cases/bist_F_reference.cpp",
+    "hls_testbench": "hardware/impl/hls/cases/tb_F_reference.cpp",
+    "versal_macros": "hardware/impl/versal/cases/F_reference.vh"
+   }
+  }
+ ]
+}

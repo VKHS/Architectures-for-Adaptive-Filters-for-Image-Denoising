@@ -1,6 +1,7 @@
 # Architectures for Adaptive Filters for Image Denoising
 
 [![verification](https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/actions/workflows/ci.yml/badge.svg)](https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/actions/workflows/ci.yml)
+[![hardware/](https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/actions/workflows/hardware.yml/badge.svg)](https://github.com/VKHS/Architectures-for-Adaptive-Filters-for-Image-Denoising/actions/workflows/hardware.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0003--4870--2768-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0003-4870-2768)
 
@@ -17,7 +18,9 @@ All three reproduce a bit-accurate model **word for word**: the Verilog on 56 re
 smoke cases and on eighteen application examples (67 configurations, 16.9 million words for HLS and for ONNX).
 **HDF5 bundles** keep, for every scenario, the test vectors, the golden words, the words of every implementation,
 the internal signals of the datapath and the inputs that re-run each example's key configuration from the file alone. Every resource figure is a Yosys count; every image result is computed on
-the models that the implementations match.
+the models that the implementations match. The six **transaction-level cores** that map the algorithms of the
+companion repository one to one, with their testbenches, golden vectors, BIST designs, ECP5 bitstreams and Versal
+RTL and HLS flows, are in [`hardware/`](hardware/README.md).
 
 <p align="center"><img src="figures/examples/overview.png" width="100%"></p>
 <p align="center"><sub>The first example of every scenario, corrupted (top) and restored by the bit-accurate model of the hardware (bottom); the Verilog and HLS C++ tops produce the same words. Three examples per scenario are in the chapters.</sub></p>
@@ -41,7 +44,7 @@ Every folder has its own guide: [`rtl/`](rtl/README.md) · [`hls/`](hls/README.m
 [`h5/`](h5/README.md) · [`tb/`](tb/README.md) ·
 [`sim/`](sim/README.md) · [`smoke/`](smoke/README.md) · [`syn/`](syn/README.md) · [`afarch/`](afarch/README.md) ·
 [`experiments/`](experiments/README.md) · [`figures/`](figures/README.md) · [`results/`](results/README.md) ·
-[`docs/`](docs/README.md) · [`data/`](data/README.md).
+[`docs/`](docs/README.md) · [`data/`](data/README.md) · [`hardware/`](hardware/README.md).
 
 ## The six scenarios, from algorithm to hardware
 
@@ -270,6 +273,10 @@ docs/                   the chapters
 results/                csv and json outputs of every script
 figures/                algorithms/, examples/, diagrams/, results/, onnx/, h5/
 data/                   test images (CC0 / public domain)
+hardware/               the six transaction-level cores (one serial LMS engine) of the companion repository
+  rtl/, tb/, vectors/   Verilog-2005 cores and front-end blocks, their testbenches, the golden transactions
+  model/, docs/         the integer golden model, a page per core, integration and verification notes
+  impl/                 BIST designs, ECP5 checkpoints and bitstreams, Versal RTL and HLS flows, records
 scripts/run_all.sh      regenerates every result and figure
 ```
 
@@ -292,6 +299,8 @@ python experiments/engine_timing.py           # the engines' timing and update d
 python experiments/algorithms.py              # the algorithm figures of the six chapters
 python syn/synth_engines.py                   # Yosys cell counts of the engines
 bash scripts/run_all.sh                       # everything, in order
+bash hardware/run_smoke.sh                    # hardware/: the six transaction-level cores, their testbenches
+python hardware/impl/flow_cpu.py              # hardware/: BIST designs, board top, ECP5 checkpoints, gate level
 
 # with Vitis HLS installed (source its settings64.sh first)
 python smoke/smoke.py --only hls --ap-types $XILINX_HLS/include

@@ -1,0 +1,1 @@
+$ iverilog -g2012 -Wall -Wno-timescale -I build/versal_wrappers/D_self_tuning -s tb_versal_axil -DWRAPPER=versal_bist_hls -o build/versal_wrappers/D_self_tuning/hls.vvp hardware/impl/versal/hls/versal_bist_hls.v hardware/impl/sim/mock_bist_hls_top.v hardware/impl/versal/common/axil_status.v hardware/impl/sim/tb_versal_axil.v

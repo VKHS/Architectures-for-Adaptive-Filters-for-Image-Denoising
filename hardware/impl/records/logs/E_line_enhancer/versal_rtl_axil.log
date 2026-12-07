@@ -1,0 +1,4 @@
+$ vvp -n build/versal_wrappers/E_line_enhancer/rtl.vvp
+AXI run 0: ID=42495354 VERSION=00010000 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=49710688 EXP_CRC=49710688 NCHK=144 EXP_N=144 NBAD=0 FIRST_BAD=ffffffff CYCLES=16241 CLK_MHZ=100 NAME=E_line_enhancer 
+AXI run 1: ID=42495354 VERSION=00010000 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=49710688 EXP_CRC=49710688 NCHK=144 EXP_N=144 NBAD=0 FIRST_BAD=ffffffff CYCLES=16241 CLK_MHZ=100 NAME=E_line_enhancer 
+hardware/impl/sim/tb_versal_axil.v:80: $finish called at 325925000 (1ps)

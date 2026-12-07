@@ -1,0 +1,53 @@
+name: "hardware/: transaction-level cores"
+on:
+  push:
+    paths:
+      - 'hardware/**'
+      - '.github/workflows/hardware.yml'
+  pull_request:
+    paths:
+      - 'hardware/**'
+      - '.github/workflows/hardware.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rtl:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [a, b, c, d, e, f, frontends, window, gaussian]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Run bit-exact smoke
+        run: bash hardware/run_smoke.sh ${{ matrix.case }}
+  synthesis:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Yosys
+        run: sudo apt-get update && sudo apt-get install -y yosys
+      - name: Check all six default tops
+        run: bash hardware/run_synth.sh
+  bist:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: BIST designs at RTL (hardware/impl/bist)
+        run: |
+          for f in hardware/impl/bist/bist_*.v; do
+            c=$(basename "$f" .v)
+            iverilog -g2012 -Wall -Wno-timescale -s tb_bist -DBIST="$c" -o "$RUNNER_TEMP/$c" hardware/rtl/*.v "$f" \
+              hardware/impl/sim/tb_bist.v
+            vvp -n "$RUNNER_TEMP/$c" | tee "$RUNNER_TEMP/$c.log"
+            grep -q " PASS " "$RUNNER_TEMP/$c.log"
+          done
+      - name: HLS C simulation (g++ -O2, and with the undefined-behaviour sanitizer)
+        run: python3 hardware/impl/hls/run_csim.py
+      - name: Versal wrappers over AXI4-Lite (Icarus Verilog)
+        run: python3 hardware/impl/versal/check_wrappers.py

@@ -1,0 +1,4 @@
+$ vvp -n build/versal_wrappers/A_notch/rtl.vvp
+AXI run 0: ID=42495354 VERSION=00010000 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=3f720093 EXP_CRC=3f720093 NCHK=104 EXP_N=104 NBAD=0 FIRST_BAD=ffffffff CYCLES=1128 CLK_MHZ=100 NAME=A_notch         
+AXI run 1: ID=42495354 VERSION=00010000 STATUS=00000003 (done 1 pass 1 timeout 0) CRC=3f720093 EXP_CRC=3f720093 NCHK=104 EXP_N=104 NBAD=0 FIRST_BAD=ffffffff CYCLES=1128 CLK_MHZ=100 NAME=A_notch         
+hardware/impl/sim/tb_versal_axil.v:80: $finish called at 23645000 (1ps)

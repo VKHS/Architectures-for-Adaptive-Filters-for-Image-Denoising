@@ -1,0 +1,3 @@
+$ vvp -n build/hardware_impl/A_notch/tb_bist.vvp
+BIST A_notch          PASS crc=3f720093 exp=3f720093 words=104/104 bad=0 first_bad=none cycles=1128 timeout=0
+hardware/impl/sim/tb_bist.v:43: $finish called at 11415000 (1ps)

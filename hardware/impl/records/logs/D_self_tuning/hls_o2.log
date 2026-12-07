@@ -1,0 +1,3 @@
+$ g++ -std=c++14 -O2 -Wall -Wextra -Wno-unknown-pragmas hardware/impl/hls/cases/bist_D_self_tuning.cpp hardware/impl/hls/cases/tb_D_self_tuning.cpp -o build/hardware_impl/hls/bist_D_self_tuning_o2
+$ bist_D_self_tuning_o2
+HLS BIST D_self_tuning PASS crc=07bba631 exp=07bba631 words=40/40 bad=0 first_bad=none

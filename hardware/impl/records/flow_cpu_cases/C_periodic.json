@@ -1,0 +1,63 @@
+{
+ "name": "C_periodic",
+ "case_id": 3,
+ "steps": {
+  "rtl": {
+   "ok": true,
+   "seconds": 0.13,
+   "line": "BIST C_periodic       PASS crc=4715ecaf exp=4715ecaf words=384/384 bad=0 first_bad=none cycles=5721 timeout=0",
+   "crc": "4715ecaf",
+   "cycles": 5721
+  },
+  "board": {
+   "leds": "00110011",
+   "done_ns": 240000,
+   "crc": "4715ecaf",
+   "words": 384,
+   "bad": 0,
+   "cycles": 5721,
+   "ok": true,
+   "uart_line": "BIST C_periodic       PASS crc=4715ECAF exp=4715ECAF n=00000180 bad=00000000 cyc=00001659",
+   "seconds": 0.91
+  },
+  "synth": {
+   "ok": true,
+   "seconds": 29.9,
+   "cells": {
+    "wires": 3087,
+    "ports": 5,
+    "cells": 3332,
+    "CCU2C": 415,
+    "L6MUX21": 119,
+    "LUT4": 1828,
+    "MULT18X18D": 1,
+    "PFUMX": 354,
+    "TRELLIS_FF": 615
+   },
+   "warnings": 3,
+   "checkpoint": "hardware/impl/ecp5/netlists/C_periodic.json.gz",
+   "checkpoint_sha256": "b4d2530ab892eb2f847dd9c7337ca79683877ce3df6d3cc2500d3f2c381e6f9b",
+   "netlist_json_sha256": "cd21ca02d3877ee321902877132434832b026a85a12370af07d7329040d8db41",
+   "netlist_bytes": 4158294,
+   "netlist_v_sha256": "f96506946d1a642fdb07f4d44a9e7274f3c29631c810711a7c1b1fe0f522ba21"
+  },
+  "gate": {
+   "leds": "00110011",
+   "done_ns": 240000,
+   "crc": "4715ecaf",
+   "words": 384,
+   "bad": 0,
+   "cycles": 5721,
+   "ok": true,
+   "same_as_rtl": true,
+   "probes": {
+    "crc": "~dut.\\u_bist.crc_r",
+    "nchk": "dut.\\u_bist.nchk",
+    "nbad": "dut.\\u_uart.nbad",
+    "cycles": "dut.\\u_bist.cycles"
+   },
+   "seconds": 15.8,
+   "netlist_v_sha256": "f96506946d1a642fdb07f4d44a9e7274f3c29631c810711a7c1b1fe0f522ba21"
+  }
+ }
+}

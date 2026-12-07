@@ -1,0 +1,5 @@
+$ vvp -n build/hardware_impl/C_periodic/tb_ulx3s_rtl.vvp +uart
+LED 00110011 (done 1 pass 1 fail 0 case 3) at 240000 ns
+STATUS crc=4715ecaf words=384 bad=0 cycles=5721
+UART BIST C_periodic       PASS crc=4715ECAF exp=4715ECAF n=00000180 bad=00000000 cyc=00001659
+hardware/impl/sim/tb_ulx3s.v:58: $finish called at 8140000000 (1ps)

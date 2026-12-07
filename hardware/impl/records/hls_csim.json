@@ -1,0 +1,131 @@
+{
+ "description": "C simulation of the HLS BIST designs (hardware/impl/hls/bist_hls.cpp with the cores of hardware/impl/hls/cores.h): every output of every golden transaction and the CRC-32 against the expected words of hardware/vectors; o2 = optimized build, ubsan = undefined-behaviour sanitizer, any finding fails the run",
+ "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+ "modes": {
+  "o2": "-O2",
+  "ubsan": "-O1 -g -fsanitize=undefined -fno-sanitize-recover=all"
+ },
+ "all_pass": true,
+ "cases": [
+  {
+   "name": "A_notch",
+   "expected_crc32": "3f720093",
+   "transactions": 104,
+   "o2": {
+    "ok": true,
+    "line": "HLS BIST A_notch PASS crc=3f720093 exp=3f720093 words=104/104 bad=0 first_bad=none",
+    "crc": "3f720093",
+    "compile_seconds": 0.5,
+    "run_seconds": 0.006
+   },
+   "ubsan": {
+    "ok": true,
+    "line": "HLS BIST A_notch PASS crc=3f720093 exp=3f720093 words=104/104 bad=0 first_bad=none",
+    "crc": "3f720093",
+    "compile_seconds": 0.4,
+    "run_seconds": 0.009
+   },
+   "ok": true
+  },
+  {
+   "name": "B_bias",
+   "expected_crc32": "dea59962",
+   "transactions": 56,
+   "o2": {
+    "ok": true,
+    "line": "HLS BIST B_bias PASS crc=dea59962 exp=dea59962 words=56/56 bad=0 first_bad=none",
+    "crc": "dea59962",
+    "compile_seconds": 0.2,
+    "run_seconds": 0.005
+   },
+   "ubsan": {
+    "ok": true,
+    "line": "HLS BIST B_bias PASS crc=dea59962 exp=dea59962 words=56/56 bad=0 first_bad=none",
+    "crc": "dea59962",
+    "compile_seconds": 0.2,
+    "run_seconds": 0.002
+   },
+   "ok": true
+  },
+  {
+   "name": "C_periodic",
+   "expected_crc32": "4715ecaf",
+   "transactions": 384,
+   "o2": {
+    "ok": true,
+    "line": "HLS BIST C_periodic PASS crc=4715ecaf exp=4715ecaf words=384/384 bad=0 first_bad=none",
+    "crc": "4715ecaf",
+    "compile_seconds": 0.2,
+    "run_seconds": 0.001
+   },
+   "ubsan": {
+    "ok": true,
+    "line": "HLS BIST C_periodic PASS crc=4715ecaf exp=4715ecaf words=384/384 bad=0 first_bad=none",
+    "crc": "4715ecaf",
+    "compile_seconds": 0.1,
+    "run_seconds": 0.002
+   },
+   "ok": true
+  },
+  {
+   "name": "D_self_tuning",
+   "expected_crc32": "07bba631",
+   "transactions": 40,
+   "o2": {
+    "ok": true,
+    "line": "HLS BIST D_self_tuning PASS crc=07bba631 exp=07bba631 words=40/40 bad=0 first_bad=none",
+    "crc": "07bba631",
+    "compile_seconds": 0.2,
+    "run_seconds": 0.005
+   },
+   "ubsan": {
+    "ok": true,
+    "line": "HLS BIST D_self_tuning PASS crc=07bba631 exp=07bba631 words=40/40 bad=0 first_bad=none",
+    "crc": "07bba631",
+    "compile_seconds": 0.4,
+    "run_seconds": 0.005
+   },
+   "ok": true
+  },
+  {
+   "name": "E_line_enhancer",
+   "expected_crc32": "49710688",
+   "transactions": 144,
+   "o2": {
+    "ok": true,
+    "line": "HLS BIST E_line_enhancer PASS crc=49710688 exp=49710688 words=144/144 bad=0 first_bad=none",
+    "crc": "49710688",
+    "compile_seconds": 0.2,
+    "run_seconds": 0.004
+   },
+   "ubsan": {
+    "ok": true,
+    "line": "HLS BIST E_line_enhancer PASS crc=49710688 exp=49710688 words=144/144 bad=0 first_bad=none",
+    "crc": "49710688",
+    "compile_seconds": 0.3,
+    "run_seconds": 0.008
+   },
+   "ok": true
+  },
+  {
+   "name": "F_reference",
+   "expected_crc32": "4b400b72",
+   "transactions": 210,
+   "o2": {
+    "ok": true,
+    "line": "HLS BIST F_reference PASS crc=4b400b72 exp=4b400b72 words=210/210 bad=0 first_bad=none",
+    "crc": "4b400b72",
+    "compile_seconds": 0.2,
+    "run_seconds": 0.009
+   },
+   "ubsan": {
+    "ok": true,
+    "line": "HLS BIST F_reference PASS crc=4b400b72 exp=4b400b72 words=210/210 bad=0 first_bad=none",
+    "crc": "4b400b72",
+    "compile_seconds": 0.3,
+    "run_seconds": 0.003
+   },
+   "ok": true
+  }
+ ]
+}
