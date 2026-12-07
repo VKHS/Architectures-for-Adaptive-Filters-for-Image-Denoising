@@ -1,0 +1,1 @@
+$ iverilog -g2005 -Wno-timescale -Wno-implicit-dimensions -Wno-portbind -DGATE -I <tools>/share/yosys/ecp5 -I build/impl/E_da -s tb_ulx3s -o build/impl/E_da/tb_ulx3s_gate.vvp build/impl/E_da/netlist.v <tools>/share/yosys/ecp5/cells_sim.v impl/sim/ecp5_mult18x18d_sim.v impl/sim/tb_ulx3s.v

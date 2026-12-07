@@ -1,0 +1,4 @@
+$ vvp -n build/impl/E_da/tb_ulx3s_gate.vvp +maxms=60
+LED 11100011 (done 1 pass 1 fail 0 case 14) at 1499000 ns
+STATUS crc=488deb4c words=768 bad=0 cycles=37201
+impl/sim/tb_ulx3s.v:58: $finish called at 1499000000 (1ps)

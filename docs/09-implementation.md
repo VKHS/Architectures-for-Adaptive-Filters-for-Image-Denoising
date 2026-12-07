@@ -174,9 +174,9 @@ undefined-behaviour sanitizer; and the same Versal block design. Its records and
 
 ## 9.6 What this does and does not show
 
-- Every BIST design passes at RTL and on the board top, with the status line its UART sends. The synthesized
-  netlists give, at gate level, the LEDs, the CRC, the word count and the clock cycle of `done` of the RTL run;
-  [`impl/RESULTS.md`](../impl/RESULTS.md) lists these runs case by case.
+- Every BIST design passes at RTL and on the board top, with the status line its UART sends, and its synthesized
+  netlist gives, at gate level, the LEDs, the CRC, the word count and the clock cycle of `done` of the RTL run;
+  [`impl/RESULTS.md`](../impl/RESULTS.md) lists the runs case by case.
 - Every checkpoint is placed, routed and packed into a bitstream by the workflow, which checks the round trip of
   the bitstream and that the checkpoint placed is the checkpoint simulated; the manifest gives the timing of each
   against the 25 MHz clock of the board.
