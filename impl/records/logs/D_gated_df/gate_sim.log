@@ -1,4 +1,4 @@
 $ vvp -n build/impl/D_gated_df/tb_ulx3s_gate.vvp +maxms=60
 LED 10100011 (done 1 pass 1 fail 0 case 10) at 133000 ns
 STATUS crc=c5110417 words=768 bad=0 cycles=3049
-impl/sim/tb_ulx3s.v:60: $finish called at 133000000 (1ps)
+impl/sim/tb_ulx3s.v:58: $finish called at 133000000 (1ps)

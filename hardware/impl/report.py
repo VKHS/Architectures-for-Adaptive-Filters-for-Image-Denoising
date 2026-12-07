@@ -72,9 +72,9 @@ def main():
                      f"`{sy.get('checkpoint_sha256', '')[:16]}`"])
     md += ["## 1. The BIST designs: RTL, board top, synthesis checkpoint, gate level", "",
            "RTL and gate level in Icarus Verilog; synthesis Yosys `synth_ecp5 -nobram` of the board top "
-           "(BIST design, UART, LEDs). *gate = RTL*: the synthesized netlist with the ECP5 cell models gives the "
-           "LEDs, the CRC, the transaction count and the clock cycle of done of the RTL run. Logs: "
-           "[`records/logs/<case>/`](records/logs/).", "",
+           "(BIST design, UART, LEDs). *gate = RTL*: the netlist written from the checkpoint, with the ECP5 "
+           "cell models, gives the LEDs, the CRC, the transaction count and the clock cycle of done of the RTL "
+           "run. Logs: [`records/logs/<case>/`](records/logs/).", "",
            table(["case", "configuration (hardware/tb)", "transactions", "expected CRC-32", "cycles", "RTL pass",
                   "board + UART", "LUT4", "FF", "CCU2C", "MULT18X18D", "LUT RAM", "gate = RTL",
                   "checkpoint SHA-256"], rows), ""]
@@ -124,8 +124,8 @@ def main():
         md += ["## 4. ECP5 place and route, bitstreams (GitHub Actions)", "",
                "nextpnr-ecp5 (LFE5U-85F, CABGA381, speed 6, the 25 MHz clock of the board) and ecppack on the "
                "synthesis checkpoints of section 1; the bitstreams are in [`ecp5/bitstreams/`](ecp5/bitstreams/). "
-               "*round trip*: ecpunpack and ecppack give the same bitstream back; *checkpoint*: the netlist placed "
-               "is the netlist simulated at gate level (the same SHA-256).", "",
+               "*round trip*: ecpunpack and ecppack give the same bitstream back; *checkpoint*: the checkpoint "
+               "placed is the checkpoint whose netlist was simulated at gate level (the same SHA-256).", "",
                table(["case", "Fmax (MHz)", "constraint (MHz)", "met", "logic cells (TRELLIS_COMB)", "FF",
                       "MULT18X18D", "bitstream bytes", "bitstream SHA-256", "round trip", "checkpoint"], rows), ""]
     v = [(k, load(REC / f"versal_{k}.json")) for k in ("rtl", "hls")]

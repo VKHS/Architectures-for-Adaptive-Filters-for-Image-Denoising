@@ -22,7 +22,7 @@
   },
   "synth": {
    "ok": true,
-   "seconds": 29.9,
+   "seconds": 19.9,
    "cells": {
     "wires": 3087,
     "ports": 5,
@@ -39,7 +39,8 @@
    "checkpoint_sha256": "b4d2530ab892eb2f847dd9c7337ca79683877ce3df6d3cc2500d3f2c381e6f9b",
    "netlist_json_sha256": "cd21ca02d3877ee321902877132434832b026a85a12370af07d7329040d8db41",
    "netlist_bytes": 4158294,
-   "netlist_v_sha256": "f96506946d1a642fdb07f4d44a9e7274f3c29631c810711a7c1b1fe0f522ba21"
+   "netlist_v_sha256": "e9f657ad656aecdafda4a1d6167697dac11dae4beb75e2136dcd1c1efe3881c8",
+   "netlist_v": "read_json <checkpoint>; splitnets s:33:1048576; write_verilog -noattr netlist.v"
   },
   "gate": {
    "leds": "00110011",
@@ -56,8 +57,8 @@
     "nbad": "dut.\\u_uart.nbad",
     "cycles": "dut.\\u_bist.cycles"
    },
-   "seconds": 15.8,
-   "netlist_v_sha256": "f96506946d1a642fdb07f4d44a9e7274f3c29631c810711a7c1b1fe0f522ba21"
+   "seconds": 14.0,
+   "netlist_v_sha256": "e9f657ad656aecdafda4a1d6167697dac11dae4beb75e2136dcd1c1efe3881c8"
   }
  }
 }

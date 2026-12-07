@@ -83,10 +83,14 @@ python impl/report.py                    # impl/RESULTS.md
    [`impl/ecp5/netlists/<case>.json.gz`](../impl/ecp5/netlists), and its SHA-256 is recorded. The ROMs and RAMs
    stay out of block RAM, so every cell of the netlist has a simulation model, and the source attributes are
    removed, so the checkpoint is the same file on every machine.
-4. **Gate level.** The netlist of step 3 with the ECP5 cell models of Yosys and
+4. **Gate level.** The Verilog netlist written from the checkpoint of step 3 (Yosys `read_json`,
+   `write_verilog`), with the ECP5 cell models of Yosys and
    [`impl/sim/ecp5_mult18x18d_sim.v`](../impl/sim/ecp5_mult18x18d_sim.v) (the 18 × 18 multiplier, which Yosys
-   ships without a model) runs in the board testbench and must give the LEDs, the CRC, the word count and the clock
-   cycle of `done` of step 2. The record keeps the SHA-256 of the simulated netlist next to that of the checkpoint.
+   ships without a model), runs in the board testbench and must give the LEDs, the CRC, the word count and the clock
+   cycle of `done` of step 2. The nets wider than 32 bits are split into single bits (`splitnets`): Icarus Verilog
+   keeps a net with one driver per bit as one vector and passes the whole vector on at every bit change, which
+   made the 1920-bit adder-tree input of E_rowblock cost seconds per clock cycle. The record keeps the SHA-256 of
+   the simulated netlist next to that of the checkpoint.
 5. **Place and route** (GitHub Actions). `nextpnr-ecp5 --85k --package CABGA381 --speed 6` with the 25 MHz clock of
    [`impl/ecp5/ulx3s_v20.lpf`](../impl/ecp5/ulx3s_v20.lpf) as the constraint; the routed design (`<case>.config`,
    the route checkpoint) and the report.
@@ -174,9 +178,9 @@ undefined-behaviour sanitizer; and the same Versal block design. Its records and
 
 ## 9.6 What this does and does not show
 
-- Every BIST design passes at RTL and on the board top, with the status line its UART sends, and its synthesized
-  netlist gives, at gate level, the LEDs, the CRC, the word count and the clock cycle of `done` of the RTL run;
-  [`impl/RESULTS.md`](../impl/RESULTS.md) lists the runs case by case.
+- Every BIST design passes at RTL and on the board top, with the status line its UART sends, and the netlist of
+  its synthesis checkpoint gives, at gate level, the LEDs, the CRC, the word count and the clock cycle of `done`
+  of the RTL run; [`impl/RESULTS.md`](../impl/RESULTS.md) lists the runs case by case.
 - Every checkpoint is placed, routed and packed into a bitstream by the workflow, which checks the round trip of
   the bitstream and that the checkpoint placed is the checkpoint simulated; the manifest gives the timing of each
   against the 25 MHz clock of the board.

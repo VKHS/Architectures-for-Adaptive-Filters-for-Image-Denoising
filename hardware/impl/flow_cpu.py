@@ -11,9 +11,9 @@ Per case, in order (each step must pass before the next one runs):
   2. board   the ULX3S board top at RTL (hardware/impl/sim/tb_ulx3s.v): the LEDs and the BIST registers when the
              test ends, and the status line its UART sends
   3. synth   Yosys synth_ecp5 -nobram of the board top: the synthesis checkpoint (JSON netlist, gzip) that the
-             place-and-route of the ECP5 bitstream starts from (hardware/impl/ecp5/netlists/<case>.json.gz), and
-             the cell statistics
-  4. gate    the synthesized netlist with the ECP5 cell models (Yosys cells_sim.v,
+             place-and-route of the ECP5 bitstream starts from (hardware/impl/ecp5/netlists/<case>.json.gz),
+             the cell statistics, and the Verilog netlist written from that checkpoint (NETLIST_V)
+  4. gate    the Verilog netlist of step 3 with the ECP5 cell models (Yosys cells_sim.v,
              hardware/impl/sim/ecp5_mult18x18d_sim.v) in the same board testbench: the LEDs and the BIST registers
              when the test ends, which must equal those of step 2 down to the clock cycle (the UART line is not
              awaited: at gate level its 200 000 cycles would take hours)
@@ -44,6 +44,10 @@ NETS = IMPL / "ecp5" / "netlists"
 # AF_TOOLS: the folder of iverilog, vvp and yosys when they are not on PATH (e.g. <oss-cad-suite>/bin)
 TOOLS = Path(os.environ["AF_TOOLS"]) if os.environ.get("AF_TOOLS") else None
 IV_FLAGS = ["-g2012", "-Wall", "-Wno-timescale"]
+# Step 3 writes the Verilog netlist that step 4 simulates from the checkpoint, with the nets wider than the 32-bit
+# BIST registers split into single bits: Icarus Verilog keeps a net that has a driver per bit as one vector and
+# passes all of it on at every bit change, so a wide adder-tree input made the simulation cost seconds per cycle.
+NETLIST_V = "read_json {js}; splitnets s:33:1048576; write_verilog -noattr {vn}"
 
 
 def env():
@@ -109,7 +113,8 @@ def parse_board(text, case, uart=False):
 def gate_nets(netlist, out):
     """gate_nets.vh: the board testbench's probes of the BIST registers under the names Yosys kept in the netlist
     (a net with several names keeps one of them: the register's own, or the name of the UART input it drives)."""
-    names = set(re.findall(r"^\s*wire\s+(?:\[\d+:\d+\]\s+)?(\\\S+|\w+)\s*;", netlist.read_text(), re.M))
+    decl = r"^\s*wire\s+(?:signed\s+)?(?:\[\d+:\d+\]\s+)?(\\\S+|\w+)\s*;"
+    names = set(re.findall(decl, netlist.read_text(), re.M))
     lines = ["// Written by flow_cpu.py: the BIST registers under the names Yosys kept in this netlist"]
     for sig, cands in (("crc", (("\\u_bist.crc_r", "~"), ("\\u_bist.crc", ""), ("\\u_uart.crc", ""), ("crc", ""))),
                        ("nchk", (("\\u_bist.nchk", ""), ("\\u_uart.nchk", ""), ("nchk", ""))),
@@ -184,7 +189,7 @@ def _synth(name, cid, bist, board, work, logs):
     script = (f"read_verilog -DBIST=bist_{name} -DCASE_ID={cid} {' '.join(rtl_sources())} {bist} "
               f"{' '.join(board)}; hierarchy -check -top ulx3s_bist; synth_ecp5 -top ulx3s_bist -nobram; "
               f"setattr -unset src =*; setattr -mod -unset src =*; opt_clean -purge; "
-              f"tee -o {stat} stat; write_json {js}; write_verilog -noattr {vn}")
+              f"tee -o {stat} stat; write_json {js}; design -reset; " + NETLIST_V.format(js=js, vn=vn))
     r, t = run(["yosys", "-q", "-l", str(work / "yosys.log"), "-p", script], logs / "synth.log")
     if r.returncode or not js.exists():
         return dict(ok=False, error=r.stderr[-1000:])
@@ -201,7 +206,8 @@ def _synth(name, cid, bist, board, work, logs):
     (logs / "synth_warnings.txt").write_text(clean("\n".join(warns) + ("\n" if warns else "")))
     return dict(ok=True, seconds=round(t, 1), cells=cells, warnings=len(warns), checkpoint=str(gz.relative_to(REPO)),
                 checkpoint_sha256=sha256(gz), netlist_json_sha256=sha256(js), netlist_bytes=js.stat().st_size,
-                netlist_v_sha256=sha256(vn))
+                netlist_v_sha256=sha256(vn),
+                netlist_v=NETLIST_V.format(js="<checkpoint>", vn="netlist.v"))
 
 
 def _gate(case, work, logs, board_step):
