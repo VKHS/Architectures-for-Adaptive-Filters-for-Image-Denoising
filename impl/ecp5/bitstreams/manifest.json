@@ -635,7 +635,7 @@
    "routed_config_sha256": "56bc1857d3939058ac3976d8b917444e32925d7642c6c40f47e63a6b876261e0",
    "checkpoint": "impl/ecp5/netlists/E_systolic.json.gz",
    "checkpoint_sha256": "a1a3ca6dfd002c04383fc5bfd8800def948954279ddb49836483b0d8a3df3443",
-   "checkpoint_sha256_at_synthesis": null,
+   "checkpoint_sha256_at_synthesis": "a1a3ca6dfd002c04383fc5bfd8800def948954279ddb49836483b0d8a3df3443",
    "roundtrip_identical": true,
    "fmax": {
     "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
@@ -693,7 +693,7 @@
    "routed_config_sha256": "2a397826a8aa51c39ffc810cdf6073359cff5e4dcd9261d445ac2c6bad34bbfd",
    "checkpoint": "impl/ecp5/netlists/E_rowblock.json.gz",
    "checkpoint_sha256": "eb41e0ff62bd3a06eb04417b228adaaefcabf363631fa3578ba904cb3e418dba",
-   "checkpoint_sha256_at_synthesis": null,
+   "checkpoint_sha256_at_synthesis": "eb41e0ff62bd3a06eb04417b228adaaefcabf363631fa3578ba904cb3e418dba",
    "roundtrip_identical": true,
    "fmax": {
     "$glbnet$clk_25mhz$TRELLIS_IO_IN": {
