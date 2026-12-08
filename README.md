@@ -64,20 +64,29 @@ eighteen examples are tabulated in [6.1](docs/06-results.md#61-application-examp
 
 Every scenario chapter explains its algorithm with a derivation and a figure computed on the models:
 
-<table>
-<tr>
-<td width="50%"><a href="docs/scenarios/A.md#2-the-algorithm"><img src="figures/algorithms/algorithm_A.png"></a><br><sub><b>A</b>: the closed loop is a notch at each frequency; an adaptation delay leaves its poles in place; the weights learn the amplitudes; a lattice notch finds an unknown frequency.</sub></td>
-<td width="50%"><a href="docs/scenarios/B.md#2-the-algorithm"><img src="figures/algorithms/algorithm_B.png"></a><br><sub><b>B</b>: LMS on the constant 1 is a first-order high-pass; the sign-error update follows the median at a fixed slew rate; the gate skips objects and locks out on steps.</sub></td>
-</tr>
-<tr>
-<td><a href="docs/scenarios/C.md#2-the-algorithm"><img src="figures/algorithms/algorithm_C.png"></a><br><sub><b>C</b>: the two-band split; why the reference is delayed by 8 pixels; the predictor's notch follows a drifting frequency; what the reflected start of a row leaves.</sub></td>
-<td><a href="docs/scenarios/D.md#2-the-algorithm"><img src="figures/algorithms/algorithm_D.png"></a><br><sub><b>D</b>: the learned blind-spot kernel; learning from zero weights in the three engine classes; the robust gate at work; detections and false alarms.</sub></td>
-</tr>
-<tr>
-<td><a href="docs/scenarios/E.md#2-the-algorithm"><img src="figures/algorithms/algorithm_E.png"></a><br><sub><b>E</b>: the line enhancer against its exact Wiener bound for 8 to 120 taps; a learned kernel and its pass bands; why the blind spot must cover the noise correlation.</sub></td>
-<td><a href="docs/scenarios/F.md#2-the-algorithm"><img src="figures/algorithms/algorithm_F.png"></a><br><sub><b>F</b>: the two references; the weights converging on a dark frame and online; the residual banding at $\sigma_{OB}/\sqrt N$; the row offsets before and after.</sub></td>
-</tr>
-</table>
+<p align="center"><a href="docs/scenarios/A.md#2-the-algorithm"><img src="figures/algorithms/algorithm_A.png" width="100%"></a></p>
+
+<sub><b>A</b>: the closed loop is a notch at each frequency; an adaptation delay leaves its poles in place; the weights learn the amplitudes; a lattice notch finds an unknown frequency.</sub>
+
+<p align="center"><a href="docs/scenarios/B.md#2-the-algorithm"><img src="figures/algorithms/algorithm_B.png" width="100%"></a></p>
+
+<sub><b>B</b>: LMS on the constant 1 is a first-order high-pass; the sign-error update follows the median at a fixed slew rate; the gate skips objects and locks out on steps.</sub>
+
+<p align="center"><a href="docs/scenarios/C.md#2-the-algorithm"><img src="figures/algorithms/algorithm_C.png" width="100%"></a></p>
+
+<sub><b>C</b>: the two-band split; why the reference is delayed by 8 pixels; the predictor's notch follows a drifting frequency; what the reflected start of a row leaves.</sub>
+
+<p align="center"><a href="docs/scenarios/D.md#2-the-algorithm"><img src="figures/algorithms/algorithm_D.png" width="100%"></a></p>
+
+<sub><b>D</b>: the learned blind-spot kernel; learning from zero weights in the three engine classes; the robust gate at work; detections and false alarms.</sub>
+
+<p align="center"><a href="docs/scenarios/E.md#2-the-algorithm"><img src="figures/algorithms/algorithm_E.png" width="100%"></a></p>
+
+<sub><b>E</b>: the line enhancer against its exact Wiener bound for 8 to 120 taps; a learned kernel and its pass bands; why the blind spot must cover the noise correlation.</sub>
+
+<p align="center"><a href="docs/scenarios/F.md#2-the-algorithm"><img src="figures/algorithms/algorithm_F.png" width="100%"></a></p>
+
+<sub><b>F</b>: the two references; the weights converging on a dark frame and online; the residual banding at $\sigma_{OB}/\sqrt N$; the row offsets before and after.</sub>
 
 ## Inside the six datapaths
 
@@ -86,20 +95,29 @@ numbered probe points, the frames at the probes, one row of every signal, and th
 scenario. Every signal is an output of the scenario's ONNX model, equal word for word to the RTL and the HLS C++, read
 from the scenario's HDF5 bundle ([`experiments/datapath_tours.py`](experiments/datapath_tours.py)).
 
-<table>
-<tr>
-<td width="50%"><a href="docs/scenarios/A.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_A.png"></a><br><sub><b>A</b>: the six weights of the notch learn the amplitudes of the three plane waves (0.0994, 0.0391, 0.0582 against 0.100, 0.040, 0.060).</sub></td>
-<td width="50%"><a href="docs/scenarios/B.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_B.png"></a><br><sub><b>B</b>: the bias track of the three update rules on one row: the sign-error and the gated updates step over the objects (0.0049 and 0.0059 RMS on the background), LMS lags and moves at every object (0.0124).</sub></td>
-</tr>
-<tr>
-<td><a href="docs/scenarios/C.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_C.png"></a><br><sub><b>C</b>: the 128 weights of the systolic canceller ($D=131$) follow stripes drifting from 0.08 to 0.12 cycles/pixel, within 0.0045 cycles/pixel on every row.</sub></td>
-<td><a href="docs/scenarios/D.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_D.png"></a><br><sub><b>D</b>: the gate threshold follows the scale of the clean errors; it flags 74.8 % of the impulses off by more than 0.1 and 0.08 % of the clean pixels, and the prediction replaces them.</sub></td>
-</tr>
-<tr>
-<td><a href="docs/scenarios/E.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_E.png"></a><br><sub><b>E</b>: the learned 11 x 11 kernel, a vertical bar along the joints of the wall, whose response keeps the band where the texture has its energy; 18.4 dB to 30.0 dB in the crop.</sub></td>
-<td><a href="docs/scenarios/F.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_F.png"></a><br><sub><b>F</b>: two references in series: the OB correction follows the row banding row by row, the reference channel takes the telegraph noise; the frozen weights 0.984 and 1.005 against their Wiener values 0.993 and 1.065.</sub></td>
-</tr>
-</table>
+<p align="center"><a href="docs/scenarios/A.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_A.png" width="100%"></a></p>
+
+<sub><b>A</b>: the six weights of the notch learn the amplitudes of the three plane waves (0.0994, 0.0391, 0.0582 against 0.100, 0.040, 0.060).</sub>
+
+<p align="center"><a href="docs/scenarios/B.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_B.png" width="100%"></a></p>
+
+<sub><b>B</b>: the bias track of the three update rules on one row: the sign-error and the gated updates step over the objects (0.0049 and 0.0059 RMS on the background), LMS lags and moves at every object (0.0124).</sub>
+
+<p align="center"><a href="docs/scenarios/C.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_C.png" width="100%"></a></p>
+
+<sub><b>C</b>: the 128 weights of the systolic canceller ($D=131$) follow stripes drifting from 0.08 to 0.12 cycles/pixel, within 0.0045 cycles/pixel on every row.</sub>
+
+<p align="center"><a href="docs/scenarios/D.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_D.png" width="100%"></a></p>
+
+<sub><b>D</b>: the gate threshold follows the scale of the clean errors; it flags 74.8 % of the impulses off by more than 0.1 and 0.08 % of the clean pixels, and the prediction replaces them.</sub>
+
+<p align="center"><a href="docs/scenarios/E.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_E.png" width="100%"></a></p>
+
+<sub><b>E</b>: the learned 11 x 11 kernel, a vertical bar along the joints of the wall, whose response keeps the band where the texture has its energy; 18.4 dB to 30.0 dB in the crop.</sub>
+
+<p align="center"><a href="docs/scenarios/F.md#7-the-onnx-model-the-hdf5-bundle-and-a-tour-of-the-datapath"><img src="figures/examples/tour_F.png" width="100%"></a></p>
+
+<sub><b>F</b>: two references in series: the OB correction follows the row banding row by row, the reference channel takes the telegraph noise; the frozen weights 0.984 and 1.005 against their Wiener values 0.993 and 1.065.</sub>
 
 ## One model, three implementations
 
